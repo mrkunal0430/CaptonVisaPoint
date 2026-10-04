@@ -138,7 +138,7 @@ const NAV_LINKS = [
   },
   { name: "Coaching", path: "/coaching" },
   { name: "Ausbildung", path: "/ausbildung" },
-  { name: "About", path: "/about" },
+  { name: "About Us", path: "/about" },
   { name: "Blog", path: "/blog" },
 ];
 

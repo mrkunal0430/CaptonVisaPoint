@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import LatestBlogs from "../components/LatestBlogs";
 import SEO from "../components/SEO";
 import { getBlogImageUrl } from "../utils/blog";
 import {
@@ -129,6 +130,9 @@ const Blog = () => {
           </div>
         </div>
       </section>
+
+      {/* Latest Insights Section */}
+      <LatestBlogs />
 
       {/* Blog Content */}
       <section className="py-12">

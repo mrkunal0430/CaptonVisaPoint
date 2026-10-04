@@ -10,7 +10,6 @@ import {
 import { testimonials } from "../data/testimonialsData";
 
 const Testimonials = () => {
-
   const row1 = [...testimonials.slice(0, 5), ...testimonials.slice(0, 5)];
   const row2 = [...testimonials.slice(5), ...testimonials.slice(5)];
 
@@ -88,7 +87,7 @@ const Testimonials = () => {
   const stats = [
     {
       icon: FiUsers,
-      value: "10,000+",
+      value: "5,000+",
       label: "Happy Students",
       color: "text-blue-500",
     },
@@ -100,7 +99,7 @@ const Testimonials = () => {
     },
     {
       icon: FiGlobe,
-      value: "25+",
+      value: "45+",
       label: "Countries",
       color: "text-blue-600",
     },
@@ -139,17 +138,17 @@ const Testimonials = () => {
               <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-amber-500"></span>
             </span>
             <span className="text-xs sm:text-sm font-semibold text-amber-700">
-              Trusted by 10,000+ Students Worldwide
+              Trusted by 5000+ Students Worldwide
             </span>
           </div>
 
           {/* Title */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-slate-800 mb-4 sm:mb-6 leading-tight">
-            Success Stories That
-            <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-blue-600 via-blue-700 to-pink-600 bg-clip-text text-transparent animate-gradient-x">
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-800 mb-4 sm:mb-6 leading-tight">
+            Success Stories That{" "}
+            <span className="bg-gradient-to-r from-blue-600 via-blue-700 to-pink-600 bg-clip-text text-transparent animate-gradient-x">
               Inspire Dreams
             </span>
-          </h2>
+          </h3>
 
           <p className="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base lg:text-lg leading-relaxed">
             Real journeys, real achievements. See how we've helped thousands
