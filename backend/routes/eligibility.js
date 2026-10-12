@@ -27,6 +27,9 @@ router.post('/', async (req, res) => {
       highestQualification,
       languageTest,
       preferredSector,
+      mbbsStatus,
+      neetPgStatus,
+      extraInfo,
       score
     } = req.body;
 
@@ -64,6 +67,9 @@ router.post('/', async (req, res) => {
       highestQualification: highestQualification || '',
       languageTest: languageTest || '',
       preferredSector: preferredSector || '',
+      mbbsStatus: mbbsStatus || '',
+      neetPgStatus: neetPgStatus || '',
+      extraInfo: extraInfo || '',
       score,
       scoreCategory
     });
@@ -78,6 +84,9 @@ router.post('/', async (req, res) => {
     syncLeadInBackground(EligibilityLead, eligibilityLead, mapEligibilityLead(eligibilityLead));
   } catch (error) {
     console.error('Eligibility Submission Error:', error);
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: Object.values(error.errors)[0].message });
+    }
     res.status(500).json({ message: 'Failed to submit eligibility check. Please try again.' });
   }
 });
@@ -255,6 +264,10 @@ router.get('/stats', protect, async (req, res) => {
       EligibilityLead.countDocuments({ status: 'converted' })
     ]);
 
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    const today = await EligibilityLead.countDocuments({ createdAt: { $gte: startOfToday } });
+
     // Preference breakdown
     const preferenceStats = await EligibilityLead.aggregate([
       { $group: { _id: '$preference', count: { $sum: 1 } } }
@@ -279,6 +292,7 @@ router.get('/stats', protect, async (req, res) => {
         contacted,
         converted,
         avgScore,
+        today,
         byPreference: preferenceStats,
         byScoreCategory: scoreCategoryStats
       }

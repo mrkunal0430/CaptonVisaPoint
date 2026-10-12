@@ -425,7 +425,7 @@ const BlogManager = ({ token }) => {
                       </>
                     ) : (
                       <>
-                        <FiEyeOff size={12} /> Draft
+                        <FiEyeOff size={12} /> Draft · hidden on site
                       </>
                     )}
                   </button>

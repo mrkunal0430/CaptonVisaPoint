@@ -154,17 +154,28 @@ const EligibilityQuiz = () => {
     setStatus({ type: "", message: "" });
 
     try {
+      // Shape the quiz answers to the /eligibility schema (models/EligibilityLead.js)
+      const neetStatus = answers[2]?.value || "";
       const payload = {
         name: formData.name,
-        whatsapp: formData.whatsapp,
+        phone: formData.whatsapp,
         email: formData.email,
-        pcbScore: answers[1]?.value,
-        neetStatus: answers[2]?.value,
-        annualBudget: answers[3]?.value,
-        readiness: answers[4]?.value,
-        totalScore,
-        eligibilityCategory,
-        consentGiven: consent,
+        preference: "mbbs-abroad",
+        neetAppeared: neetStatus.startsWith("Not appeared") ? "no" : "yes",
+        neetScore: neetStatus,
+        highestQualification: answers[1]?.value
+          ? `12th PCB: ${answers[1].value}`
+          : "",
+        extraInfo: [
+          "[MBBS Abroad Quiz]",
+          answers[3]?.value && `Budget: ${answers[3].value}`,
+          answers[4]?.value && `Readiness: ${answers[4].value}`,
+          `Result: ${eligibilityCategory}`,
+        ]
+          .filter(Boolean)
+          .join(" | "),
+        // Quiz scores out of 10; the eligibility model stores 0-100
+        score: Math.min(100, Math.round(totalScore * 10)),
       };
 
       const response = await axios.post(`${API_URL}/eligibility`, payload);

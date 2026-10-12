@@ -17,6 +17,10 @@ const app = express();
 // Connect to MongoDB
 connectDB();
 
+// Render (and most hosts) sit behind a proxy. Without this, every visitor shares
+// the proxy IP and one rate-limit bucket, so real form submissions get 429s.
+app.set("trust proxy", 1);
+
 // Security Middleware - Helmet (sets various HTTP headers for security)
 app.use(helmet({
   crossOriginResourcePolicy: { policy: "cross-origin" },
@@ -50,7 +54,10 @@ app.use(
     origin: [
       "http://localhost:5173",
       "https://captonvisapoint.vercel.app",
-      "https://www.captonvisapoint.com"
+      "https://www.captonvisapoint.com",
+      "https://captonvisapoint.com",
+      // Vercel preview deployments of this project
+      /^https:\/\/captonvisapoint(-[a-z0-9-]+)?\.vercel\.app$/,
     ],
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],

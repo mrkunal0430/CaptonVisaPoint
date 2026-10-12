@@ -12,6 +12,7 @@ import {
   FiArrowRight,
   FiMessageSquare,
 } from "react-icons/fi";
+import { useLocation } from "react-router-dom";
 import SEO from "../components/SEO";
 import InquiryForm from "../components/forms/InquiryForm";
 import {
@@ -24,6 +25,7 @@ import {
 const Coaching = () => {
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedCourse, setSelectedCourse] = useState(null);
+  const location = useLocation();
   const [stats, setStats] = useState({
     students: 0,
     successRate: 0,
@@ -66,6 +68,21 @@ const Coaching = () => {
     return () => clearInterval(timer);
   }, []);
 
+  // Navbar "Test Prep" links point to /coaching#<course-id>: show that course
+  useEffect(() => {
+    const id = location.hash.replace("#", "");
+    const course = courses.find((c) => c.id === id);
+    if (!course) return;
+    setActiveCategory("all");
+    const timer = setTimeout(() => {
+      document
+        .getElementById(id)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setSelectedCourse(course);
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [location.hash]);
+
   const filteredCourses =
     activeCategory === "all"
       ? courses
@@ -74,8 +91,8 @@ const Coaching = () => {
   return (
     <div className="bg-gradient-to-b from-slate-50 to-white">
       <SEO
-        title="Language & Entrance Exam Preparation"
-        description="Expert coaching for IELTS, PTE, TOEFL, GRE, GMAT, and other study abroad exams to help you achieve your target score. Plus German (A1–C1) and French training at Capton Visa Point — small batches, certified trainers, mock tests and study materials."
+        title="Test Prep & Language Coaching"
+        description="Expert coaching for IELTS, PTE, TOEFL, SAT, GRE, GMAT, and other study abroad exams to help you achieve your target score. Plus German, Spanish and French (A1–C1) training at Capton Visa Point — small batches, certified trainers, mock tests and study materials."
         keywords="German language course, IELTS coaching, learn German A1 C1, German language training India, IELTS preparation, language coaching, NEET preparation, MBBS entrance exam, FMGE coaching after MBBS abroad, NEXT exam coaching, IELTS PTE coaching, medical entrance exams India, German language for MBBS, German language for Ausbildung, English medium MBBS abroad, MBBS medium of instruction"
       />
       {/* Hero Section */}
@@ -106,7 +123,7 @@ const Coaching = () => {
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-extrabold text-white leading-tight mb-5">
-                Language &amp; Test
+                Test Prep &amp; Language
                 <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-300">
                   Coaching That Works
@@ -116,8 +133,8 @@ const Coaching = () => {
               <p className="text-blue-100 text-base sm:text-lg leading-relaxed mb-7 max-w-xl">
                 Expert-led coaching for{" "}
                 <strong className="text-white">German (A1–C1)</strong>,{" "}
-                <strong className="text-white">IELTS</strong>, PTE, TOEFL, GRE
-                &amp; GMAT. Small batches, certified trainers, and guaranteed
+                <strong className="text-white">IELTS</strong>, PTE, TOEFL, SAT, GRE
+                &amp; GMAT, plus Spanish and French (A1–C1). Small batches, certified trainers, and guaranteed
                 score improvement.
               </p>
 
@@ -130,6 +147,8 @@ const Coaching = () => {
                   { label: "🌐 TOEFL iBT" },
                   { label: "🎯 GRE" },
                   { label: "💼 GMAT" },
+                  { label: "📐 SAT" },
+                  { label: "🇪🇸 Spanish" },
                   { label: "🇫🇷 French" },
                 ].map((chip) => (
                   <span
@@ -364,7 +383,8 @@ const Coaching = () => {
             {filteredCourses.map((course) => (
               <div
                 key={course.id}
-                className="bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden group border border-slate-100 hover:scale-105"
+                id={course.id}
+                className="scroll-mt-40 bg-white rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden group border border-slate-100 hover:scale-105"
               >
                 {/* Card Header with Gradient */}
                 <div
@@ -416,23 +436,24 @@ const Coaching = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between mb-6">
-                    <div>
-                      <div className="text-3xl font-extrabold text-blue-700">
-                        {course.price}
-                      </div>
-                      <div className="text-sm text-slate-500">
-                        One-time payment
-                      </div>
-                    </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      onClick={() => setSelectedCourse(course)}
+                      className={`bg-gradient-to-r ${course.gradient} text-white py-4 rounded-xl font-bold hover:shadow-lg transition-all hover:scale-105`}
+                    >
+                      View Details
+                    </button>
+                    <button
+                      onClick={() =>
+                        document
+                          .getElementById("trial-class")
+                          ?.scrollIntoView({ behavior: "smooth" })
+                      }
+                      className="bg-slate-100 text-slate-800 py-4 rounded-xl font-bold hover:bg-slate-200 transition-all"
+                    >
+                      Enquire Now
+                    </button>
                   </div>
-
-                  <button
-                    onClick={() => setSelectedCourse(course)}
-                    className={`w-full bg-gradient-to-r ${course.gradient} text-white py-4 rounded-xl font-bold hover:shadow-lg transition-all hover:scale-105`}
-                  >
-                    View Details
-                  </button>
                 </div>
               </div>
             ))}
@@ -659,7 +680,7 @@ const Coaching = () => {
 
             {/* Modal Body */}
             <div className="p-8 max-h-[70vh] overflow-y-auto">
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 lg:gap-6 mb-8">
                 <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 text-center">
                   <FiClock className="text-3xl text-blue-600 mx-auto mb-2" />
                   <div className="text-sm text-slate-600 mb-1">Duration</div>
@@ -674,13 +695,6 @@ const Coaching = () => {
                   </div>
                   <div className="font-bold text-slate-900">
                     {selectedCourse.targetScore}
-                  </div>
-                </div>
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 text-center">
-                  <div className="text-3xl text-blue-700 mx-auto mb-2">₹</div>
-                  <div className="text-sm text-slate-600 mb-1">Course Fee</div>
-                  <div className="font-bold text-slate-900">
-                    {selectedCourse.price}
                   </div>
                 </div>
               </div>

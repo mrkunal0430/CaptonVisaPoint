@@ -610,6 +610,16 @@ export const countryData = {
     ],
     otherUniversities: [
       {
+        name: "Astana Medical University",
+        location: "Astana",
+        fees: "Fees on request",
+      },
+      {
+        name: "South Kazakhstan Medical Academy",
+        location: "Shymkent",
+        fees: "Fees on request",
+      },
+      {
         name: "Al-Farabi Kazakh National University",
         location: "Almaty",
         fees: "$5,000 / year",
@@ -735,6 +745,16 @@ export const countryData = {
       },
     ],
     otherUniversities: [
+      {
+        name: "Khatlon State Medical University",
+        location: "Danghara",
+        fees: "Fees on request",
+      },
+      {
+        name: "Medical Social Institute of Tajikistan",
+        location: "Dushanbe",
+        fees: "Fees on request",
+      },
       {
         name: "Tajik National University",
         location: "Dushanbe",
@@ -1224,6 +1244,11 @@ export const countryData = {
     ],
     otherUniversities: [
       {
+        name: "Prof. Dr. Asen Zlatarov University – Faculty of Medicine",
+        location: "Burgas",
+        fees: "Fees on request",
+      },
+      {
         name: "Trakia University ΓÇô Medical Faculty",
         location: "Stara Zagora",
         fees: "Γé¼6,000 / year",
@@ -1271,6 +1296,11 @@ export const countryData = {
       },
     ],
     otherUniversities: [
+      {
+        name: "University of Priština – Faculty of Medicine",
+        location: "Kosovska Mitrovica",
+        fees: "Fees on request",
+      },
       {
         name: "University of Kragujevac ΓÇô Faculty of Medical Sciences",
         location: "Kragujevac",
@@ -1328,6 +1358,136 @@ export const countryData = {
         name: "University of Zenica ΓÇô Faculty of Medicine",
         location: "Zenica",
         fees: "Γé¼3,500 / year",
+      },
+    ],
+  },
+  philippines: {
+    name: "Philippines",
+    bannerImage: "/mbbs-assets/Mbbs_hero_BANNER.webp",
+    duration: "5.5–6 Years (BS Pre-Med + 4-year MD incl. clinical clerkship)",
+    medium: "English",
+    recognition: "WHO, WDOMS, FAIMER, CHED (Philippines)",
+    currency: "Philippine Peso (PHP)",
+    costOfLiving: "$200–350 / month",
+    feePayment: "Semester-wise payment in USD / PHP – bank transfer",
+    seoTitle: "MBBS in Philippines for Indian Students | Fees & Universities",
+    seoDescription:
+      "Study MBBS (MD) in the Philippines in English with a US-based curriculum. Universities, fees, eligibility, NMC rules and visa guidance for Indian students.",
+    seoKeywords:
+      "MBBS in Philippines, MBBS in Philippines for Indian students, MBBS in Philippines fees, Philippines medical universities, MD in Philippines, Davao Medical School Foundation, UV Gullas College of Medicine, Our Lady of Fatima University, AMA School of Medicine, MBBS Philippines NMC, MBBS Philippines eligibility, MBBS Philippines admission 2026, study abroad consultants India",
+    whyChoose:
+      "The Philippines follows a US-based medical education system and teaches entirely in English, making it one of the easiest destinations for Indian students to adapt to. The disease pattern and tropical climate are similar to India, so clinical exposure is directly relevant for doctors who plan to practise back home.\n\nIndian students first complete a BS (pre-medical) course, followed by the 4-year Doctor of Medicine (MD) programme that includes a clinical clerkship in affiliated hospitals. The total cost is moderate (approx. ₹25–40 Lakhs for the full course, varying by university), and a large Indian student community means Indian food and support are easy to find.\n\nImportant: under the NMC Foreign Medical Graduate Licentiate Regulations (2021), the course must be at least 54 months long with a 12-month internship at the same institution. Capton Visa Point checks the current NMC compliance of each university and intake before you apply.",
+    highlights: [
+      "English is an official language – no language barrier in class or hospitals",
+      "US-pattern curriculum – strong preparation for USMLE as well as FMGE / NExT",
+      "Tropical climate and disease pattern similar to India",
+      "Large Indian student community with Indian food available",
+      "Moderate total cost – approx. ₹25–40 Lakhs depending on university",
+      "NEET qualification required for Indian students",
+    ],
+    whoShouldChoose:
+      "MBBS in the Philippines suits NEET-qualified students who want an English-speaking environment, a US-style curriculum and clinical exposure similar to India. Because NMC rules on course structure apply, students should choose a university and intake that meet the current FMGL regulations – our counsellors verify this for you.",
+    faqs: [
+      {
+        question: "Is MBBS from the Philippines valid in India?",
+        answer:
+          "Indian students can practise in India after clearing FMGE / NExT, provided the course meets the NMC Foreign Medical Graduate Licentiate Regulations 2021 (minimum 54 months of study plus a 12-month internship at the same university). Always confirm the university's compliance for your intake before admission.",
+      },
+      {
+        question: "What is the course structure?",
+        answer:
+          "Students complete a BS (pre-medical) course and then the 4-year MD programme, which includes clinical clerkship in affiliated hospitals.",
+      },
+      {
+        question: "Is NEET mandatory for MBBS in the Philippines?",
+        answer: "Yes. Indian students must qualify NEET to study medicine abroad.",
+      },
+      {
+        question: "What is the medium of instruction?",
+        answer: "English. Filipino patients also commonly speak English.",
+      },
+    ],
+    partnerUniversities: [],
+    otherUniversities: [
+      {
+        name: "Davao Medical School Foundation",
+        location: "Davao City",
+        fees: "Fees on request",
+      },
+      {
+        name: "UV Gullas College of Medicine (University of the Visayas)",
+        location: "Cebu City",
+        fees: "Fees on request",
+      },
+      {
+        name: "Southwestern University PHINMA",
+        location: "Cebu City",
+        fees: "Fees on request",
+      },
+      {
+        name: "Cebu Doctors' University",
+        location: "Mandaue City, Cebu",
+        fees: "Fees on request",
+      },
+      {
+        name: "Matias H. Aznar Memorial College of Medicine",
+        location: "Cebu City",
+        fees: "Fees on request",
+      },
+      {
+        name: "University of Perpetual Help System DALTA",
+        location: "Las Piñas, Metro Manila",
+        fees: "Fees on request",
+      },
+      {
+        name: "Our Lady of Fatima University",
+        location: "Valenzuela, Metro Manila",
+        fees: "Fees on request",
+      },
+      {
+        name: "AMA School of Medicine",
+        location: "Makati, Metro Manila",
+        fees: "Fees on request",
+      },
+      {
+        name: "Emilio Aguinaldo College",
+        location: "Manila",
+        fees: "Fees on request",
+      },
+      {
+        name: "Lyceum Northwestern University",
+        location: "Dagupan City",
+        fees: "Fees on request",
+      },
+      {
+        name: "Bicol Christian College of Medicine",
+        location: "Legazpi City",
+        fees: "Fees on request",
+      },
+      {
+        name: "Brokenshire College School of Medicine",
+        location: "Davao City",
+        fees: "Fees on request",
+      },
+      {
+        name: "St. Paul University Philippines",
+        location: "Tuguegarao City",
+        fees: "Fees on request",
+      },
+      {
+        name: "Central Philippine University",
+        location: "Iloilo City",
+        fees: "Fees on request",
+      },
+      {
+        name: "West Visayas State University",
+        location: "Iloilo City",
+        fees: "Fees on request",
+      },
+      {
+        name: "University of Northern Philippines",
+        location: "Vigan City",
+        fees: "Fees on request",
       },
     ],
   },

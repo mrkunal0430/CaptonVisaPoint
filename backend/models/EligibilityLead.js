@@ -28,7 +28,8 @@ const eligibilityLeadSchema = new mongoose.Schema({
   preference: {
     type: String,
     required: true,
-    enum: ['ausbildung', 'mbbs-abroad', 'mbbs-india', 'study-abroad', 'jobs']
+    // 'jobs' is no longer offered on the site but kept so older records stay valid
+    enum: ['study-abroad', 'ausbildung', 'mbbs-india', 'mbbs-abroad', 'pg-india', 'pg-germany', 'jobs']
   },
 
   // Step 2 - Ausbildung specific
@@ -76,7 +77,27 @@ const eligibilityLeadSchema = new mongoose.Schema({
     default: ''
   },
 
-  // Step 2 - Jobs specific
+  // Step 2 - PG after MBBS specific
+  mbbsStatus: {
+    type: String,
+    enum: ['final-year', 'internship', 'completed', ''],
+    default: ''
+  },
+  neetPgStatus: {
+    type: String,
+    enum: ['qualified', 'appeared', 'not-yet', ''],
+    default: ''
+  },
+
+  // Free-text answers from forms that do not map to the fields above
+  // (e.g. the MBBS Abroad quiz: budget, readiness)
+  extraInfo: {
+    type: String,
+    trim: true,
+    default: ''
+  },
+
+  // Step 2 - Jobs specific (legacy)
   preferredSector: {
     type: String,
     enum: ['health care', 'it', 'hospitality', 'others', ''],

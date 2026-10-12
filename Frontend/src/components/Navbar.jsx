@@ -11,79 +11,11 @@ import {
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import { visaMenuColumns } from "../data/visaData";
 
 // Navigation data moved outside component to prevent recreation on each render
 const NAV_LINKS = [
-  {
-    name: "MBBS",
-    path: "/mbbs",
-    type: "mega",
-    columns: [
-      {
-        title: "MBBS Abroad",
-        path: "/mbbs/abroad",
-        items: [
-          { name: "Russia", path: "/mbbs/russia", flagCode: "ru" },
-          { name: "Georgia", path: "/mbbs/georgia", flagCode: "ge" },
-          { name: "Uzbekistan", path: "/mbbs/uzbekistan", flagCode: "uz" },
-          { name: "Kazakhstan", path: "/mbbs/kazakhstan", flagCode: "kz" },
-          { name: "Germany", path: "/mbbs/germany", flagCode: "de" },
-          { name: "Romania", path: "/mbbs/romania", flagCode: "ro" },
-          { name: "Bulgaria", path: "/mbbs/bulgaria", flagCode: "bg" },
-          { name: "Serbia", path: "/mbbs/serbia", flagCode: "rs" },
-          { name: "Bosnia", path: "/mbbs/bosnia", flagCode: "ba" },
-          { name: "Italy", path: "/mbbs/italy", flagCode: "it" },
-          { name: "Nepal", path: "/mbbs/nepal", flagCode: "np" },
-          { name: "Bangladesh", path: "/mbbs/bangladesh", flagCode: "bd" },
-          { name: "Barbados", path: "/mbbs/barbados", flagCode: "bb" },
-          { name: "Kyrgyzstan", path: "/mbbs/kyrgyzstan", flagCode: "kg" },
-          { name: "Tajikistan", path: "/mbbs/tajikistan", flagCode: "tj" },
-        ],
-      },
-      {
-        title: "MBBS India",
-        path: "/mbbs/india",
-        items: [
-          {
-            name: "Govt vs Private",
-            path: "/mbbs/india#govt-private",
-            flag: "🏛️",
-          },
-          { name: "Top Colleges", path: "/mbbs/india#colleges", flag: "🏫" },
-          {
-            name: "NEET Eligibility",
-            path: "/mbbs/india#eligibility",
-            flag: "✅",
-          },
-          {
-            name: "State-wise Seats",
-            path: "/mbbs/india#state-seats",
-            flag: "📊",
-          },
-          {
-            name: "NRI MBBS Seats",
-            path: "/mbbs/india#nri-quota",
-            flag: "🌍",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    name: "PG after MBBS",
-    path: "/medical-pg",
-    type: "mega",
-    columns: [
-      {
-        title: "PG in India (NEET PG)",
-        path: "/medical-pg/india",
-      },
-      {
-        title: "Medical PG in Germany",
-        path: "/medical-pg/germany",
-      },
-    ],
-  },
+  { name: "About Us", path: "/about" },
   {
     name: "Study Abroad",
     path: "/study-abroad",
@@ -136,28 +68,143 @@ const NAV_LINKS = [
       },
     ],
   },
-  { name: "Coaching", path: "/coaching" },
+  {
+    name: "MBBS",
+    path: "/mbbs",
+    type: "mega",
+    columns: [
+      {
+        title: "MBBS Abroad",
+        path: "/mbbs/abroad",
+        items: [
+          { name: "Russia", path: "/mbbs/russia", flagCode: "ru" },
+          { name: "Georgia", path: "/mbbs/georgia", flagCode: "ge" },
+          { name: "Uzbekistan", path: "/mbbs/uzbekistan", flagCode: "uz" },
+          { name: "Kazakhstan", path: "/mbbs/kazakhstan", flagCode: "kz" },
+          { name: "Germany", path: "/mbbs/germany", flagCode: "de" },
+          { name: "Romania", path: "/mbbs/romania", flagCode: "ro" },
+          { name: "Bulgaria", path: "/mbbs/bulgaria", flagCode: "bg" },
+          { name: "Serbia", path: "/mbbs/serbia", flagCode: "rs" },
+          { name: "Bosnia", path: "/mbbs/bosnia", flagCode: "ba" },
+          { name: "Italy", path: "/mbbs/italy", flagCode: "it" },
+          { name: "Nepal", path: "/mbbs/nepal", flagCode: "np" },
+          { name: "Bangladesh", path: "/mbbs/bangladesh", flagCode: "bd" },
+          { name: "Barbados", path: "/mbbs/barbados", flagCode: "bb" },
+          { name: "Kyrgyzstan", path: "/mbbs/kyrgyzstan", flagCode: "kg" },
+          { name: "Tajikistan", path: "/mbbs/tajikistan", flagCode: "tj" },
+          {
+            name: "Philippines",
+            path: "/mbbs/philippines",
+            flagCode: "ph",
+          },
+        ],
+      },
+      {
+        title: "MBBS India",
+        path: "/mbbs/india",
+        items: [
+          {
+            name: "Govt vs Private",
+            path: "/mbbs/india#govt-private",
+            flag: "🏛️",
+          },
+          { name: "Top Colleges", path: "/mbbs/india#colleges", flag: "🏫" },
+          {
+            name: "NEET Eligibility",
+            path: "/mbbs/india#eligibility",
+            flag: "✅",
+          },
+          {
+            name: "State-wise Seats",
+            path: "/mbbs/india#state-seats",
+            flag: "📊",
+          },
+          {
+            name: "NRI MBBS Seats",
+            path: "/mbbs/india#nri-quota",
+            flag: "🌍",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    name: "PG after MBBS",
+    path: "/medical-pg",
+    type: "mega",
+    columns: [
+      {
+        title: "PG in India (NEET PG)",
+        path: "/medical-pg/india",
+      },
+      {
+        title: "Medical PG in Germany",
+        path: "/medical-pg/germany",
+      },
+    ],
+  },
+  {
+    name: "Test Prep",
+    path: "/coaching",
+    type: "mega",
+    align: "right",
+    columns: [
+      {
+        title: "English Tests",
+        path: "/coaching",
+        items: [
+          { name: "IELTS", path: "/coaching#ielts", flag: "📘" },
+          { name: "PTE Academic", path: "/coaching#pte", flag: "📗" },
+          { name: "TOEFL iBT", path: "/coaching#toefl", flag: "📙" },
+        ],
+      },
+      {
+        title: "Foreign Languages",
+        path: "/coaching",
+        items: [
+          { name: "German (A1–C1)", path: "/coaching#german", flagCode: "de" },
+          { name: "Spanish (A1–C1)", path: "/coaching#spanish", flagCode: "es" },
+          { name: "French (A1–C1)", path: "/coaching#french", flagCode: "fr" },
+        ],
+      },
+      {
+        title: "Admission Tests",
+        path: "/coaching",
+        items: [
+          { name: "SAT", path: "/coaching#sat", flag: "🎓" },
+          { name: "GRE", path: "/coaching#gre", flag: "📝" },
+          { name: "GMAT", path: "/coaching#gmat", flag: "📊" },
+        ],
+      },
+    ],
+  },
   { name: "Ausbildung", path: "/ausbildung" },
-  { name: "About Us", path: "/about" },
+  {
+    name: "Visa",
+    path: "/visa",
+    type: "mega",
+    align: "right",
+    columns: visaMenuColumns,
+  },
   { name: "Blog", path: "/blog" },
 ];
 
 // Desktop menu: Y-Axis style cells, each with its own colour bar
 const LINK_COLORS = {
-  "Free Eligibility Check": "bg-red-600",
-  MBBS: "bg-violet-700",
+  "About Us": "bg-indigo-600",
   "Study Abroad": "bg-teal-500",
-  Coaching: "bg-amber-400",
-  Ausbildung: "bg-blue-700",
+  MBBS: "bg-violet-700",
   "PG after MBBS": "bg-green-500",
-  About: "bg-indigo-600",
+  "Test Prep": "bg-amber-400",
+  Ausbildung: "bg-blue-700",
+  Visa: "bg-rose-600",
   Blog: "bg-slate-800",
 };
 
-const DESKTOP_LINKS = [
-  { name: "Free Eligibility Check", path: "/eligibility-check" },
-  ...NAV_LINKS,
-].map((link) => ({ ...link, color: LINK_COLORS[link.name] }));
+const DESKTOP_LINKS = NAV_LINKS.map((link) => ({
+  ...link,
+  color: LINK_COLORS[link.name],
+}));
 
 // Dropdown item component to reduce duplication - 1.5x enlarged for readability
 const DropdownItem = ({ item, onClick }) => {
@@ -190,18 +237,18 @@ const DropdownItem = ({ item, onClick }) => {
 };
 
 // Mega dropdown component - 1.5x enlarged
-const MegaDropdown = ({ columns }) => (
+const MegaDropdown = ({ columns, align }) => (
   <motion.div
     initial={{ opacity: 0, y: 8 }}
     animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, y: 8 }}
     transition={{ duration: 0.15 }}
-    className={`absolute top-full left-1/2 -translate-x-1/2 w-[92vw] bg-white rounded-2xl shadow-2xl border border-slate-100 p-5 grid gap-5 z-50 overflow-hidden ${
-      columns.length >= 4
-        ? "max-w-[450px] grid-cols-2"
-        : columns.length >= 3
-          ? "max-w-[850px] grid-cols-3"
-          : "max-w-[560px] grid-cols-2"
+    className={`absolute top-full ${
+      align === "right" ? "right-0" : "left-1/2 -translate-x-1/2"
+    } w-[92vw] bg-white rounded-2xl shadow-2xl border border-slate-100 p-5 grid gap-5 z-50 overflow-hidden ${
+      columns.length >= 3
+        ? "max-w-[850px] grid-cols-3"
+        : "max-w-[560px] grid-cols-2"
     }`}
   >
     <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-700 via-blue-800 to-blue-900" />
@@ -436,7 +483,10 @@ const Navbar = () => {
                       <AnimatePresence>
                         {link.type === "mega" &&
                           activeDropdown === link.name && (
-                            <MegaDropdown columns={link.columns} />
+                            <MegaDropdown
+                              columns={link.columns}
+                              align={link.align}
+                            />
                           )}
                       </AnimatePresence>
                     </li>
@@ -660,13 +710,6 @@ const Navbar = () => {
                   paddingBottom: "max(20px, env(safe-area-inset-bottom))",
                 }}
               >
-                <Link
-                  to="/eligibility-check"
-                  onClick={closeMobileMenu}
-                  className="flex items-center justify-center w-full py-3.5 bg-amber-500 text-white rounded-xl text-center font-bold shadow-lg shadow-amber-500/20 hover:bg-amber-600 active:bg-amber-700 transition-colors"
-                >
-                  Free Eligibility Check
-                </Link>
                 <Link
                   to="/contact"
                   onClick={closeMobileMenu}

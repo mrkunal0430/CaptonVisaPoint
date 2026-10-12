@@ -224,6 +224,8 @@ const EligibilityLeadsTable = ({ token }) => {
       "mbbs-abroad": "MBBS Abroad",
       "mbbs-india": "MBBS India",
       "study-abroad": "Study Abroad",
+      "pg-india": "PG after MBBS India",
+      "pg-germany": "PG after MBBS Germany",
       jobs: "Jobs/Work",
     };
     return labels[pref] || pref;
@@ -239,6 +241,10 @@ const EligibilityLeadsTable = ({ token }) => {
         return "bg-blue-100 text-blue-800 border-blue-300";
       case "study-abroad":
         return "bg-blue-100 text-blue-800 border-blue-300";
+      case "pg-india":
+        return "bg-green-100 text-green-700 border-green-300";
+      case "pg-germany":
+        return "bg-rose-100 text-rose-700 border-rose-300";
       case "jobs":
         return "bg-orange-100 text-orange-700 border-orange-300";
       default:
@@ -292,6 +298,11 @@ const EligibilityLeadsTable = ({ token }) => {
         });
       if (lead.preferredState)
         details.push({ label: "Preferred State", value: lead.preferredState });
+      if (lead.highestQualification)
+        details.push({
+          label: "Qualification",
+          value: lead.highestQualification,
+        });
     } else if (lead.preference === "study-abroad") {
       if (lead.highestQualification)
         details.push({
@@ -306,6 +317,17 @@ const EligibilityLeadsTable = ({ token }) => {
           label: "Preferred Country",
           value: lead.preferredCountry,
         });
+    } else if (
+      lead.preference === "pg-india" ||
+      lead.preference === "pg-germany"
+    ) {
+      if (lead.mbbsStatus)
+        details.push({ label: "MBBS Status", value: lead.mbbsStatus });
+      if (lead.neetPgStatus)
+        details.push({ label: "NEET PG Status", value: lead.neetPgStatus });
+      if (lead.germanLevel)
+        details.push({ label: "German Level", value: lead.germanLevel });
+      if (lead.age) details.push({ label: "Age", value: lead.age });
     } else if (lead.preference === "jobs") {
       if (lead.highestQualification)
         details.push({
@@ -326,6 +348,8 @@ const EligibilityLeadsTable = ({ token }) => {
     }
 
     if (lead.city) details.push({ label: "City", value: lead.city });
+    if (lead.extraInfo)
+      details.push({ label: "Other Info", value: lead.extraInfo });
 
     return details;
   };
@@ -450,7 +474,9 @@ const EligibilityLeadsTable = ({ token }) => {
                 <option value="mbbs-abroad">MBBS Abroad</option>
                 <option value="mbbs-india">MBBS India</option>
                 <option value="study-abroad">Study Abroad</option>
-                <option value="jobs">Jobs/Work</option>
+                <option value="pg-india">PG after MBBS India</option>
+                <option value="pg-germany">PG after MBBS Germany</option>
+                <option value="jobs">Jobs/Work (legacy)</option>
               </select>
             </div>
 

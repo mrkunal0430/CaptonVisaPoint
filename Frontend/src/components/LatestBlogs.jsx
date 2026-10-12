@@ -16,6 +16,10 @@ const LatestBlogs = () => {
     const fetchBlogs = async () => {
       try {
         const res = await axios.get(`${API_URL}/blogs`);
+        // A wrong VITE_API_URL returns the SPA index.html (200) instead of JSON
+        if (!Array.isArray(res.data?.blogs)) {
+          throw new Error("Unexpected /blogs response - check VITE_API_URL");
+        }
         setBlogs(res.data.blogs.slice(0, 6));
         setLoading(false);
       } catch (err) {

@@ -237,6 +237,10 @@ router.get('/stats', protect, async (req, res) => {
       Lead.countDocuments({ status: 'converted' })
     ]);
 
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    const today = await Lead.countDocuments({ createdAt: { $gte: startOfToday } });
+
     // Service breakdown
     const serviceStats = await Lead.aggregate([
       { $group: { _id: '$service', count: { $sum: 1 } } }
@@ -249,6 +253,7 @@ router.get('/stats', protect, async (req, res) => {
         new: newLeads,
         contacted,
         converted,
+        today,
         byService: serviceStats
       }
     });

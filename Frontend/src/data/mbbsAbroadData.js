@@ -16,6 +16,7 @@ export const countries = [
   { name: "Kazakhstan", avgFees: "$3,500 - $5,000/year", universities: "12+", benefit: "Quality Infrastructure", path: "/mbbs/kazakhstan", hasPartners: true, partnerCount: 2 },
   { name: "Kyrgyzstan", avgFees: "$3,000 - $4,500/year", universities: "10+", benefit: "English Medium",         path: "/mbbs/kyrgyzstan", hasPartners: true, partnerCount: 7 },
   { name: "Tajikistan", avgFees: "$2,500 - $3,500/year", universities: "5+",  benefit: "Economical Option",      path: "/mbbs/tajikistan", hasPartners: true, partnerCount: 1 },
+  { name: "Philippines", avgFees: "≈ ₹25–40 Lakhs total", universities: "16+", benefit: "US-Pattern, English Speaking", path: "/mbbs/philippines", hasPartners: false, partnerCount: 0 },
 ];
 
 export const topUniversities = [

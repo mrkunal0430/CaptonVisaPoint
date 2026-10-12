@@ -35,6 +35,7 @@ const UniversityDetail = lazy(() => import("./pages/UniversityDetail"));
 // Other Pages
 const Ausbildung = lazy(() => import("./pages/Ausbildung"));
 const Coaching = lazy(() => import("./pages/Coaching"));
+const Visa = lazy(() => import("./pages/Visa"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogDetail = lazy(() => import("./pages/BlogDetail"));
 const EligibilityCheck = lazy(() => import("./pages/EligibilityCheck"));
@@ -110,6 +111,7 @@ const AppLayout = () => {
 
             <Route path="/ausbildung" element={<Ausbildung />} />
             <Route path="/coaching" element={<Coaching />} />
+            <Route path="/visa" element={<Visa />} />
 
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogDetail />} />

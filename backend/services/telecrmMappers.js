@@ -75,6 +75,9 @@ function mapEligibilityLead(doc) {
     highestQualification: doc.highestQualification,
     languageTest: doc.languageTest,
     preferredSector: doc.preferredSector,
+    mbbsStatus: doc.mbbsStatus,
+    neetPgStatus: doc.neetPgStatus,
+    extraInfo: doc.extraInfo,
     websiteForm: 'Eligibility Check',
     leadSource: 'Website',
   });
