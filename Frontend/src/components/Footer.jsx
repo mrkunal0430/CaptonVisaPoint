@@ -39,6 +39,7 @@ const studyLinks = [
   { name: "Study in France", path: "/study-abroad/france" },
   { name: "Ausbildung in Germany", path: "/ausbildung" },
   { name: "Language & Test Prep", path: "/coaching" },
+  { name: "German Language (A1–C1)", path: "/german-language" },
   { name: "Free Eligibility Check", path: "/eligibility-check" },
 ];
 

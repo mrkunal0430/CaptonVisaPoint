@@ -162,7 +162,7 @@ const NAV_LINKS = [
         title: "Foreign Languages",
         path: "/coaching",
         items: [
-          { name: "German (A1–C1)", path: "/coaching#german", flagCode: "de" },
+          { name: "German (A1–C1)", path: "/german-language", flagCode: "de" },
           { name: "Spanish (A1–C1)", path: "/coaching#spanish", flagCode: "es" },
           { name: "French (A1–C1)", path: "/coaching#french", flagCode: "fr" },
         ],

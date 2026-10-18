@@ -101,6 +101,7 @@ export const courses = [
   },
   {
     id: "german",
+    page: "/german-language", // has its own full page
     name: "German Language (A1-C1)",
     category: "language",
     icon: "🗣️",

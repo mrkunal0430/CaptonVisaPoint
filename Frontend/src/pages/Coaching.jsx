@@ -12,7 +12,7 @@ import {
   FiArrowRight,
   FiMessageSquare,
 } from "react-icons/fi";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import SEO from "../components/SEO";
 import InquiryForm from "../components/forms/InquiryForm";
 import {
@@ -437,12 +437,21 @@ const Coaching = () => {
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
-                    <button
-                      onClick={() => setSelectedCourse(course)}
-                      className={`bg-gradient-to-r ${course.gradient} text-white py-4 rounded-xl font-bold hover:shadow-lg transition-all hover:scale-105`}
-                    >
-                      View Details
-                    </button>
+                    {course.page ? (
+                      <Link
+                        to={course.page}
+                        className={`bg-gradient-to-r ${course.gradient} text-white py-4 rounded-xl font-bold text-center hover:shadow-lg transition-all hover:scale-105`}
+                      >
+                        View Course
+                      </Link>
+                    ) : (
+                      <button
+                        onClick={() => setSelectedCourse(course)}
+                        className={`bg-gradient-to-r ${course.gradient} text-white py-4 rounded-xl font-bold hover:shadow-lg transition-all hover:scale-105`}
+                      >
+                        View Details
+                      </button>
+                    )}
                     <button
                       onClick={() =>
                         document
