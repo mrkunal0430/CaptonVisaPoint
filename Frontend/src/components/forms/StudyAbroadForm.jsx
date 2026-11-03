@@ -7,7 +7,6 @@ import {
   FiX,
   FiBook,
   FiGlobe,
-  FiAward,
 } from "react-icons/fi";
 import axios from "axios";
 import { getTrackingData, trackFormSubmission } from "../../utils/tracking";
@@ -204,7 +203,7 @@ const StudyAbroadForm = ({
 
             <div>
               <label className={labelClass}>Full Name *</label>
-              <input
+              <input aria-label="Full Name"
                 type="text"
                 name="fullName"
                 value={formData.fullName}
@@ -218,7 +217,7 @@ const StudyAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Email *</label>
-                <input
+                <input aria-label="Email"
                   type="email"
                   name="email"
                   value={formData.email}
@@ -230,7 +229,7 @@ const StudyAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>Phone *</label>
-                <input
+                <input aria-label="Phone"
                   type="tel"
                   name="phone"
                   value={formData.phone}
@@ -245,7 +244,7 @@ const StudyAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>City</label>
-                <input
+                <input aria-label="City"
                   type="text"
                   name="city"
                   value={formData.city}
@@ -256,7 +255,7 @@ const StudyAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>WhatsApp Number</label>
-                <input
+                <input aria-label="WhatsApp Number"
                   type="tel"
                   name="whatsapp"
                   value={formData.whatsapp}
@@ -293,7 +292,7 @@ const StudyAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Highest Qualification</label>
-                <select
+                <select aria-label="Highest Qualification"
                   name="highestQualification"
                   value={formData.highestQualification}
                   onChange={handleChange}
@@ -309,7 +308,7 @@ const StudyAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>Course Type Interested</label>
-                <select
+                <select aria-label="Course Type Interested"
                   name="courseType"
                   value={formData.courseType}
                   onChange={handleChange}
@@ -326,7 +325,7 @@ const StudyAbroadForm = ({
 
             <div>
               <label className={labelClass}>Current Percentage / CGPA</label>
-              <input
+              <input aria-label="Current Percentage / CGPA"
                 type="text"
                 name="currentPercentage"
                 value={formData.currentPercentage}
@@ -339,7 +338,7 @@ const StudyAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Language Test</label>
-                <select
+                <select aria-label="Language Test"
                   name="languageTest"
                   value={formData.languageTest}
                   onChange={handleChange}
@@ -356,7 +355,7 @@ const StudyAbroadForm = ({
               {formData.languageTest && formData.languageTest !== "Not taken" && (
                 <div>
                   <label className={labelClass}>Test Score</label>
-                  <input
+                  <input aria-label="Test Score"
                     type="text"
                     name="languageScore"
                     value={formData.languageScore}
@@ -423,7 +422,7 @@ const StudyAbroadForm = ({
 
             <div>
               <label className={labelClass}>Budget (Total for Course)</label>
-              <select
+              <select aria-label="Budget (Total for Course)"
                 name="budgetStudyAbroad"
                 value={formData.budgetStudyAbroad}
                 onChange={handleChange}

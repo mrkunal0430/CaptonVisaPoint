@@ -6,7 +6,6 @@ import {
   useLocation,
 } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import WelcomeEnquiryPopup from "./components/forms/WelcomeEnquiryPopup";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import LoadingSpinner from "./components/LoadingSpinner";
@@ -45,7 +44,12 @@ const About = lazy(() => import("./pages/About"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 
 // 404
-import NotFound from "./pages/NotFound";
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+// Enquiry popup opens after a delay, so load it (and axios) outside the main bundle
+const WelcomeEnquiryPopup = lazy(() =>
+  import("./components/forms/WelcomeEnquiryPopup"),
+);
 
 // Jobs Abroad Routes
 const JobsAfter12th = lazy(() => import("./pages/JobsAfter12th"));
@@ -53,6 +57,12 @@ const HealthcareJobsAbroad = lazy(() => import("./pages/HealthcareJobsAbroad"));
 const TechnicalJobsAbroad = lazy(() => import("./pages/TechnicalJobsAbroad"));
 const HospitalityJobsAbroad = lazy(
   () => import("./pages/HospitalityJobsAbroad"),
+);
+const EngineeringJobsAbroad = lazy(
+  () => import("./pages/EngineeringJobsAbroad"),
+);
+const EngineeringIndia = lazy(
+  () => import("./pages/EngineeringIndia"),
 );
 
 // Layout wrapper that conditionally renders Navbar/Footer
@@ -75,7 +85,9 @@ const AppLayout = () => {
   return (
     <div className="bg-white min-h-screen font-sans text-slate-800">
       <Navbar />
-      <WelcomeEnquiryPopup />
+      <Suspense fallback={null}>
+        <WelcomeEnquiryPopup />
+      </Suspense>
       {/* Spacer to account for fixed navbar height */}
       <div className="h-[72px] xl:h-[108px]" />
       <main>
@@ -136,6 +148,14 @@ const AppLayout = () => {
             <Route
               path="/jobs-abroad/hospitality"
               element={<HospitalityJobsAbroad />}
+            />
+            <Route
+              path="/jobs-abroad/engineering"
+              element={<EngineeringJobsAbroad />}
+            />
+            <Route
+              path="/engineering"
+              element={<EngineeringIndia />}
             />
 
             {/* 404 catch-all */}

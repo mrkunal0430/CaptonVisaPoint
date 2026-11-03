@@ -11,7 +11,7 @@ const LoadingSpinner = () => {
         className="mb-8"
       >
         <img
-          src="/logo.png"
+          src="/logo.webp"
           alt="Capton Visa Point"
           className="w-16 h-16 object-contain"
         />

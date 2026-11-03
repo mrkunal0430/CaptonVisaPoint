@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -216,7 +216,7 @@ const About = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-blue-950/80 via-blue-950/10 to-transparent" />
                 <div className="absolute left-5 right-5 bottom-5 flex items-center gap-3">
                   <img
-                    src="/RichaMam.jpeg"
+                    src="/RichaMam-avatar.webp"
                     alt="Richa Pal, Founder and Director"
                     className="w-12 h-12 rounded-full object-cover ring-2 ring-amber-400"
                   />
@@ -281,7 +281,7 @@ const About = () => {
                 <div className="relative bg-white p-1 rounded-2xl shadow-lg">
                   <div className="relative aspect-[3/4] rounded-xl overflow-hidden">
                     <img
-                      src="/RichaMam.jpeg"
+                      src="/RichaMam.webp"
                       alt="Richa Sharma - Founder & Director"
                       loading="lazy"
                       className="w-full h-full object-cover"

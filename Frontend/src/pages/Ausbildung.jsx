@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   FiCheckCircle,
   FiDollarSign,
@@ -9,15 +9,11 @@ import {
   FiGlobe,
   FiUsers,
   FiClock,
-  FiMapPin,
   FiStar,
   FiTarget,
   FiFileText,
-  FiCalendar,
   FiArrowRight,
-  FiHeart,
   FiShield,
-  FiHome,
 } from "react-icons/fi";
 import SEO from "../components/SEO";
 import { WorkAbroadForm } from "../components/forms";
@@ -463,6 +459,7 @@ const Ausbildung = () => {
         title="Ausbildung in Germany"
         description="Ausbildung (German vocational training) — earn while you learn in Germany. Capton Visa Point provides complete guidance on Ausbildung programs, eligibility, German language training (A1–C1), visa process, and PR pathway. Trusted consultants for Indian students seeking career stability in Germany."
         keywords="Ausbildung Germany, German vocational training, earn and learn Germany, Ausbildung visa, work in Germany, Ausbildung consultants India, Ausbildung eligibility, Ausbildung admission, study work settle in Germany, PR pathway Germany, work permit Germany, German language training, learn German for Ausbildung, Ausbildung for Indian students, vocational training abroad, career in Germany, Germany work visa, Ausbildung 2026, Ausbildung 2027"
+        image="/og/ausbildung.jpg"
       />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-blue-950 text-white py-24">
@@ -546,7 +543,7 @@ const Ausbildung = () => {
             </div>
 
             <div className="relative">
-              <img
+              <img fetchPriority="high"
                 src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80"
                 alt="Ausbildung Training"
                 className="rounded-2xl shadow-2xl border-4 border-white/20"

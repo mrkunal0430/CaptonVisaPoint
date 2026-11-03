@@ -3,20 +3,34 @@ const mongoose = require('mongoose');
 const Admin = require('./models/Admin');
 const Blog = require('./models/Blog');
 
+// Usage:
+//   pnpm run seed                      create the admin (if missing) and sample blogs
+//   pnpm run seed -- --reset-password  also set the existing admin's password to ADMIN_PASSWORD
+const RESET_PASSWORD = process.argv.includes('--reset-password');
+
 const seedDatabase = async () => {
   try {
+    // Credentials must come from the environment; there are no defaults
+    const adminEmail = process.env.ADMIN_EMAIL;
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    if (!adminEmail || !adminPassword || adminPassword.length < 12) {
+      console.error('❌ Set ADMIN_EMAIL and a strong ADMIN_PASSWORD (12+ characters) in .env first.');
+      process.exit(1);
+    }
+
     // Connect to MongoDB
     await mongoose.connect(process.env.MONGO_URI);
     console.log('✅ Connected to MongoDB');
 
     // Seed Admin
-    const adminEmail = process.env.ADMIN_EMAIL || 'admin@captonvisa.com';
-    const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@123';
+    const existingAdmin = await Admin.findOne({ email: adminEmail.toLowerCase() });
 
-    const existingAdmin = await Admin.findOne({ email: adminEmail });
-    
-    if (existingAdmin) {
-      console.log('⚠️ Admin already exists:', adminEmail);
+    if (existingAdmin && RESET_PASSWORD) {
+      existingAdmin.password = adminPassword; // hashed by the pre-save hook
+      await existingAdmin.save();
+      console.log('✅ Admin password updated:', adminEmail);
+    } else if (existingAdmin) {
+      console.log('⚠️ Admin already exists:', adminEmail, '(use --reset-password to change it)');
     } else {
       await Admin.create({
         email: adminEmail,
@@ -74,7 +88,6 @@ const seedDatabase = async () => {
 
     console.log('\n🎉 Database seeding completed!');
     console.log('📧 Admin Email:', adminEmail);
-    console.log('🔐 Admin Password:', adminPassword);
     
     process.exit(0);
   } catch (error) {

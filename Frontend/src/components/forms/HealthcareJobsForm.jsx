@@ -1,7 +1,13 @@
 import { useState, useEffect, forwardRef } from "react";
 import { motion } from "framer-motion";
 import {
-  FiUser, FiSend, FiCheck, FiX, FiBriefcase, FiGlobe, FiAward, FiHeart,
+  FiUser,
+  FiSend,
+  FiCheck,
+  FiX,
+  FiGlobe,
+  FiAward,
+  FiHeart,
 } from "react-icons/fi";
 import axios from "axios";
 import { getTrackingData, trackFormSubmission } from "../../utils/tracking";
@@ -139,26 +145,26 @@ const HealthcareJobsForm = forwardRef(function HealthcareJobsForm(_, ref) {
                   </div>
                   <div>
                     <label className={labelClass}>Full Name *</label>
-                    <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} className={inputClass} placeholder="Enter your full name" required />
+                    <input aria-label="Full Name" type="text" name="fullName" value={formData.fullName} onChange={handleChange} className={inputClass} placeholder="Enter your full name" required />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className={labelClass}>Email *</label>
-                      <input type="email" name="email" value={formData.email} onChange={handleChange} className={inputClass} placeholder="your@email.com" required />
+                      <input aria-label="Email" type="email" name="email" value={formData.email} onChange={handleChange} className={inputClass} placeholder="your@email.com" required />
                     </div>
                     <div>
                       <label className={labelClass}>Phone *</label>
-                      <input type="tel" name="phone" value={formData.phone} onChange={handleChange} className={inputClass} placeholder="10-digit mobile" required />
+                      <input aria-label="Phone" type="tel" name="phone" value={formData.phone} onChange={handleChange} className={inputClass} placeholder="10-digit mobile" required />
                     </div>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className={labelClass}>City</label>
-                      <input type="text" name="city" value={formData.city} onChange={handleChange} className={inputClass} placeholder="Your city" />
+                      <input aria-label="City" type="text" name="city" value={formData.city} onChange={handleChange} className={inputClass} placeholder="Your city" />
                     </div>
                     <div>
                       <label className={labelClass}>WhatsApp Number</label>
-                      <input type="tel" name="whatsapp" value={formData.whatsapp} onChange={handleChange} className={inputClass} placeholder="Same as phone?" />
+                      <input aria-label="WhatsApp Number" type="tel" name="whatsapp" value={formData.whatsapp} onChange={handleChange} className={inputClass} placeholder="Same as phone?" />
                     </div>
                   </div>
                   <button type="button" onClick={() => validateStep1() && setStep(2)} disabled={!validateStep1()}
@@ -177,7 +183,7 @@ const HealthcareJobsForm = forwardRef(function HealthcareJobsForm(_, ref) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className={labelClass}>Qualification</label>
-                      <select name="qualification" value={formData.qualification} onChange={handleChange} className={inputClass}>
+                      <select aria-label="Qualification" name="qualification" value={formData.qualification} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="MBBS">MBBS / MD</option>
                         <option value="BSc Nursing">BSc Nursing</option>
@@ -188,7 +194,7 @@ const HealthcareJobsForm = forwardRef(function HealthcareJobsForm(_, ref) {
                     </div>
                     <div>
                       <label className={labelClass}>Specialization</label>
-                      <select name="specialization" value={formData.specialization} onChange={handleChange} className={inputClass}>
+                      <select aria-label="Specialization" name="specialization" value={formData.specialization} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="Nursing">Nursing (General / ICU / OT)</option>
                         <option value="Elderly Care">Elderly Care / Geriatric</option>
@@ -201,7 +207,7 @@ const HealthcareJobsForm = forwardRef(function HealthcareJobsForm(_, ref) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className={labelClass}>Years of Experience</label>
-                      <select name="yearsOfExperience" value={formData.yearsOfExperience} onChange={handleChange} className={inputClass}>
+                      <select aria-label="Years of Experience" name="yearsOfExperience" value={formData.yearsOfExperience} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="Fresher">Fresher</option>
                         <option value="0-2 years">0 – 2 Years</option>
@@ -212,7 +218,7 @@ const HealthcareJobsForm = forwardRef(function HealthcareJobsForm(_, ref) {
                     </div>
                     <div>
                       <label className={labelClass}>Language / License</label>
-                      <select name="languageCertification" value={formData.languageCertification} onChange={handleChange} className={inputClass}>
+                      <select aria-label="Language / License" name="languageCertification" value={formData.languageCertification} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="IELTS">IELTS</option>
                         <option value="OET">OET</option>
@@ -250,7 +256,7 @@ const HealthcareJobsForm = forwardRef(function HealthcareJobsForm(_, ref) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className={labelClass}>Passport Available?</label>
-                      <select name="passportAvailable" value={formData.passportAvailable} onChange={handleChange} className={inputClass}>
+                      <select aria-label="Passport Available?" name="passportAvailable" value={formData.passportAvailable} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="Yes">Yes</option>
                         <option value="No">No (we'll guide you)</option>
@@ -258,7 +264,7 @@ const HealthcareJobsForm = forwardRef(function HealthcareJobsForm(_, ref) {
                     </div>
                     <div>
                       <label className={labelClass}>When do you plan to go?</label>
-                      <select name="planToGo" value={formData.planToGo} onChange={handleChange} className={inputClass}>
+                      <select aria-label="When do you plan to go?" name="planToGo" value={formData.planToGo} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="ASAP">As soon as possible</option>
                         <option value="Within 3 months">Within 3 months</option>

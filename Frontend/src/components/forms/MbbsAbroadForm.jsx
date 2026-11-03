@@ -7,7 +7,6 @@ import {
   FiX,
   FiBook,
   FiGlobe,
-  FiDollarSign,
 } from "react-icons/fi";
 import axios from "axios";
 import { getTrackingData, trackFormSubmission } from "../../utils/tracking";
@@ -209,7 +208,7 @@ const MbbsAbroadForm = ({
 
             <div>
               <label className={labelClass}>Full Name *</label>
-              <input
+              <input aria-label="Full Name"
                 type="text"
                 name="fullName"
                 value={formData.fullName}
@@ -223,7 +222,7 @@ const MbbsAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Email *</label>
-                <input
+                <input aria-label="Email"
                   type="email"
                   name="email"
                   value={formData.email}
@@ -235,7 +234,7 @@ const MbbsAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>Phone *</label>
-                <input
+                <input aria-label="Phone"
                   type="tel"
                   name="phone"
                   value={formData.phone}
@@ -250,7 +249,7 @@ const MbbsAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>City</label>
-                <input
+                <input aria-label="City"
                   type="text"
                   name="city"
                   value={formData.city}
@@ -261,7 +260,7 @@ const MbbsAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>WhatsApp Number</label>
-                <input
+                <input aria-label="WhatsApp Number"
                   type="tel"
                   name="whatsapp"
                   value={formData.whatsapp}
@@ -298,7 +297,7 @@ const MbbsAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>PCB Studied in 12th?</label>
-                <select
+                <select aria-label="PCB Studied in 12th?"
                   name="pcbStudied"
                   value={formData.pcbStudied}
                   onChange={handleChange}
@@ -311,7 +310,7 @@ const MbbsAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>PCB Percentage</label>
-                <select
+                <select aria-label="PCB Percentage"
                   name="pcbPercentage"
                   value={formData.pcbPercentage}
                   onChange={handleChange}
@@ -327,7 +326,7 @@ const MbbsAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label className={labelClass}>NEET Appeared?</label>
-                <select
+                <select aria-label="NEET Appeared?"
                   name="neetAppeared"
                   value={formData.neetAppeared}
                   onChange={handleChange}
@@ -340,7 +339,7 @@ const MbbsAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>NEET Qualified?</label>
-                <select
+                <select aria-label="NEET Qualified?"
                   name="neetQualified"
                   value={formData.neetQualified}
                   onChange={handleChange}
@@ -353,7 +352,7 @@ const MbbsAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>NEET Score</label>
-                <input
+                <input aria-label="NEET Score"
                   type="number"
                   name="neetScore"
                   value={formData.neetScore}
@@ -399,7 +398,7 @@ const MbbsAbroadForm = ({
 
             <div>
               <label className={labelClass}>Budget (Total Course Fee)</label>
-              <select
+              <select aria-label="Budget (Total Course Fee)"
                 name="budgetMbbsAbroad"
                 value={formData.budgetMbbsAbroad}
                 onChange={handleChange}
@@ -438,7 +437,7 @@ const MbbsAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Passport Available?</label>
-                <select
+                <select aria-label="Passport Available?"
                   name="passportAvailable"
                   value={formData.passportAvailable}
                   onChange={handleChange}
@@ -451,7 +450,7 @@ const MbbsAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>When do you plan to go?</label>
-                <select
+                <select aria-label="When do you plan to go?"
                   name="planToGo"
                   value={formData.planToGo}
                   onChange={handleChange}

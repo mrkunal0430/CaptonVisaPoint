@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -14,7 +14,6 @@ import {
   FiBook,
   FiGlobe,
   FiClock,
-  FiFileText,
 } from "react-icons/fi";
 import SEO from "../components/SEO";
 import HealthcareJobsForm from "../components/forms/HealthcareJobsForm";

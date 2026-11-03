@@ -1,6 +1,4 @@
-import React from "react";
 import { Link } from "react-router-dom";
-// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import {
   FiDollarSign,
@@ -381,8 +379,8 @@ const MbbsAbroad = () => {
 
               {/* Doctor Image */}
               <div className="relative z-10">
-                <img
-                  src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&h=800&fit=crop&crop=top"
+                <img fetchPriority="high"
+                  src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&h=800&fit=crop&crop=top&auto=format&q=75"
                   alt="Medical Professional"
                   className="w-[280px] sm:w-[350px] lg:w-[420px] h-auto object-cover rounded-3xl shadow-2xl"
                 />

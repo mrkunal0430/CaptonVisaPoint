@@ -7,7 +7,6 @@ import {
   FiCalendar,
   FiUser,
   FiArrowRight,
-  FiSearch,
   FiGlobe,
   FiBookOpen,
   FiTrendingUp,
@@ -15,16 +14,6 @@ import {
 import axios from "axios";
 
 const API_URL = import.meta.env.VITE_API_URL;
-
-const categories = [
-  { id: "all", name: "All Articles", icon: FiBookOpen },
-  { id: "Visa Updates", name: "Visa Updates", icon: FiGlobe },
-  { id: "Study Abroad", name: "Study Abroad", icon: FiTrendingUp },
-  { id: "MBBS", name: "MBBS Abroad", icon: FiBookOpen },
-  { id: "Coaching", name: "Test Prep", icon: FiBookOpen },
-  { id: "Immigration", name: "Immigration", icon: FiGlobe },
-  { id: "Scholarships", name: "Scholarships", icon: FiTrendingUp },
-];
 
 const Blog = () => {
   const [blogs, setBlogs] = useState([]);
@@ -236,7 +225,7 @@ const Blog = () => {
                         className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col h-full"
                       >
                         <div className="h-52 overflow-hidden relative">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={getBlogImageUrl(post)}
                             alt={post.altTag || post.title}
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"

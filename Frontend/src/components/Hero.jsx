@@ -1,11 +1,10 @@
-import React, { useState, memo } from "react";
+import { useState, memo } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   FiArrowRight,
   FiCheckCircle,
   FiAward,
-  FiBookOpen,
   FiSend,
   FiHelpCircle,
   FiPhoneCall,
@@ -57,12 +56,19 @@ const services = [
     icon: "🏥",
     image: "/Home_Hero/6.webp",
     stats: { highlight: "UAE | Germany", benefit: "Direct Placement" },
-    link: "/healthcare",
+    link: "/jobs-abroad/healthcare",
   },
 ];
 
-const ServiceCard = memo(({ service }) => (
-  <Link to={service.link} className="block flex-shrink-0">
+// `duplicate` copies only exist to make the marquee loop seamlessly: hide them
+// from screen readers/keyboard and let their (already cached) images load lazily.
+const ServiceCard = memo(({ service, duplicate = false, priority = false }) => (
+  <Link
+    to={service.link}
+    className="block flex-shrink-0"
+    aria-hidden={duplicate || undefined}
+    tabIndex={duplicate ? -1 : undefined}
+  >
     <div className="relative group cursor-pointer">
       <div
         className="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg sm:shadow-xl border border-white/20 transition-all duration-500 group-hover:shadow-2xl group-hover:shadow-blue-500/15 group-hover:border-blue-300/40
@@ -73,8 +79,10 @@ const ServiceCard = memo(({ service }) => (
       >
         <img
           src={service.image}
-          alt={service.name}
-          loading="lazy"
+          alt={duplicate ? "" : service.name}
+          loading={duplicate ? "lazy" : "eager"}
+          fetchPriority={priority ? "high" : undefined}
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
@@ -195,7 +203,12 @@ const Hero = () => {
         <div className="overflow-hidden">
           <div className="hero-marquee-track flex gap-3 sm:gap-4 md:gap-6 lg:gap-8">
             {marqueeServices.map((service, idx) => (
-              <ServiceCard key={idx} service={service} />
+              <ServiceCard
+                key={idx}
+                service={service}
+                duplicate={idx >= services.length}
+                priority={idx === 0}
+              />
             ))}
           </div>
         </div>
@@ -218,18 +231,18 @@ const Hero = () => {
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-stretch justify-center gap-2.5 min-[400px]:gap-3 sm:gap-4 max-w-[320px] min-[400px]:max-w-sm sm:max-w-3xl xl:max-w-none">
             {/* 1: Free Eligibility Check */}
             <Link to="/eligibility-check" className="block">
-              <button className="group relative w-full h-full sm:w-auto px-3 min-[400px]:px-5 sm:px-6 py-2.5 min-[400px]:py-3 sm:py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 rounded-lg sm:rounded-xl hover:from-amber-600 hover:to-amber-700 text-white font-semibold text-[11px] min-[400px]:text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 sm:gap-2 shadow-lg shadow-amber-500/20 hover:shadow-xl hover:shadow-amber-500/30 hover:-translate-y-0.5 text-center leading-tight sm:whitespace-nowrap">
+              <span className="group relative w-full h-full sm:w-auto px-3 min-[400px]:px-5 sm:px-6 py-2.5 min-[400px]:py-3 sm:py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 rounded-lg sm:rounded-xl hover:from-amber-600 hover:to-amber-700 text-white font-semibold text-[11px] min-[400px]:text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 sm:gap-2 shadow-lg shadow-amber-500/20 hover:shadow-xl hover:shadow-amber-500/30 hover:-translate-y-0.5 text-center leading-tight sm:whitespace-nowrap">
                 <FiSend className="text-sm sm:text-base shrink-0" />
                 Free Eligibility Check
-              </button>
+              </span>
             </Link>
 
             {/* 2: Call Us — triggers phone dialer */}
             <a href="tel:+919914773125" className="block">
-              <button className="group relative w-full h-full sm:w-auto px-3 min-[400px]:px-5 sm:px-6 py-2.5 min-[400px]:py-3 sm:py-3.5 bg-blue-700 rounded-lg sm:rounded-xl hover:bg-blue-800 text-white font-semibold text-[11px] min-[400px]:text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 sm:gap-2 shadow-lg shadow-blue-700/20 hover:shadow-xl hover:shadow-blue-700/30 hover:-translate-y-0.5 text-center leading-tight sm:whitespace-nowrap">
+              <span className="group relative w-full h-full sm:w-auto px-3 min-[400px]:px-5 sm:px-6 py-2.5 min-[400px]:py-3 sm:py-3.5 bg-blue-700 rounded-lg sm:rounded-xl hover:bg-blue-800 text-white font-semibold text-[11px] min-[400px]:text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 sm:gap-2 shadow-lg shadow-blue-700/20 hover:shadow-xl hover:shadow-blue-700/30 hover:-translate-y-0.5 text-center leading-tight sm:whitespace-nowrap">
                 <FiPhoneCall className="text-sm sm:text-base shrink-0" />
                 Don't Know? Call Us
-              </button>
+              </span>
             </a>
 
             {/* 3: Apply Now — opens inquiry popup */}
@@ -251,6 +264,7 @@ const Hero = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8 }}
         onClick={() => setShowInquiry(true)}
+        aria-label="Get free guidance"
         className="fab-safe lg:hidden fixed bottom-24 right-4 sm:right-6 z-50 bg-blue-700 p-4 rounded-full shadow-xl shadow-blue-700/30 flex items-center justify-center text-white hover:scale-110 hover:bg-blue-800 transition-all"
       >
         <FiHelpCircle size={24} />

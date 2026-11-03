@@ -9,80 +9,82 @@ import {
 } from "react-icons/fi";
 import { testimonials } from "../data/testimonialsData";
 
-const Testimonials = () => {
-  const row1 = [...testimonials.slice(0, 5), ...testimonials.slice(0, 5)];
-  const row2 = [...testimonials.slice(5), ...testimonials.slice(5)];
+// Defined at module scope so React doesn't treat it as a new component (and
+// remount every card) on each render of Testimonials
+const TestimonialCard = ({ testimonial, size = "normal" }) => (
+  <div
+    className={`p-2 testimonial-card flex-shrink-0 ${size === "large" ? "w-[340px] sm:w-[420px]" : "w-[280px] sm:w-[340px]"} mx-2 sm:mx-3`}
+  >
+    <div className="group relative h-full">
+      {/* Animated gradient border */}
+      <div
+        className={`absolute -inset-[1px] bg-gradient-to-r ${testimonial.gradient} rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 blur-sm transition-all duration-500 animate-gradient-shift`}
+      />
 
-  const TestimonialCard = ({ testimonial, size = "normal" }) => (
-    <div
-      className={`p-2 testimonial-card flex-shrink-0 ${size === "large" ? "w-[340px] sm:w-[420px]" : "w-[280px] sm:w-[340px]"} mx-2 sm:mx-3`}
-    >
-      <div className="group relative h-full">
-        {/* Animated gradient border */}
+      {/* Card content */}
+      <div className="relative h-full bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/50 group-hover:border-transparent transition-all duration-500 overflow-hidden">
+        {/* Background glow */}
         <div
-          className={`absolute -inset-[1px] bg-gradient-to-r ${testimonial.gradient} rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 blur-sm transition-all duration-500 animate-gradient-shift`}
+          className={`absolute -top-20 -right-20 w-40 h-40 bg-gradient-to-br ${testimonial.gradient} opacity-[0.07] rounded-full blur-3xl group-hover:opacity-[0.15] transition-opacity duration-500`}
         />
 
-        {/* Card content */}
-        <div className="relative h-full bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/50 group-hover:border-transparent transition-all duration-500 overflow-hidden">
-          {/* Background glow */}
-          <div
-            className={`absolute -top-20 -right-20 w-40 h-40 bg-gradient-to-br ${testimonial.gradient} opacity-[0.07] rounded-full blur-3xl group-hover:opacity-[0.15] transition-opacity duration-500`}
-          />
+        {/* Service type badge */}
+        <div
+          className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-gradient-to-r ${testimonial.gradient} text-white text-[10px] sm:text-xs font-semibold mb-3 sm:mb-4 shadow-lg`}
+        >
+          <FiAward size={10} className="sm:w-3 sm:h-3" />
+          {testimonial.type}
+        </div>
 
-          {/* Service type badge */}
-          <div
-            className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-gradient-to-r ${testimonial.gradient} text-white text-[10px] sm:text-xs font-semibold mb-3 sm:mb-4 shadow-lg`}
-          >
-            <FiAward size={10} className="sm:w-3 sm:h-3" />
-            {testimonial.type}
+        {/* Quote */}
+        <p
+          className={`text-slate-600 leading-relaxed mb-4 sm:mb-5 ${size === "large" ? "text-sm sm:text-base" : "text-xs sm:text-sm"} line-clamp-4`}
+        >
+          "{testimonial.text}"
+        </p>
+
+        {/* Rating */}
+        <div className="flex gap-0.5 sm:gap-1 mb-3 sm:mb-4">
+          {[...Array(testimonial.rating)].map((_, i) => (
+            <FiStar
+              key={i}
+              className="text-amber-400 fill-amber-400 w-3 h-3 sm:w-4 sm:h-4"
+            />
+          ))}
+        </div>
+
+        {/* Profile section */}
+        <div className="flex items-center gap-3 pt-3 sm:pt-4 border-t border-slate-100">
+          <div className="relative">
+            <div
+              className={`absolute -inset-1 bg-gradient-to-r ${testimonial.gradient} rounded-full opacity-50 blur-sm`}
+            />
+            <img loading="lazy" decoding="async"
+              src={testimonial.image}
+              alt={testimonial.name}
+              className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover ring-2 ring-white"
+            />
           </div>
-
-          {/* Quote */}
-          <p
-            className={`text-slate-600 leading-relaxed mb-4 sm:mb-5 ${size === "large" ? "text-sm sm:text-base" : "text-xs sm:text-sm"} line-clamp-4`}
-          >
-            "{testimonial.text}"
-          </p>
-
-          {/* Rating */}
-          <div className="flex gap-0.5 sm:gap-1 mb-3 sm:mb-4">
-            {[...Array(testimonial.rating)].map((_, i) => (
-              <FiStar
-                key={i}
-                className="text-amber-400 fill-amber-400 w-3 h-3 sm:w-4 sm:h-4"
-              />
-            ))}
-          </div>
-
-          {/* Profile section */}
-          <div className="flex items-center gap-3 pt-3 sm:pt-4 border-t border-slate-100">
-            <div className="relative">
-              <div
-                className={`absolute -inset-1 bg-gradient-to-r ${testimonial.gradient} rounded-full opacity-50 blur-sm`}
-              />
-              <img
-                src={testimonial.image}
-                alt={testimonial.name}
-                className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover ring-2 ring-white"
-              />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h4 className="font-bold text-slate-800 text-sm sm:text-base truncate">
-                {testimonial.name}
-              </h4>
-              <div className="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500">
-                <FiMapPin size={10} className="text-slate-400" />
-                <span className="truncate">
-                  {testimonial.role} • {testimonial.destination}
-                </span>
-              </div>
+          <div className="flex-1 min-w-0">
+            <h4 className="font-bold text-slate-800 text-sm sm:text-base truncate">
+              {testimonial.name}
+            </h4>
+            <div className="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500">
+              <FiMapPin size={10} className="text-slate-400" />
+              <span className="truncate">
+                {testimonial.role} • {testimonial.destination}
+              </span>
             </div>
           </div>
         </div>
       </div>
     </div>
-  );
+  </div>
+);
+
+const Testimonials = () => {
+  const row1 = [...testimonials.slice(0, 5), ...testimonials.slice(0, 5)];
+  const row2 = [...testimonials.slice(5), ...testimonials.slice(5)];
 
   const stats = [
     {

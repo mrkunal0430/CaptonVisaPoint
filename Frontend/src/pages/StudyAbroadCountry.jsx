@@ -1,6 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
-// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import {
   FiArrowRight,
@@ -12,8 +11,6 @@ import {
   FiArrowLeft,
   FiStar,
   FiFileText,
-  FiHome,
-  FiDollarSign,
   FiClock,
 } from "react-icons/fi";
 import SEO from "../components/SEO";
@@ -183,7 +180,7 @@ const UniversityMinimalSlider = ({ universities, countryId }) => {
 
                 <div className="relative z-10">
                   <div className="relative aspect-video rounded-2xl overflow-hidden mb-4 shadow-sm">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={uni.image}
                       alt={uni.name}
                       className="w-full h-full object-cover group-hover/card:scale-110 transition-transform duration-700"
@@ -244,6 +241,7 @@ const StudyAbroadCountry = () => {
   if (!countryData) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <SEO title="Country Not Found" noindex />
         <div className="text-center">
           <h1 className="text-4xl font-bold text-slate-900 mb-4">
             Country Not Found
@@ -312,7 +310,7 @@ const StudyAbroadCountry = () => {
       {/* Hero Banner */}
       <section className="relative h-auto min-h-[440px] sm:h-[60vh] sm:min-h-[500px] py-16 sm:py-0 flex items-center overflow-hidden">
         <div className="absolute inset-0">
-          <img
+          <img fetchPriority="high"
             src={countryData.bannerImage}
             alt={countryData.name}
             className="w-full h-full object-cover"
@@ -581,7 +579,7 @@ const StudyAbroadCountry = () => {
               >
                 {/* Country Image */}
                 <div className="relative h-40 overflow-hidden">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={c.bannerImage}
                     alt={`Study in ${c.name}`}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
@@ -600,7 +598,7 @@ const StudyAbroadCountry = () => {
                     </span>
                   )}
                   <div className="absolute bottom-3 left-4 right-3 flex items-center gap-2">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={getFlagUrlByCode(
                         {
                           germany: "de",

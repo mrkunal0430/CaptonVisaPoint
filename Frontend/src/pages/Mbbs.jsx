@@ -1,10 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FiCheckCircle,
-  FiChevronDown,
-  FiPhone,
   FiStar,
   FiArrowRight,
   FiChevronRight,
@@ -37,14 +35,6 @@ const SectionTitle = ({ children, className = "" }) => (
 /* ═══════════════ MAIN PAGE ═══════════════ */
 const Mbbs = () => {
   const [openFaq, setOpenFaq] = useState(null);
-  const [tIdx, setTIdx] = useState(0);
-  useEffect(() => {
-    const t = setInterval(
-      () => setTIdx((p) => (p + 1) % mbbsTestimonials.length),
-      5000,
-    );
-    return () => clearInterval(t);
-  }, []);
 
   return (
     <div className="overflow-x-hidden">
@@ -59,7 +49,7 @@ const Mbbs = () => {
       <div className="lg:hidden">
         {/* Banner image — standalone, not a background */}
         <div className="relative w-full aspect-[16/8] sm:aspect-[16/7] overflow-hidden">
-          <img
+          <img fetchPriority="high"
             src="/mbbs-assets/Mbbs_hero_BANNER.webp"
             alt="MBBS Abroad - Medical University Campus"
             className="w-full h-full object-cover object-[65%_center]"
@@ -134,7 +124,7 @@ const Mbbs = () => {
 
       {/* --- Desktop Hero: Full background overlay layout --- */}
       <section className="relative overflow-hidden hidden lg:block">
-        <img
+        <img fetchPriority="high"
           src="/mbbs-assets/Mbbs_hero_BANNER.webp"
           alt="MBBS Abroad - Medical University Campus"
           className="absolute inset-0 w-full h-full object-cover object-center"
@@ -618,7 +608,7 @@ const Mbbs = () => {
 
                 {/* Author */}
                 <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={t.image}
                     alt={t.name}
                     className="w-11 h-11 rounded-full object-cover ring-2 ring-blue-500/40 ring-offset-2 ring-offset-slate-900"

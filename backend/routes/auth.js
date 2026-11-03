@@ -1,18 +1,36 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
+const rateLimit = require('express-rate-limit');
 const Admin = require('../models/Admin');
+const { protect } = require('../middleware/auth');
 
 const router = express.Router();
+
+// Brute-force protection: 10 attempts per 15 minutes per IP + email
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) =>
+    `${rateLimit.ipKeyGenerator(req.ip)}|${String(req.body?.email || '').toLowerCase()}`,
+  message: { message: 'Too many login attempts. Please try again in 15 minutes.' },
+});
+
+// Compared against when the email is unknown, so the response time does not
+// reveal whether an admin account exists
+const DUMMY_HASH = bcrypt.hashSync('timing-safe-placeholder', 10);
 
 // @route   POST /api/auth/login
 // @desc    Authenticate admin & get token
 // @access  Public
-router.post('/login', async (req, res) => {
+router.post('/login', loginLimiter, async (req, res) => {
   try {
     const { email, password } = req.body;
 
     // Validate input
-    if (!email || !password) {
+    if (!email || !password || typeof email !== 'string' || typeof password !== 'string') {
       return res.status(400).json({ message: 'Please provide email and password' });
     }
 
@@ -20,6 +38,7 @@ router.post('/login', async (req, res) => {
     const admin = await Admin.findOne({ email: email.toLowerCase() });
 
     if (!admin) {
+      await bcrypt.compare(password, DUMMY_HASH);
       return res.status(401).json({ message: 'Invalid credentials' });
     }
 
@@ -55,25 +74,8 @@ router.post('/login', async (req, res) => {
 // @route   GET /api/auth/me
 // @desc    Get current admin
 // @access  Private
-router.get('/me', async (req, res) => {
-  try {
-    const token = req.headers.authorization?.split(' ')[1];
-    
-    if (!token) {
-      return res.status(401).json({ message: 'No token provided' });
-    }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const admin = await Admin.findById(decoded.id).select('-password');
-
-    if (!admin) {
-      return res.status(404).json({ message: 'Admin not found' });
-    }
-
-    res.json({ admin });
-  } catch (error) {
-    res.status(401).json({ message: 'Invalid token' });
-  }
+router.get('/me', protect, (req, res) => {
+  res.json({ admin: req.admin });
 });
 
 module.exports = router;

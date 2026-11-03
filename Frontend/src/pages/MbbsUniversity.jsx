@@ -1,6 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
-// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import {
   FiArrowLeft,
@@ -902,7 +901,7 @@ const universityData = {
     medium: "English",
     recognition: "WHO, NMC, FAIMER",
     banner:
-      "https://images.unsplash.com/photo-1571940747783-5d5db2ac5ce5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+      "https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
     about:
       "Kyrgyz State Medical Academy (KSMA), officially named after I.K. Akhunbaev, is the oldest and most prestigious government medical university in Kyrgyzstan — ranked #1 in the country. Founded on September 1, 1939, with just 200 students and support from leading medical schools in Moscow, Leningrad, and Tashkent, KSMA has grown into a leading Central Asian medical institution over 85+ years. The academy graduated its first batch of 120 doctors in 1943 and received Academy status by presidential decree in 1996. KSMA offers an English-medium MBBS program recognized by WHO, NMC (India), and listed in WDOMS, with a very large Indian student community. The university provides dedicated FMGE/NEXT coaching and clinical training at government hospitals in Bishkek.",
     highlights: [
@@ -992,7 +991,7 @@ const universityData = {
     medium: "English",
     recognition: "WHO, NMC, FAIMER",
     banner:
-      "https://images.unsplash.com/photo-1571940747783-5d5db2ac5ce5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+      "https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
     about:
       "International School of Medicine (ISM) Central Campus, established in 2003 in Bishkek, is one of the most popular and highly-rated medical institutions in Kyrgyzstan for Indian students. ISM offers a 6-year English-medium MBBS program with a strong emphasis on practical clinical training and FMGE/NEXT exam preparation — with coaching conducted by experienced Indian professors. The university is recognized by WHO, NMC (India), and FAIMER. ISM is known for its modern infrastructure, simulation labs, and well-structured curriculum that prepares students for global medical practice. The university has a vibrant Indian student community and provides comprehensive support from admission to graduation.",
     highlights: [
@@ -2100,7 +2099,7 @@ const universityData = {
     medium: "English",
     recognition: "WHO, NMC, FAIMER",
     banner:
-      "https://images.unsplash.com/photo-1571940747783-5d5db2ac5ce5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+      "https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
     about:
       "International School of Medicine (ISM) Issyk-Kul campus is a branch of the ISM network, located near the scenic Issyk-Kul Lake. It offers an English-medium MBBS program recognized by WHO and NMC. The campus provides a peaceful studying environment surrounded by nature.",
     highlights: [
@@ -2135,7 +2134,7 @@ const universityData = {
     medium: "English",
     recognition: "WHO, NMC, FAIMER",
     banner:
-      "https://images.unsplash.com/photo-1571940747783-5d5db2ac5ce5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+      "https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
     about:
       "Kyrgyz-Uzbek International University in Osh is a joint international university offering medical education. It provides an affordable English-medium MBBS program recognized by WHO and NMC. Located in Osh, Kyrgyzstan's second-largest city.",
     highlights: [
@@ -2170,7 +2169,7 @@ const universityData = {
     medium: "English",
     recognition: "WHO, NMC, FAIMER",
     banner:
-      "https://images.unsplash.com/photo-1571940747783-5d5db2ac5ce5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+      "https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
     about:
       "International Medical University (IMU) in Bishkek is a popular choice for Indian students in Kyrgyzstan. The university offers a comprehensive English-medium MBBS program with clinical training at city hospitals. IMU is recognized by WHO and NMC.",
     highlights: [
@@ -2944,7 +2943,7 @@ const universityData = {
     medium: "English",
     recognition: "WHO, NMC (FMGE/NEXT required), EU Directive 2005/36/EC, FAIMER",
     banner:
-      "https://images.unsplash.com/photo-1591804774246-e8e50e53a8f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+      "/mbbs-assets/Mbbs_hero_BANNER.webp",
     about:
       "Medical University of Sofia (MU-Sofia) is the oldest and most prestigious medical institution in Bulgaria, founded in 1917. It is the largest medical university in Southeast Europe and ranks among the top 800 universities globally. MU-Sofia offers a 6-year English-medium MBBS program that is recognized by WHO, NMC (India), FAIMER, and the European Union under Directive 2005/36/EC — meaning graduates can practice across all 27 EU countries. The university is affiliated with renowned teaching hospitals in Sofia, offering extensive clinical training across multiple medical specialties. Sofia, Bulgaria's vibrant capital, combines a modern European lifestyle with a very affordable cost of living. MU-Sofia has decades of experience training international students and has a large and active Indian student community.",
     highlights: [
@@ -3000,7 +2999,7 @@ const universityData = {
     medium: "English",
     recognition: "WHO, NMC (FMGE/NEXT required), EU Directive 2005/36/EC, FAIMER",
     banner:
-      "https://images.unsplash.com/photo-1591804774246-e8e50e53a8f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+      "/mbbs-assets/Mbbs_hero_BANNER.webp",
     about:
       "Medical University of Plovdiv (MU-Plovdiv), established in 1945, is the second-largest medical university in Bulgaria and one of the most popular choices for Indian students pursuing MBBS in Europe. Located in Plovdiv — the European Capital of Culture 2019 and Bulgaria's second-largest city — MU-Plovdiv offers a 6-year English-medium MBBS program recognized by WHO, NMC India, FAIMER, and the EU. The university has extensive clinical training partnerships with the St. George University Multiprofile Hospital in Plovdiv, one of the largest hospitals in Bulgaria. With decades of experience educating international students, MU-Plovdiv provides strong academic support and a welcoming environment for Indian students.",
     highlights: [
@@ -3056,7 +3055,7 @@ const universityData = {
     medium: "English",
     recognition: "WHO, NMC (FMGE/NEXT required), EU Directive 2005/36/EC, FAIMER",
     banner:
-      "https://images.unsplash.com/photo-1591804774246-e8e50e53a8f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+      "/mbbs-assets/Mbbs_hero_BANNER.webp",
     about:
       "Medical University 'Prof. Dr. Paraskev Stoyanov' — Varna (MU-Varna), established in 1961, is a leading medical institution located in Varna, Bulgaria's Black Sea coastal city and third-largest city. MU-Varna offers a prestigious 6-year English-medium MBBS program recognized by WHO, NMC (India), FAIMER, and the European Union. The university is known for its modern infrastructure, including the University Multiprofile Hospital for Active Treatment (UMHAT St. Marina) — one of Bulgaria's most advanced medical centers. Varna offers a unique combination of quality medical education with an exceptional quality of life, situated on the Black Sea coast with beautiful beaches, a warm climate, and very affordable living costs.",
     highlights: [
@@ -3112,7 +3111,7 @@ const universityData = {
     medium: "English",
     recognition: "WHO, NMC (FMGE/NEXT required), EU Directive 2005/36/EC, FAIMER",
     banner:
-      "https://images.unsplash.com/photo-1591804774246-e8e50e53a8f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+      "/mbbs-assets/Mbbs_hero_BANNER.webp",
     about:
       "Medical University of Pleven (MU-Pleven), established in 1974, is a specialized medical university located in the central Bulgarian city of Pleven. MU-Pleven is well-regarded for its highly practical, clinically oriented MBBS curriculum with a strong focus on hands-on training. The university owns and operates UMHAT Dr. Georgi Stranski — a large multi-specialty university hospital providing students with early and extensive clinical exposure. Degrees from MU-Pleven are recognized by WHO, NMC (India), FAIMER, and the EU, making them valid across Europe. MU-Pleven offers the most affordable tuition fees among Bulgarian medical universities, making it an excellent value-for-money option for Indian students seeking EU-standard medical education.",
     highlights: [
@@ -3386,6 +3385,7 @@ const MbbsUniversity = () => {
   if (!uniData) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <SEO title="University Not Found" noindex />
         <div className="text-center">
           <h1 className="text-4xl font-bold text-slate-900 mb-4">
             University Not Found
@@ -3454,7 +3454,7 @@ const MbbsUniversity = () => {
 
       {/* Hero Banner */}
       <section className="relative h-[calc(100vh-68px)] xl:h-[calc(100vh-76px)] max-h-[600px] sm:max-h-[700px] md:max-h-[100vh] flex items-center justify-center overflow-hidden">
-        <img
+        <img fetchPriority="high"
           src={uniData.banner}
           alt={uniData.name}
           className="absolute inset-0 w-full h-full object-cover object-center"

@@ -1,6 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
-// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import {
   FiArrowLeft,
@@ -108,7 +107,7 @@ const UniversityMinimalSlider = ({ universities, countryId }) => {
 
                 <div className="relative z-10">
                   <div className="relative aspect-video rounded-2xl overflow-hidden mb-4 shadow-sm">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={uni.image}
                       alt={uni.name}
                       className="w-full h-full object-cover group-hover/card:scale-110 transition-transform duration-700"
@@ -160,6 +159,7 @@ const UniversityDetail = () => {
   if (!countryData || !universityData) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <SEO title="University Not Found" noindex />
         <div className="text-center">
           <h1 className="text-4xl font-bold text-slate-900 mb-4">
             University Not Found
@@ -188,7 +188,7 @@ const UniversityDetail = () => {
       {/* Hero Banner */}
       <section className="relative h-[50vh] min-h-[400px] flex items-end overflow-hidden">
         <div className="absolute inset-0">
-          <img
+          <img fetchPriority="high"
             src={universityData.image}
             alt={universityData.name}
             className="w-full h-full object-cover"

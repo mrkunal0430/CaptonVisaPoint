@@ -11,12 +11,16 @@ export const germanVideos = {
 export const demoClasses = [
   {
     key: "demo1",
+    poster: "/capitals/de.webp",
+    tags: ["Beginner", "Pronunciation"],
     title: "Demo class 1: German for A1 beginners",
     description:
       "Learn basic greetings, introductions, pronunciation and everyday expressions in this beginner-friendly sample session.",
   },
   {
     key: "demo2",
+    poster: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=900&q=70",
+    tags: ["Grammar", "Speaking"],
     title: "Demo class 2: Sentence building and speaking",
     description:
       "Experience a sample lesson covering sentence formation, common verbs, useful vocabulary and practical speaking exercises.",
@@ -37,21 +41,25 @@ export const coreSkills = [
   {
     icon: FiMessageSquare,
     title: "Speaking",
+    de: "Sprechen",
     desc: "Build confidence in everyday conversations.",
   },
   {
     icon: FiHeadphones,
     title: "Listening",
+    de: "Hören",
     desc: "Understand spoken German more effectively.",
   },
   {
     icon: FiBookOpen,
     title: "Reading",
+    de: "Lesen",
     desc: "Understand everyday and study-related texts.",
   },
   {
     icon: FiEdit3,
     title: "Writing & Grammar",
+    de: "Schreiben",
     desc: "Develop vocabulary and accurate sentence structure.",
   },
 ];

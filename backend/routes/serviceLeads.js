@@ -3,8 +3,65 @@ const ServiceLead = require('../models/ServiceLead');
 const { protect } = require('../middleware/auth');
 const { syncLeadInBackground, syncLead } = require('../services/telecrmService');
 const { mapServiceLead } = require('../services/telecrmMappers');
+const {
+  searchRegex,
+  parsePaging,
+  parseDate,
+  validateObjectId,
+  csvRow,
+} = require('../utils/query');
 
 const router = express.Router();
+router.param('id', validateObjectId);
+
+// Fields a public form may set: every schema field except the ones the server
+// pins (serviceType/jobSubType) and the admin/internal ones. Prevents visitors
+// from setting status, notes, createdAt, telecrm* etc. (mass assignment).
+const PROTECTED_FIELDS = new Set([
+  '_id', '__v', 'createdAt', 'updatedAt',
+  'serviceType', 'jobSubType',
+  'status', 'notes', 'assignedTo', 'followUpDate',
+  'telecrmStatus', 'telecrmSyncedAt', 'telecrmError', 'telecrmAttempts',
+]);
+const PUBLIC_FIELDS = Object.keys(ServiceLead.schema.paths)
+  .map((p) => p.split('.')[0])
+  .filter((p) => !PROTECTED_FIELDS.has(p));
+
+const pickPublicFields = (body = {}) =>
+  Object.fromEntries(
+    PUBLIC_FIELDS.filter((k) => body[k] !== undefined).map((k) => [k, body[k]])
+  );
+
+// Shared filter builder for the list and export routes
+const buildFilter = ({ serviceType, jobSubType, status, source, budget, startDate, endDate }) => {
+  const filter = {};
+  if (serviceType && serviceType !== 'all') filter.serviceType = String(serviceType);
+  if (jobSubType && jobSubType !== 'all') filter.jobSubType = String(jobSubType);
+  if (status && status !== 'all') filter.status = String(status);
+  if (source && source !== 'all') filter.source = String(source);
+
+  // Budget filter based on service type
+  if (budget && budget !== 'all') {
+    if (serviceType === 'MBBS_INDIA') filter.budgetMbbsIndia = String(budget);
+    else if (serviceType === 'MBBS_ABROAD') filter.budgetMbbsAbroad = String(budget);
+    else if (serviceType === 'STUDY_ABROAD') filter.budgetStudyAbroad = String(budget);
+  }
+
+  const from = parseDate(startDate);
+  const to = parseDate(endDate, true);
+  if (from || to) {
+    filter.createdAt = {};
+    if (from) filter.createdAt.$gte = from;
+    if (to) filter.createdAt.$lte = to;
+  }
+  return filter;
+};
+
+const formatDate = (value) => {
+  if (!value) return '';
+  const d = new Date(value);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 // ─── Shared helper ────────────────────────────────────────────────────────────
 /**
@@ -39,7 +96,7 @@ function handleLeadError(error, res, context) {
  */
 async function createServiceLead(req, res, base, message, context) {
   try {
-    const lead = await ServiceLead.create({ ...base, ...req.body });
+    const lead = await ServiceLead.create({ ...pickPublicFields(req.body), ...base });
     res.status(201).json({ success: true, message, leadId: lead._id });
 
     syncLeadInBackground(ServiceLead, lead, mapServiceLead(lead));
@@ -60,7 +117,8 @@ const PUBLIC_LEAD_ROUTES = [
   ['/healthcare-jobs',  { serviceType: 'WORK_ABROAD', jobSubType: 'HEALTHCARE_JOBS' },  jobsMsg('healthcare recruitment consultant'), 'Healthcare Jobs Lead'],
   ['/jobs-after-12th',  { serviceType: 'WORK_ABROAD', jobSubType: 'JOBS_AFTER_12TH' },  jobsMsg('placement consultant'),             'Jobs After 12th Lead'],
   ['/technical-jobs',   { serviceType: 'WORK_ABROAD', jobSubType: 'TECHNICAL_JOBS' },   jobsMsg('technical recruitment consultant'), 'Technical Jobs Lead'],
-  ['/hospitality-jobs', { serviceType: 'WORK_ABROAD', jobSubType: 'HOSPITALITY_JOBS' }, jobsMsg('hospitality recruitment consultant'), 'Hospitality Jobs Lead'],
+  ['/hospitality-jobs',  { serviceType: 'WORK_ABROAD', jobSubType: 'HOSPITALITY_JOBS' }, jobsMsg('hospitality recruitment consultant'), 'Hospitality Jobs Lead'],
+  ['/engineering-jobs',  { serviceType: 'WORK_ABROAD', jobSubType: 'ENGINEERING_JOBS' }, jobsMsg('engineering recruitment consultant'), 'Engineering Jobs Lead'],
 ];
 
 for (const [path, base, message, context] of PUBLIC_LEAD_ROUTES) {
@@ -74,78 +132,28 @@ for (const [path, base, message, context] of PUBLIC_LEAD_ROUTES) {
 // @access  Private (Admin only)
 router.get('/', protect, async (req, res) => {
   try {
-    const {
-      serviceType,
-      jobSubType,
-      status,
-      source,
-      budget,
-      startDate,
-      endDate,
-      search,
-      page = 1,
-      limit = 20
-    } = req.query;
+    const filter = buildFilter(req.query);
+    const { search } = req.query;
 
-    // Build filter query
-    const filter = {};
-
-    if (serviceType && serviceType !== 'all') {
-      filter.serviceType = serviceType;
-    }
-
-    if (jobSubType && jobSubType !== 'all') {
-      filter.jobSubType = jobSubType;
-    }
-
-    if (status && status !== 'all') {
-      filter.status = status;
-    }
-
-    if (source && source !== 'all') {
-      filter.source = source;
-    }
-
-    // Budget filter based on service type
-    if (budget && budget !== 'all') {
-      if (serviceType === 'MBBS_INDIA') {
-        filter.budgetMbbsIndia = budget;
-      } else if (serviceType === 'MBBS_ABROAD') {
-        filter.budgetMbbsAbroad = budget;
-      } else if (serviceType === 'STUDY_ABROAD') {
-        filter.budgetStudyAbroad = budget;
-      }
-    }
-
-    // Date range filter
-    if (startDate || endDate) {
-      filter.createdAt = {};
-      if (startDate) {
-        filter.createdAt.$gte = new Date(startDate);
-      }
-      if (endDate) {
-        filter.createdAt.$lte = new Date(endDate + 'T23:59:59.999Z');
-      }
-    }
-
-    // Search by name, email, or phone
+    // Search by name, email, phone or city
     if (search) {
+      const term = searchRegex(search);
       filter.$or = [
-        { fullName: { $regex: search, $options: 'i' } },
-        { email: { $regex: search, $options: 'i' } },
-        { phone: { $regex: search, $options: 'i' } },
-        { city: { $regex: search, $options: 'i' } }
+        { fullName: term },
+        { email: term },
+        { phone: term },
+        { city: term }
       ];
     }
 
-    // Pagination
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const { page, limit, skip } = parsePaging(req.query);
 
     const [leads, total] = await Promise.all([
       ServiceLead.find(filter)
         .sort({ createdAt: -1 })
         .skip(skip)
-        .limit(parseInt(limit)),
+        .limit(limit)
+        .lean(),
       ServiceLead.countDocuments(filter)
     ]);
 
@@ -154,9 +162,9 @@ router.get('/', protect, async (req, res) => {
       leads,
       pagination: {
         total,
-        page: parseInt(page),
-        pages: Math.ceil(total / parseInt(limit)),
-        limit: parseInt(limit)
+        page,
+        pages: Math.ceil(total / limit),
+        limit
       }
     });
   } catch (error) {
@@ -170,32 +178,24 @@ router.get('/', protect, async (req, res) => {
 // @access  Private (Admin only)
 router.get('/stats', protect, async (req, res) => {
   try {
-    const [total, statusStats, serviceStats, sourceStats, recentLeads] = await Promise.all([
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+
+    const [total, statusStats, serviceStats, sourceStats, recentLeads, todayCount, weekCount] = await Promise.all([
       ServiceLead.countDocuments(),
-      ServiceLead.aggregate([
-        { $group: { _id: '$status', count: { $sum: 1 } } }
-      ]),
-      ServiceLead.aggregate([
-        { $group: { _id: '$serviceType', count: { $sum: 1 } } }
-      ]),
-      ServiceLead.aggregate([
-        { $group: { _id: '$source', count: { $sum: 1 } } }
-      ]),
+      ServiceLead.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
+      ServiceLead.aggregate([{ $group: { _id: '$serviceType', count: { $sum: 1 } } }]),
+      ServiceLead.aggregate([{ $group: { _id: '$source', count: { $sum: 1 } } }]),
       ServiceLead.find()
         .sort({ createdAt: -1 })
         .limit(5)
         .select('fullName serviceType status createdAt')
+        .lean(),
+      ServiceLead.countDocuments({ createdAt: { $gte: today } }),
+      ServiceLead.countDocuments({ createdAt: { $gte: weekAgo } })
     ]);
-
-    // Today's leads
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const todayCount = await ServiceLead.countDocuments({ createdAt: { $gte: today } });
-
-    // This week's leads
-    const weekAgo = new Date();
-    weekAgo.setDate(weekAgo.getDate() - 7);
-    const weekCount = await ServiceLead.countDocuments({ createdAt: { $gte: weekAgo } });
 
     res.json({
       success: true,
@@ -220,18 +220,8 @@ router.get('/stats', protect, async (req, res) => {
 // @access  Private (Admin only)
 router.get('/export', protect, async (req, res) => {
   try {
-    const { serviceType, status, startDate, endDate } = req.query;
-
-    const filter = {};
-    if (serviceType && serviceType !== 'all') filter.serviceType = serviceType;
-    if (status && status !== 'all') filter.status = status;
-    if (startDate || endDate) {
-      filter.createdAt = {};
-      if (startDate) filter.createdAt.$gte = new Date(startDate);
-      if (endDate) filter.createdAt.$lte = new Date(endDate + 'T23:59:59.999Z');
-    }
-
-    const leads = await ServiceLead.find(filter).sort({ createdAt: -1 });
+    const filter = buildFilter(req.query);
+    const leads = await ServiceLead.find(filter).sort({ createdAt: -1 }).lean();
 
     // Build CSV with all fields
     const headers = [
@@ -259,72 +249,72 @@ router.get('/export', protect, async (req, res) => {
       'Assigned To', 'Follow Up Date', 'Notes'
     ];
 
-    const csvRows = [headers.join(',')];
+    const csvRows = [csvRow(headers)];
 
     leads.forEach(lead => {
-      const d = new Date(lead.createdAt);
-      const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-      const row = [
-        date,
-        lead.serviceType || '',
-        lead.jobSubType || '',
-        `"${(lead.fullName || '').replace(/"/g, '""')}"`,
-        lead.email || '',
-        lead.phone || '',
-        `"${(lead.city || '').replace(/"/g, '""')}"`,
-        lead.whatsapp || '',
-        lead.status || '',
-        lead.source || '',
+      csvRows.push(csvRow([
+        formatDate(lead.createdAt),
+        lead.serviceType,
+        lead.jobSubType,
+        lead.fullName,
+        lead.email,
+        lead.phone,
+        lead.city,
+        lead.whatsapp,
+        lead.status,
+        lead.source,
         // MBBS India
-        lead.twelfthStream || '',
-        lead.physicsPercent || '',
-        lead.chemistryPercent || '',
-        lead.biologyPercent || '',
-        lead.overallPCBPercent || '',
-        lead.neetAppeared || '',
-        lead.neetScore || '',
-        lead.neetQualified || '',
-        lead.budgetMbbsIndia || lead.budgetMbbsAbroad || lead.budgetStudyAbroad || '',
-        lead.collegeCategory || '',
-        `"${(lead.statePreference || '').replace(/"/g, '""')}"`,
+        lead.twelfthStream,
+        lead.physicsPercent,
+        lead.chemistryPercent,
+        lead.biologyPercent,
+        lead.overallPCBPercent,
+        lead.neetAppeared,
+        lead.neetScore,
+        lead.neetQualified,
+        lead.budgetMbbsIndia || lead.budgetMbbsAbroad || lead.budgetStudyAbroad,
+        lead.collegeCategory,
+        lead.statePreference,
         // MBBS Abroad
-        lead.pcbStudied || '',
-        lead.pcbPercentage || '',
-        lead.passportAvailable || '',
-        lead.planToGo || '',
+        lead.pcbStudied,
+        lead.pcbPercentage,
+        lead.passportAvailable,
+        lead.planToGo,
         // Study Abroad
-        lead.highestQualification || '',
-        lead.courseType || '',
-        lead.currentPercentage || '',
-        lead.languageTest || '',
-        lead.languageScore || '',
+        lead.highestQualification,
+        lead.courseType,
+        lead.currentPercentage,
+        lead.languageTest,
+        lead.languageScore,
         // Work Abroad
-        lead.qualification || '',
-        `"${(lead.specialization || '').replace(/"/g, '""')}"`,
-        lead.yearsOfExperience || '',
-        `"${(lead.keySkills || '').replace(/"/g, '""')}"`,
-        lead.englishLevel || '',
-        lead.languageCertification || '',
-        lead.jobField || '',
-        lead.age || '',
-        lead.drivingLicense || '',
-        // Common
-        `"${(lead.countryPreferenceMbbs || lead.countryPreferenceStudy || lead.countryPreferenceWork || []).join(', ')}"`,
+        lead.qualification,
+        lead.specialization,
+        lead.yearsOfExperience,
+        lead.keySkills,
+        lead.englishLevel,
+        lead.languageCertification,
+        lead.jobField,
+        lead.age,
+        lead.drivingLicense,
+        // Common: arrays default to [], so merge all three rather than "||"
+        [
+          ...(lead.countryPreferenceMbbs || []),
+          ...(lead.countryPreferenceStudy || []),
+          ...(lead.countryPreferenceWork || []),
+        ],
         // Tracking
-        lead.utmSource || '',
-        lead.utmMedium || '',
-        `"${(lead.utmCampaign || '').replace(/"/g, '""')}"`,
-        lead.utmTerm || '',
-        lead.utmContent || '',
-        `"${(lead.landingPage || '').replace(/"/g, '""')}"`,
-        `"${(lead.referrer || '').replace(/"/g, '""')}"`,
+        lead.utmSource,
+        lead.utmMedium,
+        lead.utmCampaign,
+        lead.utmTerm,
+        lead.utmContent,
+        lead.landingPage,
+        lead.referrer,
         // Management
-        lead.assignedTo || '',
-        lead.followUpDate ? (() => { const fd = new Date(lead.followUpDate); return `${fd.getFullYear()}-${String(fd.getMonth() + 1).padStart(2, '0')}-${String(fd.getDate()).padStart(2, '0')}`; })() : '',
-        `"${(lead.notes || '').replace(/"/g, '""')}"`
-      ];
-      csvRows.push(row.join(','));
+        lead.assignedTo,
+        formatDate(lead.followUpDate),
+        lead.notes
+      ]));
     });
 
     // Add UTF-8 BOM so Excel opens the CSV correctly
@@ -374,7 +364,7 @@ router.put('/:id', protect, async (req, res) => {
     const lead = await ServiceLead.findByIdAndUpdate(
       req.params.id,
       updateData,
-      { new: true }
+      { new: true, runValidators: true }
     );
 
     if (!lead) {
@@ -383,6 +373,9 @@ router.put('/:id', protect, async (req, res) => {
 
     res.json({ success: true, lead });
   } catch (error) {
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: Object.values(error.errors)[0].message });
+    }
     console.error('Update Lead Error:', error);
     res.status(500).json({ message: 'Failed to update lead' });
   }

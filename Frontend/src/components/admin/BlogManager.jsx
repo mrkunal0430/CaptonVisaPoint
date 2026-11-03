@@ -396,10 +396,10 @@ const BlogManager = ({ token }) => {
             >
               {/* Image */}
               <div className="h-40 sm:h-44 overflow-hidden relative">
-                <img
+                <img loading="lazy" decoding="async"
                   src={getBlogImageUrl(
                     blog,
-                    "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400",
+                    "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&auto=format&q=75",
                   )}
                   alt={blog.altTag || blog.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

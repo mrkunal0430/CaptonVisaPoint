@@ -1,24 +1,13 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FiCheckCircle,
-  FiAward,
-  FiBook,
-  FiMapPin,
-  FiFileText,
   FiAlertCircle,
-  FiTrendingUp,
-  FiUsers,
-  FiCalendar,
   FiArrowRight,
   FiChevronDown,
   FiPhoneCall,
-  FiShield,
-  FiCheck,
   FiCompass,
-  FiTarget,
-  FiDollarSign,
 } from "react-icons/fi";
 import SEO from "../components/SEO";
 import { MedicalPGForm } from "../components/forms";

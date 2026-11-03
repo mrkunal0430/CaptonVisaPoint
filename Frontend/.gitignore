@@ -26,3 +26,8 @@ yarn.lock
 *.njsproj
 *.sln
 *.sw?
+
+# Environment files (keep .env.example as a template)
+.env
+.env.*
+!.env.example

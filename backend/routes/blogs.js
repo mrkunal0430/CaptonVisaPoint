@@ -3,8 +3,10 @@ const Blog = require('../models/Blog');
 const { protect } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 const cloudinary = require('../config/cloudinary');
+const { parsePaging, validateObjectId } = require('../utils/query');
 
 const router = express.Router();
+router.param('id', validateObjectId);
 
 // Helper: upload buffer to Cloudinary using a stream
 const uploadToCloudinary = (fileBuffer) => {
@@ -65,19 +67,23 @@ const generateSlug = (title) => {
 // @access  Public
 router.get('/', async (req, res) => {
   try {
-    const { category, tag, limit = 50 } = req.query;
+    const { category, tag } = req.query;
+    const { limit } = parsePaging(req.query, { defaultLimit: 50, max: 50 });
 
     const filter = { isPublished: true };
     if (category && category !== 'all') {
-      filter.category = category;
+      filter.category = String(category);
     }
     if (tag) {
-      filter.tags = tag;
+      filter.tags = String(tag);
     }
 
+    // List cards never show the body, so leave the (large) content field out
     const blogs = await Blog.find(filter)
+      .select('-content')
       .sort({ createdAt: -1 })
-      .limit(parseInt(limit));
+      .limit(limit)
+      .lean();
 
     res.json({ success: true, blogs });
   } catch (error) {
@@ -106,7 +112,7 @@ router.get('/admin', protect, async (req, res) => {
 // @access  Public
 router.get('/slug/:slug', async (req, res) => {
   try {
-    const blog = await Blog.findOne({ slug: req.params.slug, isPublished: true });
+    const blog = await Blog.findOne({ slug: String(req.params.slug), isPublished: true });
 
     if (!blog) {
       return res.status(404).json({ message: 'Blog not found' });
@@ -120,11 +126,11 @@ router.get('/slug/:slug', async (req, res) => {
 });
 
 // @route   GET /api/blogs/:id
-// @desc    Get single blog
+// @desc    Get single published blog (drafts are only visible via /admin)
 // @access  Public
 router.get('/:id', async (req, res) => {
   try {
-    const blog = await Blog.findById(req.params.id);
+    const blog = await Blog.findOne({ _id: req.params.id, isPublished: true });
 
     if (!blog) {
       return res.status(404).json({ message: 'Blog not found' });
@@ -217,25 +223,31 @@ router.put('/:id', protect, upload.single('image'), async (req, res) => {
       isPublished: isPublished !== 'false' && isPublished !== false,
     };
 
-    // Handle image update
+    // Handle image update: upload the new image first
     if (req.file) {
-      // New file uploaded: upload to Cloudinary, then delete old one
       const result = await uploadToCloudinary(req.file.buffer);
       updateData.image = { url: result.secure_url, publicId: result.public_id };
-
-      // Delete old Cloudinary image if it had a publicId
-      const oldPublicId = existingBlog.image?.publicId;
-      if (oldPublicId) {
-        await deleteFromCloudinary(oldPublicId);
-      }
     }
     // If no file provided, image stays unchanged
 
-    const blog = await Blog.findByIdAndUpdate(
-      req.params.id,
-      updateData,
-      { new: true, runValidators: true }
-    );
+    let blog;
+    try {
+      blog = await Blog.findByIdAndUpdate(
+        req.params.id,
+        updateData,
+        { new: true, runValidators: true }
+      );
+    } catch (dbError) {
+      // DB update failed: remove the just-uploaded image so it isn't orphaned
+      if (updateData.image) await deleteFromCloudinary(updateData.image.publicId);
+      throw dbError;
+    }
+
+    // Only delete the old image once the blog points at the new one
+    const oldPublicId = existingBlog.image?.publicId;
+    if (updateData.image && oldPublicId) {
+      await deleteFromCloudinary(oldPublicId);
+    }
 
     res.json({
       success: true,

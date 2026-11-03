@@ -28,7 +28,6 @@ const CVPEvaluation = () => {
       ref={ref}
       to="/eligibility-check"
       className="group flex items-center gap-4 sm:gap-5 shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
-      aria-label="CVP Evaluation System — see your eligibility score"
     >
       <div className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0">
         <svg viewBox="0 0 60 60" className="w-full h-full -rotate-90">

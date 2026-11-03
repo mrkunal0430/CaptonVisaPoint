@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -277,4 +275,21 @@ a:not(.blog-content a):not(p a):not(li a) {
 .fab-safe {
   margin-bottom: env(safe-area-inset-bottom);
   margin-right: env(safe-area-inset-right);
+}
+
+/* Respect the OS "reduce motion" setting: stop decorative infinite animations.
+   Only affects visitors who turned that setting on; everyone else sees no change. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .hero-marquee-track,
+  .animate-float-slow,
+  .animate-float-slow-reverse,
+  .animate-gradient-x,
+  .animate-gradient-shift,
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
 }

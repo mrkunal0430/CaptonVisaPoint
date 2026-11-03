@@ -21,7 +21,7 @@ const DISMISS_KEY = "cvp_welcome_popup_dismissed"; // sessionStorage: closed thi
 const SUBMIT_KEY = "cvp_welcome_popup_submitted"; // localStorage: timestamp of enquiry
 const SUBMIT_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000;
 // Pages that already are a form — don't interrupt them
-const EXCLUDED_PATHS = ["/contact", "/eligibility-check"];
+const EXCLUDED_PATHS = ["/contact", "/eligibility-check", "/german-language"];
 
 // "service" must match the Lead model enum; anything else is noted in the message
 const INTERESTS = [
@@ -94,7 +94,6 @@ const WelcomeEnquiryPopup = () => {
       window.removeEventListener("keydown", onKey);
       clearTimeout(focusTimer);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   const close = () => {
@@ -209,7 +208,7 @@ const WelcomeEnquiryPopup = () => {
               <div className="relative">
                 <div className="flex items-center gap-3">
                   <img
-                    src="/logo.png"
+                    src="/logo.webp"
                     alt=""
                     className="w-11 h-11 object-contain bg-white rounded-full p-0.5"
                   />

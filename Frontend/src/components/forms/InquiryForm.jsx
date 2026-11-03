@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   FiSend,
@@ -185,7 +185,7 @@ const InquiryForm = ({
         >
           <div className="relative group">
             <FiUser className="absolute top-3.5 left-3 text-slate-400 group-focus-within:text-brand-blue transition-colors" />
-            <input
+            <input aria-label="Full Name"
               type="text"
               name="name"
               placeholder="Full Name"
@@ -198,7 +198,7 @@ const InquiryForm = ({
 
           <div className="relative group">
             <FiMail className="absolute top-3.5 left-3 text-slate-400 group-focus-within:text-brand-blue transition-colors" />
-            <input
+            <input aria-label="Email Address"
               type="email"
               name="email"
               placeholder="Email Address"
@@ -211,7 +211,7 @@ const InquiryForm = ({
 
           <div className="relative group">
             <FiPhone className="absolute top-3.5 left-3 text-slate-400 group-focus-within:text-brand-blue transition-colors" />
-            <input
+            <input aria-label="Phone Number"
               type="tel"
               name="phone"
               placeholder="Phone Number"
@@ -224,7 +224,7 @@ const InquiryForm = ({
 
           <div className="relative group">
             <FiMapPin className="absolute top-3.5 left-3 text-slate-400 group-focus-within:text-brand-blue transition-colors" />
-            <input
+            <input aria-label="City"
               type="text"
               name="city"
               placeholder="City"
@@ -238,7 +238,7 @@ const InquiryForm = ({
           {showCountry && (
             <div className="relative group">
               <FiGlobe className="absolute top-3.5 left-3 text-slate-400 group-focus-within:text-brand-blue transition-colors shrink-0" />
-              <select
+              <select aria-label="Country"
                 name="country"
                 value={formData.country}
                 onChange={handleChange}
@@ -268,7 +268,7 @@ const InquiryForm = ({
             {showNeetScore ? (
               <>
                 <FiActivity className="absolute top-3.5 left-3 text-slate-400 group-focus-within:text-brand-blue transition-colors" />
-                <input
+                <input aria-label="Your NEET Score (0 – 720)"
                   type="number"
                   name="education"
                   placeholder="Your NEET Score (0 – 720)"
@@ -282,7 +282,7 @@ const InquiryForm = ({
             ) : (
               <>
                 <FiBookOpen className="absolute top-3.5 left-3 text-slate-400 group-focus-within:text-brand-blue transition-colors" />
-                <select
+                <select aria-label="Education"
                   name="education"
                   value={formData.education}
                   onChange={handleChange}
@@ -303,7 +303,7 @@ const InquiryForm = ({
 
           <div className="relative group">
             <FiMessageSquare className="absolute top-3.5 left-3 text-slate-400 group-focus-within:text-brand-blue transition-colors" />
-            <textarea
+            <textarea aria-label="Your Message"
               name="message"
               placeholder="Your Message"
               rows={isCompact ? "2" : "3"}

@@ -94,32 +94,3 @@ export const trackFormSubmission = (serviceType, formData) => {
     source: formData.source,
   });
 };
-
-/**
- * Generate WhatsApp message with lead summary
- */
-export const generateWhatsAppMessage = (formData, serviceType) => {
-  const serviceName = {
-    'MBBS_INDIA': 'MBBS in India',
-    'MBBS_ABROAD': 'MBBS Abroad',
-    'STUDY_ABROAD': 'Study Abroad',
-    'WORK_ABROAD': 'Work Abroad',
-  }[serviceType] || serviceType;
-
-  let message = `Hi! I just submitted an inquiry for *${serviceName}* on your website.\n\n`;
-  message += `*Name:* ${formData.fullName}\n`;
-  message += `*Phone:* ${formData.phone}\n`;
-  message += `*Email:* ${formData.email}\n`;
-
-  if (formData.city) message += `*City:* ${formData.city}\n`;
-
-  return encodeURIComponent(message);
-};
-
-/**
- * Open WhatsApp with pre-filled message
- */
-export const openWhatsApp = (formData, serviceType, phoneNumber = '919876543210') => {
-  const message = generateWhatsAppMessage(formData, serviceType);
-  window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
-};

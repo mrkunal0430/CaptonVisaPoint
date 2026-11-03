@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -18,7 +18,8 @@ import {
 import InquiryForm from "../components/forms/InquiryForm";
 import SEO from "../components/SEO";
 
-import { countryData, defaultCountryData } from "../data/mbbsData";
+import { countryData } from "../data/mbbsData";
+import NotFound from "./NotFound";
 
 // Infinite Marquee Slider Component
 const InfiniteMarqueeSlider = ({ items, renderCard, speed = 35 }) => {
@@ -90,15 +91,12 @@ const InfiniteMarqueeSlider = ({ items, renderCard, speed = 35 }) => {
 const MbbsCountry = () => {
   const { country } = useParams();
   const countryKey = country?.toLowerCase() || "russia";
-  const data = countryData[countryKey] || {
-    ...defaultCountryData,
-    name: country
-      ? country.charAt(0).toUpperCase() + country.slice(1)
-      : "Russia",
-  };
-  const countryName =
-    data.name ||
-    (country ? country.charAt(0).toUpperCase() + country.slice(1) : "Russia");
+  const data = countryData[countryKey];
+
+  // Unknown slugs get a real 404 instead of a generic "MBBS in <anything>" page
+  if (!data) return <NotFound />;
+
+  const countryName = data.name;
 
   // Get other countries for "Explore Other Countries" section
   const otherCountries = Object.entries(countryData)
@@ -129,7 +127,7 @@ const MbbsCountry = () => {
       />
       {/* Banner */}
       <section className="relative h-[300px] sm:h-[400px] md:h-[450px] lg:h-[500px] xl:h-[550px] flex items-center justify-center overflow-hidden">
-        <img
+        <img fetchPriority="high"
           src={data.bannerImage}
           alt={countryName}
           className="absolute inset-0 w-full h-full object-cover object-center"
@@ -621,7 +619,7 @@ const MbbsCountry = () => {
               >
                 {/* Country Image with parallax-like overlay */}
                 <div className="relative h-40 overflow-hidden">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={c.bannerImage}
                     alt={`MBBS in ${c.name}`}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"

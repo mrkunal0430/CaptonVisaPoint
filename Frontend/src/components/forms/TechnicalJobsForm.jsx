@@ -139,26 +139,26 @@ const TechnicalJobsForm = forwardRef(function TechnicalJobsForm(_, ref) {
                   </div>
                   <div>
                     <label className={labelClass}>Full Name *</label>
-                    <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} className={inputClass} placeholder="Enter your full name" required />
+                    <input aria-label="Full Name" type="text" name="fullName" value={formData.fullName} onChange={handleChange} className={inputClass} placeholder="Enter your full name" required />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className={labelClass}>Email *</label>
-                      <input type="email" name="email" value={formData.email} onChange={handleChange} className={inputClass} placeholder="your@email.com" required />
+                      <input aria-label="Email" type="email" name="email" value={formData.email} onChange={handleChange} className={inputClass} placeholder="your@email.com" required />
                     </div>
                     <div>
                       <label className={labelClass}>Phone *</label>
-                      <input type="tel" name="phone" value={formData.phone} onChange={handleChange} className={inputClass} placeholder="10-digit mobile" required />
+                      <input aria-label="Phone" type="tel" name="phone" value={formData.phone} onChange={handleChange} className={inputClass} placeholder="10-digit mobile" required />
                     </div>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className={labelClass}>City</label>
-                      <input type="text" name="city" value={formData.city} onChange={handleChange} className={inputClass} placeholder="Your city" />
+                      <input aria-label="City" type="text" name="city" value={formData.city} onChange={handleChange} className={inputClass} placeholder="Your city" />
                     </div>
                     <div>
                       <label className={labelClass}>WhatsApp Number</label>
-                      <input type="tel" name="whatsapp" value={formData.whatsapp} onChange={handleChange} className={inputClass} placeholder="Same as phone?" />
+                      <input aria-label="WhatsApp Number" type="tel" name="whatsapp" value={formData.whatsapp} onChange={handleChange} className={inputClass} placeholder="Same as phone?" />
                     </div>
                   </div>
                   <button type="button" onClick={() => validateStep1() && setStep(2)} disabled={!validateStep1()}
@@ -177,7 +177,7 @@ const TechnicalJobsForm = forwardRef(function TechnicalJobsForm(_, ref) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className={labelClass}>Qualification</label>
-                      <select name="qualification" value={formData.qualification} onChange={handleChange} className={inputClass}>
+                      <select aria-label="Qualification" name="qualification" value={formData.qualification} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="ITI">ITI</option>
                         <option value="Diploma">Diploma</option>
@@ -188,7 +188,7 @@ const TechnicalJobsForm = forwardRef(function TechnicalJobsForm(_, ref) {
                     </div>
                     <div>
                       <label className={labelClass}>Technical Domain</label>
-                      <select name="jobField" value={formData.jobField} onChange={handleChange} className={inputClass}>
+                      <select aria-label="Technical Domain" name="jobField" value={formData.jobField} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="IT">IT & Software</option>
                         <option value="Mechanical">Mechanical & Manufacturing</option>
@@ -203,7 +203,7 @@ const TechnicalJobsForm = forwardRef(function TechnicalJobsForm(_, ref) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className={labelClass}>Years of Experience</label>
-                      <select name="yearsOfExperience" value={formData.yearsOfExperience} onChange={handleChange} className={inputClass}>
+                      <select aria-label="Years of Experience" name="yearsOfExperience" value={formData.yearsOfExperience} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="Fresher">Fresher</option>
                         <option value="0-2 years">0 – 2 Years</option>
@@ -214,7 +214,7 @@ const TechnicalJobsForm = forwardRef(function TechnicalJobsForm(_, ref) {
                     </div>
                     <div>
                       <label className={labelClass}>Key Skills / Tools</label>
-                      <input type="text" name="keySkills" value={formData.keySkills} onChange={handleChange} className={inputClass} placeholder="e.g. Python, AutoCAD, TIG Welding" />
+                      <input aria-label="Key Skills / Tools" type="text" name="keySkills" value={formData.keySkills} onChange={handleChange} className={inputClass} placeholder="e.g. Python, AutoCAD, TIG Welding" />
                     </div>
                   </div>
                   <div className="flex gap-3">
@@ -244,7 +244,7 @@ const TechnicalJobsForm = forwardRef(function TechnicalJobsForm(_, ref) {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                       <label className={labelClass}>Language Cert</label>
-                      <select name="languageCertification" value={formData.languageCertification} onChange={handleChange} className={inputClass}>
+                      <select aria-label="Language Cert" name="languageCertification" value={formData.languageCertification} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="IELTS">IELTS</option>
                         <option value="German A1">German A1</option>
@@ -256,7 +256,7 @@ const TechnicalJobsForm = forwardRef(function TechnicalJobsForm(_, ref) {
                     </div>
                     <div>
                       <label className={labelClass}>Passport?</label>
-                      <select name="passportAvailable" value={formData.passportAvailable} onChange={handleChange} className={inputClass}>
+                      <select aria-label="Passport?" name="passportAvailable" value={formData.passportAvailable} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="Yes">Yes</option>
                         <option value="No">No</option>
@@ -264,7 +264,7 @@ const TechnicalJobsForm = forwardRef(function TechnicalJobsForm(_, ref) {
                     </div>
                     <div>
                       <label className={labelClass}>Timeline</label>
-                      <select name="planToGo" value={formData.planToGo} onChange={handleChange} className={inputClass}>
+                      <select aria-label="Timeline" name="planToGo" value={formData.planToGo} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
                         <option value="ASAP">ASAP</option>
                         <option value="Within 3 months">3 months</option>

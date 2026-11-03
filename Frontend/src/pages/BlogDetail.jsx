@@ -176,26 +176,38 @@ const BlogDetail = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    // Abort in-flight requests if the visitor opens another article quickly
+    const controller = new AbortController();
+    const { signal } = controller;
+
     const fetchBlog = async () => {
       setLoading(true);
+      setError(null);
       try {
-        const res = await axios.get(`${API_URL}/blogs/${id}`);
+        const res = await axios.get(`${API_URL}/blogs/${id}`, { signal });
         setBlog(res.data.blog);
-
-        // Fetch related blogs
-        const allBlogsRes = await axios.get(`${API_URL}/blogs`);
-        const related = allBlogsRes.data.blogs
-          .filter(
-            (b) =>
-              b._id !== id &&
-              (b.category === res.data.blog.category ||
-                b.author === res.data.blog.author),
-          )
-          .slice(0, 3);
-        setRelatedBlogs(related);
-
         setLoading(false);
+
+        // Related blogs (list items carry no body, so this is a light request).
+        // A failure here should not hide the article itself.
+        try {
+          const allBlogsRes = await axios.get(`${API_URL}/blogs`, { signal });
+          const related = (allBlogsRes.data.blogs || [])
+            .filter(
+              (b) =>
+                b._id !== id &&
+                (b.category === res.data.blog.category ||
+                  b.author === res.data.blog.author),
+            )
+            .slice(0, 3);
+          setRelatedBlogs(related);
+        } catch (relatedErr) {
+          if (!axios.isCancel(relatedErr)) {
+            console.error("Error fetching related blogs:", relatedErr);
+          }
+        }
       } catch (err) {
+        if (axios.isCancel(err)) return;
         console.error("Error fetching blog:", err);
         setError("Article not found or failed to load.");
         setLoading(false);
@@ -204,6 +216,7 @@ const BlogDetail = () => {
 
     fetchBlog();
     window.scrollTo(0, 0);
+    return () => controller.abort();
   }, [id]);
 
   const handleShare = (platform) => {
@@ -234,6 +247,7 @@ const BlogDetail = () => {
   if (error || !blog) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <SEO title="Article Not Found" noindex />
         <div className="text-center max-w-md mx-auto px-4 sm:px-6">
           <div className="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <FiTag className="text-red-500 text-4xl" />
@@ -269,10 +283,10 @@ const BlogDetail = () => {
       />
       {/* Hero Image */}
       <div className="relative h-[40vh] md:h-[50vh] lg:h-[60vh] overflow-hidden">
-        <img
+        <img fetchPriority="high"
           src={getBlogImageUrl(
             blog,
-            "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200",
+            "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&auto=format&q=75",
           )}
           alt={blog.altTag || blog.title}
           className="w-full h-full object-cover"
@@ -403,6 +417,7 @@ const BlogDetail = () => {
                       onClick={() => handleShare("facebook")}
                       className="w-10 h-10 bg-[#1877F2] text-white rounded-full flex items-center justify-center hover:opacity-90 transition-opacity"
                       title="Share on Facebook"
+                      aria-label="Share on Facebook"
                     >
                       <FaFacebookF />
                     </button>
@@ -412,6 +427,7 @@ const BlogDetail = () => {
                       rel="noopener noreferrer"
                       className="w-10 h-10 bg-gradient-to-br from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white rounded-full flex items-center justify-center hover:opacity-90 transition-opacity"
                       title="Follow on Instagram"
+                      aria-label="Follow on Instagram"
                     >
                       <FaInstagram />
                     </a>
@@ -419,15 +435,17 @@ const BlogDetail = () => {
                       onClick={() => handleShare("linkedin")}
                       className="w-10 h-10 bg-[#0A66C2] text-white rounded-full flex items-center justify-center hover:opacity-90 transition-opacity"
                       title="Share on LinkedIn"
+                      aria-label="Share on LinkedIn"
                     >
                       <FaLinkedinIn />
                     </button>
                     <a
-                      href="#"
+                      href="https://www.youtube.com/@captonvisapoint"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 bg-[#FF0000] text-white rounded-full flex items-center justify-center hover:opacity-90 transition-opacity"
                       title="Subscribe on YouTube"
+                      aria-label="Subscribe on YouTube"
                     >
                       <FaYoutube />
                     </a>
@@ -450,10 +468,10 @@ const BlogDetail = () => {
                       className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-slate-100"
                     >
                       <div className="h-40 overflow-hidden">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={getBlogImageUrl(
                             relatedBlog,
-                            "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400",
+                            "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&auto=format&q=75",
                           )}
                           alt={relatedBlog.altTag || relatedBlog.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

@@ -1,10 +1,8 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
-// eslint-disable-next-line no-unused-vars
+import { useState, useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   FiCheckCircle,
-  FiDollarSign,
   FiAward,
   FiBook,
   FiMapPin,
@@ -465,7 +463,7 @@ const MbbsIndia = () => {
             >
               <div className="relative z-10">
                 <img
-                  src="/mbbs-india-banner.png"
+                  src="/mbbs-india-banner.webp"
                   alt="MBBS in India - Indian Monuments"
                   className="w-full h-auto drop-shadow-2xl max-w-md mx-auto"
                 />

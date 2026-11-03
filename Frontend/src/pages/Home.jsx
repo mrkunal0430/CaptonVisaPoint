@@ -1,9 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  FiArrowRight,
-  FiCheckCircle,
-} from "react-icons/fi";
+import { FiCheckCircle } from "react-icons/fi";
 import InquiryForm from "../components/forms/InquiryForm";
 import InquiryPopup from "../components/forms/InquiryPopup";
 import Testimonials from "../components/Testimonials";
@@ -21,13 +18,6 @@ const fadeInUp = {
 
 const Home = () => {
   const [showInquiry, setShowInquiry] = useState(false);
-
-  const scrollToWhyChooseUs = () => {
-    const element = document.getElementById("why-choose-us");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   return (
     <div className="w-full overflow-hidden">
@@ -82,9 +72,9 @@ const Home = () => {
                     <FiCheckCircle size={14} />
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-800 text-lg">
+                    <h3 className="font-bold text-slate-800 text-lg">
                       {item.title}
-                    </h4>
+                    </h3>
                     <p className="text-slate-500">{item.desc}</p>
                   </div>
                 </div>

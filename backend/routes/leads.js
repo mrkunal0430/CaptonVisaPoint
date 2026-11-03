@@ -3,16 +3,42 @@ const Lead = require('../models/Lead');
 const { protect } = require('../middleware/auth');
 const { syncLeadInBackground, syncLead } = require('../services/telecrmService');
 const { mapLead } = require('../services/telecrmMappers');
+const {
+  escapeRegex,
+  searchRegex,
+  parsePaging,
+  parseDate,
+  validateObjectId,
+  csvRow,
+} = require('../utils/query');
 
 const router = express.Router();
+router.param('id', validateObjectId);
 
 // Website forms prefix the message with their origin, e.g. "[Welcome Popup]".
 // ?form=<label> filters on that prefix.
-const escapeRegex = (str) => String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const applyFormFilter = (filter, form) => {
   if (form && form !== 'all') {
     filter.message = { $regex: '^\\[' + escapeRegex(form) + '\\]' };
   }
+};
+
+// Shared filter builder for the list and export routes
+const buildFilter = ({ service, source, status, form, startDate, endDate }) => {
+  const filter = {};
+  if (service && service !== 'all') filter.service = String(service);
+  if (source && source !== 'all') filter.source = String(source);
+  if (status && status !== 'all') filter.status = String(status);
+  applyFormFilter(filter, form);
+
+  const from = parseDate(startDate);
+  const to = parseDate(endDate, true);
+  if (from || to) {
+    filter.createdAt = {};
+    if (from) filter.createdAt.$gte = from;
+    if (to) filter.createdAt.$lte = to;
+  }
+  return filter;
 };
 
 // @route   POST /api/leads
@@ -50,15 +76,19 @@ router.post('/', async (req, res) => {
       referrer: referrer || ''
     });
 
+    // Only return the id; the stored document holds internal fields
     res.status(201).json({
       success: true,
       message: 'Thank you! We will contact you shortly.',
-      lead
+      leadId: lead._id
     });
 
     // Mirror to TeleCRM after responding so the visitor never waits on it
     syncLeadInBackground(Lead, lead, mapLead(lead));
   } catch (error) {
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: Object.values(error.errors)[0].message });
+    }
     console.error('Lead Creation Error:', error);
     res.status(500).json({ message: 'Failed to submit form. Please try again.' });
   }
@@ -69,56 +99,29 @@ router.post('/', async (req, res) => {
 // @access  Private (Admin only)
 router.get('/', protect, async (req, res) => {
   try {
-    const { service, source, status, form, startDate, endDate, search, page = 1, limit = 20 } = req.query;
-
-    // Build filter query
-    const filter = {};
-
-    if (service && service !== 'all') {
-      filter.service = service;
-    }
-
-    if (source && source !== 'all') {
-      filter.source = source;
-    }
-
-    if (status && status !== 'all') {
-      filter.status = status;
-    }
-
-    applyFormFilter(filter, form);
-
-    // Date range filter
-    if (startDate || endDate) {
-      filter.createdAt = {};
-      if (startDate) {
-        filter.createdAt.$gte = new Date(startDate);
-      }
-      if (endDate) {
-        filter.createdAt.$lte = new Date(endDate + 'T23:59:59.999Z');
-      }
-    }
+    const filter = buildFilter(req.query);
+    const { search } = req.query;
 
     // Search by name, email, phone, city, or message
     if (search) {
-      const term = escapeRegex(search);
+      const term = searchRegex(search);
       filter.$or = [
-        { name: { $regex: term, $options: 'i' } },
-        { email: { $regex: term, $options: 'i' } },
-        { phone: { $regex: term, $options: 'i' } },
-        { city: { $regex: term, $options: 'i' } },
-        { message: { $regex: term, $options: 'i' } }
+        { name: term },
+        { email: term },
+        { phone: term },
+        { city: term },
+        { message: term }
       ];
     }
 
-    // Pagination
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const { page, limit, skip } = parsePaging(req.query);
 
     const [leads, total] = await Promise.all([
       Lead.find(filter)
         .sort({ createdAt: -1 })
         .skip(skip)
-        .limit(parseInt(limit)),
+        .limit(limit)
+        .lean(),
       Lead.countDocuments(filter)
     ]);
 
@@ -127,9 +130,9 @@ router.get('/', protect, async (req, res) => {
       leads,
       pagination: {
         total,
-        page: parseInt(page),
-        pages: Math.ceil(total / parseInt(limit)),
-        limit: parseInt(limit)
+        page,
+        pages: Math.ceil(total / limit),
+        limit
       }
     });
   } catch (error) {
@@ -148,20 +151,8 @@ router.get('/', protect, async (req, res) => {
 // @access  Private (Admin only)
 router.get('/export', protect, async (req, res) => {
   try {
-    const { status, service, source, form, startDate, endDate } = req.query;
-
-    const filter = {};
-    applyFormFilter(filter, form);
-    if (status && status !== 'all') filter.status = status;
-    if (service && service !== 'all') filter.service = service;
-    if (source && source !== 'all') filter.source = source;
-    if (startDate || endDate) {
-      filter.createdAt = {};
-      if (startDate) filter.createdAt.$gte = new Date(startDate);
-      if (endDate) filter.createdAt.$lte = new Date(endDate + 'T23:59:59.999Z');
-    }
-
-    const leads = await Lead.find(filter).sort({ createdAt: -1 });
+    const filter = buildFilter(req.query);
+    const leads = await Lead.find(filter).sort({ createdAt: -1 }).lean();
 
     // Generate CSV — all fields from the Lead model
     const headers = [
@@ -180,40 +171,43 @@ router.get('/export', protect, async (req, res) => {
       'UTM Source',
       'UTM Medium',
       'UTM Campaign',
+      'UTM Term',
+      'UTM Content',
       'Landing Page',
       'Referrer'
     ];
-    const csvRows = [headers.join(',')];
+    const csvRows = [csvRow(headers)];
 
     leads.forEach(lead => {
       // Format date as YYYY-MM-DD for reliable display
       const d = new Date(lead.createdAt);
       const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-      const row = [
+      csvRows.push(csvRow([
         date,
-        `"${(lead.name || '').replace(/"/g, '""')}"`,
-        `"${(lead.email || '').replace(/"/g, '""')}"`,
-        `"${(lead.phone || '').replace(/"/g, '""')}"`,
-        `"${(lead.city || '').replace(/"/g, '""')}"`,
-        `"${(lead.country || '').replace(/"/g, '""')}"`,
-        `"${(lead.service || '').replace(/"/g, '""')}"`,
-        `"${(lead.education || '').replace(/"/g, '""')}"`,
-        `"${(lead.message || '').replace(/"/g, '""')}"`,
-        lead.status || '',
-        `"${(lead.notes || '').replace(/"/g, '""')}"`,
-        `"${(lead.source || '').replace(/"/g, '""')}"`,
-        `"${(lead.utmSource || '').replace(/"/g, '""')}"`,
-        `"${(lead.utmMedium || '').replace(/"/g, '""')}"`,
-        `"${(lead.utmCampaign || '').replace(/"/g, '""')}"`,
-        `"${(lead.landingPage || '').replace(/"/g, '""')}"`,
-        `"${(lead.referrer || '').replace(/"/g, '""')}"`
-      ];
-      csvRows.push(row.join(','));
+        lead.name,
+        lead.email,
+        lead.phone,
+        lead.city,
+        lead.country,
+        lead.service,
+        lead.education,
+        lead.message,
+        lead.status,
+        lead.notes,
+        lead.source,
+        lead.utmSource,
+        lead.utmMedium,
+        lead.utmCampaign,
+        lead.utmTerm,
+        lead.utmContent,
+        lead.landingPage,
+        lead.referrer
+      ]));
     });
 
     // Add UTF-8 BOM so Excel opens the CSV correctly
-    const BOM = '\uFEFF';
+    const BOM = '﻿';
     const csv = BOM + csvRows.join('\r\n');
 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
@@ -230,20 +224,17 @@ router.get('/export', protect, async (req, res) => {
 // @access  Private (Admin only)
 router.get('/stats', protect, async (req, res) => {
   try {
-    const [total, newLeads, contacted, converted] = await Promise.all([
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+
+    const [total, newLeads, contacted, converted, today, serviceStats] = await Promise.all([
       Lead.countDocuments(),
       Lead.countDocuments({ status: 'new' }),
       Lead.countDocuments({ status: 'contacted' }),
-      Lead.countDocuments({ status: 'converted' })
-    ]);
-
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
-    const today = await Lead.countDocuments({ createdAt: { $gte: startOfToday } });
-
-    // Service breakdown
-    const serviceStats = await Lead.aggregate([
-      { $group: { _id: '$service', count: { $sum: 1 } } }
+      Lead.countDocuments({ status: 'converted' }),
+      Lead.countDocuments({ createdAt: { $gte: startOfToday } }),
+      // Service breakdown
+      Lead.aggregate([{ $group: { _id: '$service', count: { $sum: 1 } } }])
     ]);
 
     res.json({
@@ -277,7 +268,7 @@ router.put('/:id', protect, async (req, res) => {
     const lead = await Lead.findByIdAndUpdate(
       req.params.id,
       updateData,
-      { new: true }
+      { new: true, runValidators: true }
     );
 
     if (!lead) {
@@ -286,6 +277,9 @@ router.put('/:id', protect, async (req, res) => {
 
     res.json({ success: true, lead });
   } catch (error) {
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: Object.values(error.errors)[0].message });
+    }
     console.error('Update Lead Error:', error);
     res.status(500).json({ message: 'Failed to update lead' });
   }

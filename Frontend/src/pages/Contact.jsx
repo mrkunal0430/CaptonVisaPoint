@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -84,9 +83,9 @@ const socials = [
     label: "Instagram",
     hover: "hover:bg-pink-600",
   },
-  { Icon: FiFacebook, href: "#", label: "Facebook", hover: "hover:bg-blue-700" },
-  { Icon: FiLinkedin, href: "#", label: "LinkedIn", hover: "hover:bg-blue-800" },
-  { Icon: FiYoutube, href: "#", label: "YouTube", hover: "hover:bg-red-600" },
+  { Icon: FiFacebook, href: "https://www.facebook.com/captonvisapoint", label: "Facebook", hover: "hover:bg-blue-700" },
+  { Icon: FiLinkedin, href: "https://www.linkedin.com/company/capton-visa-point", label: "LinkedIn", hover: "hover:bg-blue-800" },
+  { Icon: FiYoutube, href: "https://www.youtube.com/@captonvisapoint", label: "YouTube", hover: "hover:bg-red-600" },
 ];
 
 const faqs = [

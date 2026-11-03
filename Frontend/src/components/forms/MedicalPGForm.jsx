@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   FiUser,
@@ -249,7 +249,7 @@ Additional Notes: ${formData.message || "None"}`;
             </label>
             <div className="relative">
               <FiUser className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
+              <input aria-label="Full Name"
                 type="text"
                 name="fullName"
                 required
@@ -267,7 +267,7 @@ Additional Notes: ${formData.message || "None"}`;
             </label>
             <div className="relative">
               <FiPhone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
+              <input aria-label="Phone / WhatsApp"
                 type="tel"
                 name="phone"
                 required
@@ -288,7 +288,7 @@ Additional Notes: ${formData.message || "None"}`;
             </label>
             <div className="relative">
               <FiMail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
+              <input aria-label="Email Address"
                 type="email"
                 name="email"
                 required
@@ -306,7 +306,7 @@ Additional Notes: ${formData.message || "None"}`;
             </label>
             <div className="relative">
               <FiMapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
+              <input aria-label="Current City & State"
                 type="text"
                 name="city"
                 required
@@ -327,7 +327,7 @@ Additional Notes: ${formData.message || "None"}`;
             </label>
             <div className="relative">
               <FiAward className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <select
+              <select aria-label="MBBS Status"
                 name="mbbsStatus"
                 value={formData.mbbsStatus}
                 onChange={handleChange}
@@ -347,7 +347,7 @@ Additional Notes: ${formData.message || "None"}`;
             </label>
             <div className="relative">
               <FiFileText className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              <select
+              <select aria-label="Desired Specialization"
                 name="specialization"
                 value={formData.specialization}
                 onChange={handleChange}
@@ -370,7 +370,7 @@ Additional Notes: ${formData.message || "None"}`;
               <label className="block text-xs font-bold text-slate-700 mb-1.5">
                 NEET PG Score / Expected Score
               </label>
-              <input
+              <input aria-label="NEET PG Score / Expected Score"
                 type="text"
                 name="neetPgScore"
                 value={formData.neetPgScore}
@@ -383,7 +383,7 @@ Additional Notes: ${formData.message || "None"}`;
               <label className="block text-xs font-bold text-slate-700 mb-1.5">
                 Counselling Category
               </label>
-              <select
+              <select aria-label="Counselling Category"
                 name="counsellingPreference"
                 value={formData.counsellingPreference}
                 onChange={handleChange}
@@ -405,7 +405,7 @@ Additional Notes: ${formData.message || "None"}`;
               </label>
               <div className="relative">
                 <FiGlobe className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                <select
+                <select aria-label="German Language Level"
                   name="germanLevel"
                   value={formData.germanLevel}
                   onChange={handleChange}
@@ -426,7 +426,7 @@ Additional Notes: ${formData.message || "None"}`;
               </label>
               <div className="relative">
                 <FiClock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                <select
+                <select aria-label="Target Timeline"
                   name="targetYear"
                   value={formData.targetYear}
                   onChange={handleChange}
@@ -447,7 +447,7 @@ Additional Notes: ${formData.message || "None"}`;
           <label className="block text-xs font-bold text-slate-700 mb-1.5">
             Any Specific Questions or Notes?
           </label>
-          <textarea
+          <textarea aria-label="Any Specific Questions or Notes?"
             name="message"
             rows="2"
             value={formData.message}

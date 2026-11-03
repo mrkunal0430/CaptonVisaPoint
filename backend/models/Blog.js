@@ -69,9 +69,10 @@ const blogSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Auto-generate slug from title before validation
+// Auto-generate slug from title before validation (only when none was given,
+// so a custom slug sent on create is kept)
 blogSchema.pre('validate', function (next) {
-  if (this.title && (!this.slug || this.isModified('title'))) {
+  if (this.title && !this.slug) {
     this.slug = this.title
       .toLowerCase()
       .replace(/[^a-z0-9\s-]/g, '')   // remove special chars
@@ -104,7 +105,9 @@ blogSchema.pre('save', async function (next) {
 blogSchema.index({ createdAt: -1 });
 blogSchema.index({ category: 1 });
 blogSchema.index({ tags: 1 });
-blogSchema.index({ slug: 1 }, { unique: true });
+// Public list: { isPublished: true } sorted by newest
+blogSchema.index({ isPublished: 1, createdAt: -1 });
+// (slug is already unique-indexed via `unique: true` on the field)
 
 // Virtual for backward compatibility: old blogs stored image as plain string
 blogSchema.virtual('imageUrl').get(function() {

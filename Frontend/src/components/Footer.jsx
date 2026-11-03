@@ -43,17 +43,10 @@ const studyLinks = [
   { name: "Free Eligibility Check", path: "/eligibility-check" },
 ];
 
-const stats = [
-  { value: "15,000+", label: "Students Placed" },
-  { value: "98%", label: "Visa Success Rate" },
-  { value: "20+", label: "Countries" },
-  { value: "200+", label: "Partner Universities" },
-];
-
 const socials = [
   {
     Icon: FiFacebook,
-    href: "#",
+    href: "https://www.facebook.com/captonvisapoint",
     label: "Facebook",
     hover: "hover:bg-blue-700",
   },
@@ -65,11 +58,11 @@ const socials = [
   },
   {
     Icon: FiLinkedin,
-    href: "#",
+    href: "https://www.linkedin.com/company/capton-visa-point",
     label: "LinkedIn",
     hover: "hover:bg-blue-800",
   },
-  { Icon: FiYoutube, href: "#", label: "YouTube", hover: "hover:bg-red-600" },
+  { Icon: FiYoutube, href: "https://www.youtube.com/@captonvisapoint", label: "YouTube", hover: "hover:bg-red-600" },
 ];
 
 const badges = [
@@ -151,9 +144,9 @@ const Footer = () => {
             <div className="space-y-5">
               {/* Logo */}
               <Link to="/" className="inline-flex items-center gap-2.5 group">
-                <img
-                  src="/logo.png"
-                  alt="CaptonVisaPoint"
+                <img loading="lazy" decoding="async"
+                  src="/logo.webp"
+                  alt=""
                   className="w-10 h-10 object-contain shrink-0"
                 />
                 <span className="text-[19px] font-bold text-white tracking-tight">

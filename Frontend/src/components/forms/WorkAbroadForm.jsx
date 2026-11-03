@@ -6,7 +6,6 @@ import {
   FiCheck,
   FiX,
   FiBriefcase,
-  FiGlobe,
   FiAward,
 } from "react-icons/fi";
 import axios from "axios";
@@ -202,7 +201,7 @@ const WorkAbroadForm = ({
 
             <div>
               <label className={labelClass}>Full Name *</label>
-              <input
+              <input aria-label="Full Name"
                 type="text"
                 name="fullName"
                 value={formData.fullName}
@@ -216,7 +215,7 @@ const WorkAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Email *</label>
-                <input
+                <input aria-label="Email"
                   type="email"
                   name="email"
                   value={formData.email}
@@ -228,7 +227,7 @@ const WorkAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>Phone *</label>
-                <input
+                <input aria-label="Phone"
                   type="tel"
                   name="phone"
                   value={formData.phone}
@@ -243,7 +242,7 @@ const WorkAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>City</label>
-                <input
+                <input aria-label="City"
                   type="text"
                   name="city"
                   value={formData.city}
@@ -254,7 +253,7 @@ const WorkAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>WhatsApp Number</label>
-                <input
+                <input aria-label="WhatsApp Number"
                   type="tel"
                   name="whatsapp"
                   value={formData.whatsapp}
@@ -291,7 +290,7 @@ const WorkAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Qualification</label>
-                <select
+                <select aria-label="Qualification"
                   name="qualification"
                   value={formData.qualification}
                   onChange={handleChange}
@@ -308,7 +307,7 @@ const WorkAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>Years of Experience</label>
-                <select
+                <select aria-label="Years of Experience"
                   name="yearsOfExperience"
                   value={formData.yearsOfExperience}
                   onChange={handleChange}
@@ -327,7 +326,7 @@ const WorkAbroadForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>English Level</label>
-                <select
+                <select aria-label="English Level"
                   name="englishLevel"
                   value={formData.englishLevel}
                   onChange={handleChange}
@@ -341,7 +340,7 @@ const WorkAbroadForm = ({
               </div>
               <div>
                 <label className={labelClass}>Language Certification</label>
-                <select
+                <select aria-label="Language Certification"
                   name="languageCertification"
                   value={formData.languageCertification}
                   onChange={handleChange}
@@ -392,7 +391,7 @@ const WorkAbroadForm = ({
 
             <div>
               <label className={labelClass}>Job Field</label>
-              <select
+              <select aria-label="Job Field"
                 name="jobField"
                 value={formData.jobField}
                 onChange={handleChange}

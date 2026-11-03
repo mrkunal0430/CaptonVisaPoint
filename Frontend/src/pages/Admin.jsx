@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import AdminLayout from "../components/admin/AdminLayout";
 import Dashboard from "../components/admin/Dashboard";
@@ -25,6 +25,13 @@ const Admin = () => {
     setEmail("");
     setPassword("");
   };
+
+  // Keep the admin panel out of search results. Public pages reset this via SEO.jsx.
+  useEffect(() => {
+    document
+      .querySelector('meta[name="robots"]')
+      ?.setAttribute("content", "noindex, nofollow");
+  }, []);
 
   // Auto-logout when any protected API call returns 401
   useEffect(() => {
@@ -93,7 +100,7 @@ const Admin = () => {
               <label className="text-sm font-medium text-slate-700 mb-1 block">
                 Email
               </label>
-              <input
+              <input aria-label="Email"
                 type="email"
                 required
                 value={email}
@@ -106,7 +113,7 @@ const Admin = () => {
               <label className="text-sm font-medium text-slate-700 mb-1 block">
                 Password
               </label>
-              <input
+              <input aria-label="Password"
                 type="password"
                 required
                 value={password}

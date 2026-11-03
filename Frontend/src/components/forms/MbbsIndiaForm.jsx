@@ -2,15 +2,11 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   FiUser,
-  FiPhone,
-  FiMail,
-  FiMapPin,
   FiSend,
   FiCheck,
   FiX,
   FiBook,
   FiTarget,
-  FiDollarSign,
 } from "react-icons/fi";
 import axios from "axios";
 import { getTrackingData, trackFormSubmission } from "../../utils/tracking";
@@ -194,7 +190,7 @@ const MbbsIndiaForm = ({
 
             <div>
               <label className={labelClass}>Full Name *</label>
-              <input
+              <input aria-label="Full Name"
                 type="text"
                 name="fullName"
                 value={formData.fullName}
@@ -208,7 +204,7 @@ const MbbsIndiaForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Email *</label>
-                <input
+                <input aria-label="Email"
                   type="email"
                   name="email"
                   value={formData.email}
@@ -220,7 +216,7 @@ const MbbsIndiaForm = ({
               </div>
               <div>
                 <label className={labelClass}>Phone *</label>
-                <input
+                <input aria-label="Phone"
                   type="tel"
                   name="phone"
                   value={formData.phone}
@@ -235,7 +231,7 @@ const MbbsIndiaForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>City</label>
-                <input
+                <input aria-label="City"
                   type="text"
                   name="city"
                   value={formData.city}
@@ -246,7 +242,7 @@ const MbbsIndiaForm = ({
               </div>
               <div>
                 <label className={labelClass}>WhatsApp Number</label>
-                <input
+                <input aria-label="WhatsApp Number"
                   type="tel"
                   name="whatsapp"
                   value={formData.whatsapp}
@@ -282,7 +278,7 @@ const MbbsIndiaForm = ({
 
             <div>
               <label className={labelClass}>12th Stream *</label>
-              <select
+              <select aria-label="12th Stream"
                 name="twelfthStream"
                 value={formData.twelfthStream}
                 onChange={handleChange}
@@ -299,7 +295,7 @@ const MbbsIndiaForm = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
                 <label className={labelClass}>Physics %</label>
-                <input
+                <input aria-label="Physics %"
                   type="number"
                   name="physicsPercent"
                   value={formData.physicsPercent}
@@ -312,7 +308,7 @@ const MbbsIndiaForm = ({
               </div>
               <div>
                 <label className={labelClass}>Chemistry %</label>
-                <input
+                <input aria-label="Chemistry %"
                   type="number"
                   name="chemistryPercent"
                   value={formData.chemistryPercent}
@@ -325,7 +321,7 @@ const MbbsIndiaForm = ({
               </div>
               <div>
                 <label className={labelClass}>Biology %</label>
-                <input
+                <input aria-label="Biology %"
                   type="number"
                   name="biologyPercent"
                   value={formData.biologyPercent}
@@ -338,7 +334,7 @@ const MbbsIndiaForm = ({
               </div>
               <div>
                 <label className={labelClass}>Overall PCB %</label>
-                <input
+                <input aria-label="Overall PCB %"
                   type="number"
                   name="overallPCBPercent"
                   value={formData.overallPCBPercent}
@@ -354,7 +350,7 @@ const MbbsIndiaForm = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label className={labelClass}>NEET Appeared?</label>
-                <select
+                <select aria-label="NEET Appeared?"
                   name="neetAppeared"
                   value={formData.neetAppeared}
                   onChange={handleChange}
@@ -369,7 +365,7 @@ const MbbsIndiaForm = ({
                 <>
                   <div>
                     <label className={labelClass}>NEET Score</label>
-                    <input
+                    <input aria-label="NEET Score"
                       type="number"
                       name="neetScore"
                       value={formData.neetScore}
@@ -382,7 +378,7 @@ const MbbsIndiaForm = ({
                   </div>
                   <div>
                     <label className={labelClass}>NEET Qualified?</label>
-                    <select
+                    <select aria-label="NEET Qualified?"
                       name="neetQualified"
                       value={formData.neetQualified}
                       onChange={handleChange}
@@ -431,7 +427,7 @@ const MbbsIndiaForm = ({
 
             <div>
               <label className={labelClass}>Budget Per Year</label>
-              <select
+              <select aria-label="Budget Per Year"
                 name="budgetMbbsIndia"
                 value={formData.budgetMbbsIndia}
                 onChange={handleChange}
@@ -447,7 +443,7 @@ const MbbsIndiaForm = ({
 
             <div>
               <label className={labelClass}>College Category Preference</label>
-              <select
+              <select aria-label="College Category Preference"
                 name="collegeCategory"
                 value={formData.collegeCategory}
                 onChange={handleChange}
@@ -462,7 +458,7 @@ const MbbsIndiaForm = ({
 
             <div>
               <label className={labelClass}>State Preference</label>
-              <input
+              <input aria-label="State Preference"
                 type="text"
                 name="statePreference"
                 value={formData.statePreference}

@@ -1,27 +1,12 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FiCheckCircle,
-  FiAward,
-  FiGlobe,
-  FiDollarSign,
-  FiBook,
-  FiMapPin,
-  FiFileText,
-  FiAlertCircle,
   FiTrendingUp,
-  FiUsers,
-  FiCalendar,
   FiArrowRight,
   FiChevronDown,
   FiPhoneCall,
-  FiShield,
-  FiClock,
-  FiBriefcase,
-  FiCheck,
-  FiHeart,
-  FiActivity,
 } from "react-icons/fi";
 import SEO from "../components/SEO";
 import { MedicalPGForm } from "../components/forms";
@@ -34,7 +19,6 @@ const HERO_PAYSLIP_LINES = [
 
 const MedicalPGGermany = () => {
   const [activeFaq, setActiveFaq] = useState(null);
-  const [activeFspPart, setActiveFspPart] = useState(0);
 
   const toggleFaq = (index) => {
     setActiveFaq(activeFaq === index ? null : index);

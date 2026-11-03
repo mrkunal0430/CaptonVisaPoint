@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   FiBook,
   FiAward,
@@ -22,10 +22,16 @@ import {
   successStories,
 } from "../data/coachingData";
 
-const Coaching = () => {
-  const [activeCategory, setActiveCategory] = useState("all");
-  const [selectedCourse, setSelectedCourse] = useState(null);
-  const location = useLocation();
+// Animated stats grid in its own component, so the 60-frame count-up only
+// re-renders these four cards instead of the whole page
+const COACHING_STAT_TARGETS = {
+  students: 50000,
+  successRate: 98,
+  avgScore: 8.5,
+  trainers: 150,
+};
+
+const CoachingStats = () => {
   const [stats, setStats] = useState({
     students: 0,
     successRate: 0,
@@ -33,15 +39,8 @@ const Coaching = () => {
     trainers: 0,
   });
 
-  // Animated counter effect
   useEffect(() => {
-    const targets = {
-      students: 50000,
-      successRate: 98,
-      avgScore: 8.5,
-      trainers: 150,
-    };
-
+    const targets = COACHING_STAT_TARGETS;
     const duration = 2000;
     const steps = 60;
     const stepDuration = duration / steps;
@@ -68,19 +67,78 @@ const Coaching = () => {
     return () => clearInterval(timer);
   }, []);
 
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:gap-4">
+      {[
+        {
+          icon: <FiUsers className="text-2xl" />,
+          number: `${stats.students.toLocaleString()}+`,
+          label: "Students Trained",
+          accent: "text-amber-400",
+        },
+        {
+          icon: <FiTrendingUp className="text-2xl" />,
+          number: `${stats.successRate}%`,
+          label: "Success Rate",
+          accent: "text-blue-300",
+        },
+        {
+          icon: <FiStar className="text-2xl" />,
+          number: `${stats.avgScore}+`,
+          label: "Avg IELTS Band",
+          accent: "text-amber-400",
+        },
+        {
+          icon: <FiAward className="text-2xl" />,
+          number: `${stats.trainers}+`,
+          label: "Expert Trainers",
+          accent: "text-blue-300",
+        },
+      ].map((stat, idx) => (
+        <div
+          key={idx}
+          className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:p-5 text-center hover:bg-white/15 transition-all"
+        >
+          <div className={`${stat.accent} mb-2 flex justify-center`}>
+            {stat.icon}
+          </div>
+          <div className="text-2xl sm:text-3xl font-extrabold text-white mb-0.5">
+            {stat.number}
+          </div>
+          <div className="text-blue-200 text-xs sm:text-sm">
+            {stat.label}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const Coaching = () => {
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [selectedCourse, setSelectedCourse] = useState(null);
+  const location = useLocation();
+
   // Navbar "Test Prep" links point to /coaching#<course-id>: show that course
   useEffect(() => {
     const id = location.hash.replace("#", "");
     const course = courses.find((c) => c.id === id);
     if (!course) return;
-    setActiveCategory("all");
+    let frame;
     const timer = setTimeout(() => {
-      document
-        .getElementById(id)
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
-      setSelectedCourse(course);
+      // Show all courses so the target card is rendered, then scroll to it
+      setActiveCategory("all");
+      frame = requestAnimationFrame(() => {
+        document
+          .getElementById(id)
+          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+        setSelectedCourse(course);
+      });
     }, 400);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
   }, [location.hash]);
 
   const filteredCourses =
@@ -210,49 +268,7 @@ const Coaching = () => {
             {/* ── Right: Stats + Highlights ── */}
             <div className="flex flex-col gap-4">
               {/* Stats 2×2 grid */}
-              <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                {[
-                  {
-                    icon: <FiUsers className="text-2xl" />,
-                    number: `${stats.students.toLocaleString()}+`,
-                    label: "Students Trained",
-                    accent: "text-amber-400",
-                  },
-                  {
-                    icon: <FiTrendingUp className="text-2xl" />,
-                    number: `${stats.successRate}%`,
-                    label: "Success Rate",
-                    accent: "text-blue-300",
-                  },
-                  {
-                    icon: <FiStar className="text-2xl" />,
-                    number: `${stats.avgScore}+`,
-                    label: "Avg IELTS Band",
-                    accent: "text-amber-400",
-                  },
-                  {
-                    icon: <FiAward className="text-2xl" />,
-                    number: `${stats.trainers}+`,
-                    label: "Expert Trainers",
-                    accent: "text-blue-300",
-                  },
-                ].map((stat, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:p-5 text-center hover:bg-white/15 transition-all"
-                  >
-                    <div className={`${stat.accent} mb-2 flex justify-center`}>
-                      {stat.icon}
-                    </div>
-                    <div className="text-2xl sm:text-3xl font-extrabold text-white mb-0.5">
-                      {stat.number}
-                    </div>
-                    <div className="text-blue-200 text-xs sm:text-sm">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <CoachingStats />
 
               {/* Featured courses highlight */}
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5 sm:p-6">

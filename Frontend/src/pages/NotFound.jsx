@@ -22,7 +22,7 @@ const NotFound = () => {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/40 to-white px-4 py-16">
-      <SEO title="Page Not Found" description="The page you're looking for doesn't exist. Return to Capton Visa Point to explore MBBS abroad, study abroad, and career opportunities." />
+      <SEO noindex title="Page Not Found" description="The page you're looking for doesn't exist. Return to Capton Visa Point to explore MBBS abroad, study abroad, and career opportunities." />
 
       <div className="text-center max-w-2xl w-full">
         {/* 404 Number */}

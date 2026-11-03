@@ -143,6 +143,7 @@ const NAV_LINKS = [
       },
     ],
   },
+  { name: "Engineering", path: "/engineering" },
   {
     name: "Test Prep",
     path: "/coaching",
@@ -163,7 +164,11 @@ const NAV_LINKS = [
         path: "/coaching",
         items: [
           { name: "German (A1–C1)", path: "/german-language", flagCode: "de" },
-          { name: "Spanish (A1–C1)", path: "/coaching#spanish", flagCode: "es" },
+          {
+            name: "Spanish (A1–C1)",
+            path: "/coaching#spanish",
+            flagCode: "es",
+          },
           { name: "French (A1–C1)", path: "/coaching#french", flagCode: "fr" },
         ],
       },
@@ -195,6 +200,7 @@ const LINK_COLORS = {
   "Study Abroad": "bg-teal-500",
   MBBS: "bg-violet-700",
   "PG after MBBS": "bg-green-500",
+  Engineering: "bg-orange-500",
   "Test Prep": "bg-amber-400",
   Ausbildung: "bg-blue-700",
   Visa: "bg-rose-600",
@@ -221,6 +227,8 @@ const DropdownItem = ({ item, onClick }) => {
     >
       {item.flagCode && (
         <img
+          loading="lazy"
+          decoding="async"
           src={`https://flagcdn.com/${item.flagCode}.svg`}
           alt=""
           className="w-7 h-5 object-cover rounded shadow-sm shrink-0"
@@ -278,15 +286,18 @@ const MegaDropdown = ({ columns, align }) => (
 );
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const location = useLocation();
 
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
+  // The mobile menu is "open on this path": navigating anywhere closes it
+  // automatically, without an effect that resets state after every route change
+  const [openOnPath, setOpenOnPath] = useState(null);
+  const isOpen = openOnPath === location.pathname;
+  const setIsOpen = useCallback(
+    (open) => setOpenOnPath(open ? location.pathname : null),
+    [location.pathname],
+  );
 
   // Optimized scroll handler with passive listener
   useEffect(() => {
@@ -306,6 +317,16 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Escape closes the mobile drawer
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, setIsOpen]);
+
   // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (isOpen) {
@@ -318,8 +339,8 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
-  const closeMobileMenu = useCallback(() => setIsOpen(false), []);
-  const openMobileMenu = useCallback(() => setIsOpen(true), []);
+  const closeMobileMenu = useCallback(() => setIsOpen(false), [setIsOpen]);
+  const openMobileMenu = useCallback(() => setIsOpen(true), [setIsOpen]);
 
   // Memoize nav class to prevent recalculation
   const navClassName = useMemo(
@@ -332,24 +353,6 @@ const Navbar = () => {
 
   return (
     <header className="fixed w-full z-50 font-sans">
-      {/* SEO: Hidden description for search engine crawlers */}
-      <p className="sr-only">
-        At Capton Visa Point, we don't just offer consultancy—we offer
-        responsible guidance that families can truly rely on. We understand the
-        emotional and financial weight a parent carries while planning a child's
-        education abroad, which is why our advice is always ethical, realistic,
-        and student-centric. Every recommendation is based on facts,
-        eligibility, budget clarity, and future career stability, not sales
-        targets. Whether it's MBBS abroad, Study in Germany, B.Tech in Germany,
-        or Ausbildung (German vocational training), we map the right path with
-        complete transparency. Our in-house German language training (A1–C1) and
-        IELTS coaching ensure students are academically and linguistically ready
-        before departure. From university shortlisting, APS, documentation, visa
-        filing, and interview preparation to pre-departure guidance, we support
-        families end-to-end. With coverage across Germany, USA, UK, Canada, and
-        Australia, Capton Visa Point stands as a trusted partner that protects
-        both your child's future and your hard-earned money.
-      </p>
       <nav
         className={navClassName}
         role="navigation"
@@ -406,11 +409,10 @@ const Navbar = () => {
               <Link
                 to="/"
                 className="relative flex items-center gap-3 px-5 shrink-0"
-                aria-label="Capton Visa Point - Home"
               >
                 <img
-                  src="/logo.png"
-                  alt="Capton Visa Point Logo"
+                  src="/logo.webp"
+                  alt=""
                   className="h-10 w-10 object-contain shrink-0"
                 />
                 <div className="flex flex-col leading-none">
@@ -429,7 +431,7 @@ const Navbar = () => {
               </Link>
 
               {/* Menu cells */}
-              <ul className="flex flex-1 items-stretch" role="menubar">
+              <ul className="flex flex-1 items-stretch">
                 {DESKTOP_LINKS.map((link) => {
                   const isActive =
                     location.pathname === link.path ||
@@ -441,7 +443,16 @@ const Navbar = () => {
                       className="relative flex-auto border-l border-slate-200"
                       onMouseEnter={() => setActiveDropdown(link.name)}
                       onMouseLeave={() => setActiveDropdown(null)}
-                      role="none"
+                      // Keyboard: open on focus, close when focus leaves or on Escape
+                      onFocus={() => setActiveDropdown(link.name)}
+                      onBlur={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget)) {
+                          setActiveDropdown(null);
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") setActiveDropdown(null);
+                      }}
                     >
                       <Link
                         to={link.path}
@@ -450,7 +461,6 @@ const Navbar = () => {
                             ? "bg-slate-50 text-slate-900"
                             : "text-slate-800 hover:bg-slate-50"
                         }`}
-                        role="menuitem"
                         aria-haspopup={
                           link.type === "mega" ? "true" : undefined
                         }
@@ -502,11 +512,10 @@ const Navbar = () => {
           <Link
             to="/"
             className="flex items-center gap-2 sm:gap-3 group relative z-50 shrink-0"
-            aria-label="Capton Visa Point - Home"
           >
             <img
-              src="/logo.png"
-              alt="Capton Visa Point Logo"
+              src="/logo.webp"
+              alt=""
               className="h-9 w-9 sm:h-11 sm:w-11 object-contain shrink-0"
             />
             <div className="flex flex-col leading-none min-w-0">
@@ -571,8 +580,8 @@ const Navbar = () => {
               <div className="flex justify-between items-center px-5 py-4 border-b border-slate-100 shrink-0">
                 <div className="flex items-center gap-2">
                   <img
-                    src="/logo.png"
-                    alt="Capton Visa Point"
+                    src="/logo.webp"
+                    alt=""
                     className="h-8 w-8 object-contain"
                   />
                   <span className="text-base font-extrabold text-slate-900">
@@ -645,6 +654,8 @@ const Navbar = () => {
                                         >
                                           {item.flagCode && (
                                             <img
+                                              loading="lazy"
+                                              decoding="async"
                                               src={`https://flagcdn.com/${item.flagCode}.svg`}
                                               alt=""
                                               className="w-5 h-3.5 object-cover rounded-sm shadow-sm shrink-0"

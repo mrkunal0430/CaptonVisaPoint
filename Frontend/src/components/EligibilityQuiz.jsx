@@ -1,11 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FiCheck,
   FiChevronRight,
-  FiUser,
-  FiPhone,
-  FiMail,
   FiSend,
   FiX,
   FiRefreshCw,
@@ -388,7 +385,7 @@ const EligibilityQuiz = () => {
                 <div className="bg-slate-50 p-5 rounded-xl border border-slate-200">
                   <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
                     My name is{" "}
-                    <input
+                    <input aria-label="Full name"
                       type="text"
                       name="name"
                       value={formData.name}
@@ -398,7 +395,7 @@ const EligibilityQuiz = () => {
                       className="inline-block w-40 sm:w-48 px-3 py-1.5 bg-white border-b-2 border-blue-500 focus:border-blue-600 outline-none text-blue-700 font-medium rounded-t-md mx-1"
                     />
                     , my WhatsApp number is{" "}
-                    <input
+                    <input aria-label="WhatsApp number"
                       type="tel"
                       name="whatsapp"
                       value={formData.whatsapp}
@@ -408,7 +405,7 @@ const EligibilityQuiz = () => {
                       className="inline-block w-40 sm:w-44 px-3 py-1.5 bg-white border-b-2 border-blue-500 focus:border-blue-600 outline-none text-blue-700 font-medium rounded-t-md mx-1"
                     />
                     , and my email id is{" "}
-                    <input
+                    <input aria-label="Email address"
                       type="email"
                       name="email"
                       value={formData.email}

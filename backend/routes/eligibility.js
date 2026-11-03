@@ -3,8 +3,35 @@ const EligibilityLead = require('../models/EligibilityLead');
 const { protect } = require('../middleware/auth');
 const { syncLeadInBackground, syncLead } = require('../services/telecrmService');
 const { mapEligibilityLead } = require('../services/telecrmMappers');
+const {
+  searchRegex,
+  parsePaging,
+  parseDate,
+  validateObjectId,
+  csvRow,
+} = require('../utils/query');
 
 const router = express.Router();
+router.param('id', validateObjectId);
+
+// Sorting is limited to indexed fields
+const SORTABLE = ['createdAt', 'score', 'name'];
+
+// Shared filter builder for the list and export routes
+const buildFilter = ({ preference, status, startDate, endDate }) => {
+  const filter = {};
+  if (preference && preference !== 'all') filter.preference = String(preference);
+  if (status && status !== 'all') filter.status = String(status);
+
+  const from = parseDate(startDate);
+  const to = parseDate(endDate, true);
+  if (from || to) {
+    filter.createdAt = {};
+    if (from) filter.createdAt.$gte = from;
+    if (to) filter.createdAt.$lte = to;
+  }
+  return filter;
+};
 
 // @route   POST /api/eligibility
 // @desc    Submit eligibility check
@@ -77,7 +104,7 @@ router.post('/', async (req, res) => {
     res.status(201).json({
       success: true,
       message: 'Your eligibility check has been submitted. Our expert will contact you soon!',
-      lead: eligibilityLead
+      leadId: eligibilityLead._id
     });
 
     // Mirror to TeleCRM after responding so the visitor never waits on it
@@ -96,61 +123,22 @@ router.post('/', async (req, res) => {
 // @access  Private (Admin only)
 router.get('/', protect, async (req, res) => {
   try {
-    const {
-      preference,
-      status,
-      startDate,
-      endDate,
-      search,
-      sortBy = 'createdAt',
-      sortOrder = 'desc',
-      page = 1,
-      limit = 20
-    } = req.query;
-
-    // Build filter query
-    const filter = {};
-
-    if (preference && preference !== 'all') {
-      filter.preference = preference;
-    }
-
-    if (status && status !== 'all') {
-      filter.status = status;
-    }
-
-    // Date range filter
-    if (startDate || endDate) {
-      filter.createdAt = {};
-      if (startDate) {
-        filter.createdAt.$gte = new Date(startDate);
-      }
-      if (endDate) {
-        filter.createdAt.$lte = new Date(endDate + 'T23:59:59.999Z');
-      }
-    }
+    const { search, sortBy = 'createdAt', sortOrder = 'desc' } = req.query;
+    const filter = buildFilter(req.query);
 
     // Search by name, email, or phone
     if (search) {
-      filter.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { email: { $regex: search, $options: 'i' } },
-        { phone: { $regex: search, $options: 'i' } }
-      ];
+      const term = searchRegex(search);
+      filter.$or = [{ name: term }, { email: term }, { phone: term }];
     }
 
-    // Build sort object
-    const sort = {};
-    sort[sortBy] = sortOrder === 'asc' ? 1 : -1;
-
-    // Pagination
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const sort = {
+      [SORTABLE.includes(sortBy) ? sortBy : 'createdAt']: sortOrder === 'asc' ? 1 : -1,
+    };
+    const { page, limit, skip } = parsePaging(req.query);
 
     const [leads, total] = await Promise.all([
-      EligibilityLead.find(filter)
-        .sort(sort)
-        .skip(skip)
-        .limit(parseInt(limit)),
+      EligibilityLead.find(filter).sort(sort).skip(skip).limit(limit).lean(),
       EligibilityLead.countDocuments(filter)
     ]);
 
@@ -159,9 +147,9 @@ router.get('/', protect, async (req, res) => {
       leads,
       pagination: {
         total,
-        page: parseInt(page),
-        pages: Math.ceil(total / parseInt(limit)),
-        limit: parseInt(limit)
+        page,
+        pages: Math.ceil(total / limit),
+        limit
       }
     });
   } catch (error) {
@@ -175,18 +163,8 @@ router.get('/', protect, async (req, res) => {
 // @access  Private (Admin only)
 router.get('/export', protect, async (req, res) => {
   try {
-    const { preference, status, startDate, endDate } = req.query;
-
-    const filter = {};
-    if (preference && preference !== 'all') filter.preference = preference;
-    if (status && status !== 'all') filter.status = status;
-    if (startDate || endDate) {
-      filter.createdAt = {};
-      if (startDate) filter.createdAt.$gte = new Date(startDate);
-      if (endDate) filter.createdAt.$lte = new Date(endDate + 'T23:59:59.999Z');
-    }
-
-    const leads = await EligibilityLead.find(filter).sort({ createdAt: -1 });
+    const filter = buildFilter(req.query);
+    const leads = await EligibilityLead.find(filter).sort({ createdAt: -1 }).lean();
 
     // Generate CSV with all fields
     const headers = [
@@ -198,45 +176,44 @@ router.get('/export', protect, async (req, res) => {
       'NEET Appeared', 'NEET Score', 'Preferred Country', 'Preferred State',
       // Study Abroad
       'Highest Qualification', 'Language Test',
-      // Jobs
+      // PG after MBBS
+      'MBBS Status', 'NEET PG Status',
+      // Jobs (legacy)
       'Preferred Sector',
       // Common
-      'Status', 'Notes'
+      'Other Info', 'Status', 'Notes'
     ];
-    const csvRows = [headers.join(',')];
+    const csvRows = [csvRow(headers)];
 
     leads.forEach(lead => {
       const d = new Date(lead.createdAt);
       const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-      const row = [
+      csvRows.push(csvRow([
         date,
-        `"${(lead.name || '').replace(/"/g, '""')}"`,
-        `"${(lead.email || '').replace(/"/g, '""')}"`,
-        `"${(lead.phone || '').replace(/"/g, '""')}"`,
-        `"${(lead.city || '').replace(/"/g, '""')}"`,
-        lead.preference || '',
+        lead.name,
+        lead.email,
+        lead.phone,
+        lead.city,
+        lead.preference,
         lead.score || 0,
-        lead.scoreCategory || '',
-        // Ausbildung
-        lead.qualification || '',
-        lead.age || '',
-        lead.germanLevel || '',
-        // MBBS
-        lead.neetAppeared || '',
-        lead.neetScore || '',
-        `"${(lead.preferredCountry || '').replace(/"/g, '""')}"`,
-        `"${(lead.preferredState || '').replace(/"/g, '""')}"`,
-        // Study Abroad
-        lead.highestQualification || '',
-        lead.languageTest || '',
-        // Jobs
-        lead.preferredSector || '',
-        // Common
+        lead.scoreCategory,
+        lead.qualification,
+        lead.age,
+        lead.germanLevel,
+        lead.neetAppeared,
+        lead.neetScore,
+        lead.preferredCountry,
+        lead.preferredState,
+        lead.highestQualification,
+        lead.languageTest,
+        lead.mbbsStatus,
+        lead.neetPgStatus,
+        lead.preferredSector,
+        lead.extraInfo,
         lead.status || 'new',
-        `"${(lead.notes || '').replace(/"/g, '""')}"`
-      ];
-      csvRows.push(row.join(','));
+        lead.notes
+      ]));
     });
 
     // Add UTF-8 BOM so Excel opens the CSV correctly
@@ -257,30 +234,24 @@ router.get('/export', protect, async (req, res) => {
 // @access  Private (Admin only)
 router.get('/stats', protect, async (req, res) => {
   try {
-    const [total, newLeads, contacted, converted] = await Promise.all([
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+
+    const [
+      total, newLeads, contacted, converted, today,
+      preferenceStats, scoreCategoryStats, avgScoreResult
+    ] = await Promise.all([
       EligibilityLead.countDocuments(),
       EligibilityLead.countDocuments({ status: 'new' }),
       EligibilityLead.countDocuments({ status: 'contacted' }),
-      EligibilityLead.countDocuments({ status: 'converted' })
-    ]);
-
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
-    const today = await EligibilityLead.countDocuments({ createdAt: { $gte: startOfToday } });
-
-    // Preference breakdown
-    const preferenceStats = await EligibilityLead.aggregate([
-      { $group: { _id: '$preference', count: { $sum: 1 } } }
-    ]);
-
-    // Score category breakdown
-    const scoreCategoryStats = await EligibilityLead.aggregate([
-      { $group: { _id: '$scoreCategory', count: { $sum: 1 } } }
-    ]);
-
-    // Average score
-    const avgScoreResult = await EligibilityLead.aggregate([
-      { $group: { _id: null, avgScore: { $avg: '$score' } } }
+      EligibilityLead.countDocuments({ status: 'converted' }),
+      EligibilityLead.countDocuments({ createdAt: { $gte: startOfToday } }),
+      // Preference breakdown
+      EligibilityLead.aggregate([{ $group: { _id: '$preference', count: { $sum: 1 } } }]),
+      // Score category breakdown
+      EligibilityLead.aggregate([{ $group: { _id: '$scoreCategory', count: { $sum: 1 } } }]),
+      // Average score
+      EligibilityLead.aggregate([{ $group: { _id: null, avgScore: { $avg: '$score' } } }])
     ]);
     const avgScore = avgScoreResult[0]?.avgScore?.toFixed(1) || 0;
 
@@ -335,7 +306,7 @@ router.put('/:id', protect, async (req, res) => {
     const lead = await EligibilityLead.findByIdAndUpdate(
       req.params.id,
       updateData,
-      { new: true }
+      { new: true, runValidators: true }
     );
 
     if (!lead) {
@@ -344,6 +315,9 @@ router.put('/:id', protect, async (req, res) => {
 
     res.json({ success: true, lead });
   } catch (error) {
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: Object.values(error.errors)[0].message });
+    }
     console.error('Update Eligibility Lead Error:', error);
     res.status(500).json({ message: 'Failed to update lead' });
   }

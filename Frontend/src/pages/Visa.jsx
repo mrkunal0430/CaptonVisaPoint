@@ -309,7 +309,7 @@ const Visa = () => {
                 </div>
                 <div className="p-5 flex flex-col flex-1">
                   <div className="flex items-center gap-2">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={`https://flagcdn.com/${visaCountries[c.slug].flagCode}.svg`}
                       alt=""
                       className="w-6 h-4 object-cover rounded-sm shadow-sm"
@@ -374,7 +374,7 @@ const Visa = () => {
                         key={slug}
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-xs font-medium"
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={`https://flagcdn.com/${visaCountries[slug].flagCode}.svg`}
                           alt=""
                           className="w-4 h-3 object-cover rounded-[2px]"

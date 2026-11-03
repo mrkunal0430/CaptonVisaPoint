@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 import { useSearchParams } from "react-router-dom";
@@ -178,6 +178,16 @@ const EligibilityCheck = () => {
   const [submitError, setSubmitError] = useState("");
   const [heroImageOk, setHeroImageOk] = useState(true);
 
+  // Score-animation timers, cleared if the visitor leaves mid-check
+  const timers = useRef({ interval: null, timeout: null });
+  useEffect(
+    () => () => {
+      clearInterval(timers.current.interval);
+      clearTimeout(timers.current.timeout);
+    },
+    [],
+  );
+
   const indianStates = [
     "Andhra Pradesh",
     "Karnataka",
@@ -260,6 +270,7 @@ const EligibilityCheck = () => {
       setScore(Math.min(currentScore, targetScore));
       if (currentScore >= targetScore) clearInterval(interval);
     }, 30);
+    timers.current.interval = interval;
 
     // Submit to backend — only show the result if the lead was saved
     try {
@@ -295,7 +306,7 @@ const EligibilityCheck = () => {
     }
 
     // Wait for animation to complete then show result
-    setTimeout(() => {
+    timers.current.timeout = setTimeout(() => {
       clearInterval(interval);
       setScore(targetScore);
       setIsChecking(false);
@@ -376,7 +387,7 @@ const EligibilityCheck = () => {
         <label className="block text-sm font-semibold text-slate-700 mb-2">
           Age
         </label>
-        <input
+        <input aria-label="Age"
           type="number"
           value={formData.age}
           onChange={(e) => handleInputChange("age", e.target.value)}
@@ -443,7 +454,7 @@ const EligibilityCheck = () => {
           <label className="block text-sm font-semibold text-slate-700 mb-2">
             NEET Score
           </label>
-          <input
+          <input aria-label="NEET Score"
             type="number"
             value={formData.neetScore}
             onChange={(e) => handleInputChange("neetScore", e.target.value)}
@@ -457,7 +468,7 @@ const EligibilityCheck = () => {
         <label className="block text-sm font-semibold text-slate-700 mb-2">
           Preferred Country
         </label>
-        <select
+        <select aria-label="Preferred Country"
           value={formData.preferredCountry}
           onChange={(e) =>
             handleInputChange("preferredCountry", e.target.value)
@@ -510,7 +521,7 @@ const EligibilityCheck = () => {
           <label className="block text-sm font-semibold text-slate-700 mb-2">
             NEET Score
           </label>
-          <input
+          <input aria-label="NEET Score"
             type="number"
             value={formData.neetScore}
             onChange={(e) => handleInputChange("neetScore", e.target.value)}
@@ -524,7 +535,7 @@ const EligibilityCheck = () => {
         <label className="block text-sm font-semibold text-slate-700 mb-2">
           Preferred State
         </label>
-        <select
+        <select aria-label="Preferred State"
           value={formData.preferredState}
           onChange={(e) => handleInputChange("preferredState", e.target.value)}
           className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors bg-white"
@@ -569,7 +580,7 @@ const EligibilityCheck = () => {
         <label className="block text-sm font-semibold text-slate-700 mb-2">
           Language Proficiency Test
         </label>
-        <select
+        <select aria-label="Language Proficiency Test"
           value={formData.languageTest}
           onChange={(e) => handleInputChange("languageTest", e.target.value)}
           className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none transition-colors bg-white"
@@ -601,7 +612,7 @@ const EligibilityCheck = () => {
         <label className="block text-sm font-semibold text-slate-700 mb-2">
           Age
         </label>
-        <input
+        <input aria-label="Age"
           type="number"
           value={formData.age}
           onChange={(e) => handleInputChange("age", e.target.value)}
@@ -614,7 +625,7 @@ const EligibilityCheck = () => {
         <label className="block text-sm font-semibold text-slate-700 mb-2">
           Where would you like to study?
         </label>
-        <select
+        <select aria-label="Where would you like to study?"
           value={formData.preferredCountry}
           onChange={(e) =>
             handleInputChange("preferredCountry", e.target.value)
@@ -713,7 +724,7 @@ const EligibilityCheck = () => {
         <label className="block text-sm font-semibold text-slate-700 mb-2">
           Age
         </label>
-        <input
+        <input aria-label="Age"
           type="number"
           value={formData.age}
           onChange={(e) => handleInputChange("age", e.target.value)}
@@ -785,7 +796,7 @@ const EligibilityCheck = () => {
           </label>
           <div className="relative">
             <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
+            <input aria-label="Full Name"
               type="text"
               value={formData.name}
               onChange={(e) => handleInputChange("name", e.target.value)}
@@ -801,7 +812,7 @@ const EligibilityCheck = () => {
           </label>
           <div className="relative">
             <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
+            <input aria-label="Email"
               type="email"
               value={formData.email}
               onChange={(e) => handleInputChange("email", e.target.value)}
@@ -817,7 +828,7 @@ const EligibilityCheck = () => {
           </label>
           <div className="relative">
             <FiPhone className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
+            <input aria-label="Phone Number"
               type="tel"
               value={formData.phone}
               onChange={(e) => handleInputChange("phone", e.target.value)}
@@ -833,7 +844,7 @@ const EligibilityCheck = () => {
           </label>
           <div className="relative">
             <FiMapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
+            <input aria-label="City"
               type="text"
               value={formData.city}
               onChange={(e) => handleInputChange("city", e.target.value)}
@@ -1041,7 +1052,7 @@ const EligibilityCheck = () => {
               </p>
             </motion.div>
             {heroImageOk && (
-              <motion.img
+              <motion.img fetchPriority="high"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 src={HERO_IMAGE}
