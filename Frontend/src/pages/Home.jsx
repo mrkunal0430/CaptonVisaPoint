@@ -83,7 +83,7 @@ const Home = () => {
           </motion.div>
           <div className="h-[300px] sm:h-full bg-bg-light rounded-2xl sm:rounded-[3rem] p-6 sm:p-8 md:p-12 relative overflow-hidden">
             <img
-              src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+              src="/collages/services/why-choose-us.webp"
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover opacity-80"
               alt="Happy Team"

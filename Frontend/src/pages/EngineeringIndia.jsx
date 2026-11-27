@@ -1,19 +1,25 @@
-import { useState, useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   FiArrowRight,
   FiCheck,
   FiChevronDown,
+  FiMapPin,
+  FiTrendingUp,
+  FiAward,
   FiBookOpen,
   FiUsers,
-  FiAward,
   FiPhone,
+  FiStar,
+  FiShield,
+  FiZap,
 } from "react-icons/fi";
 import SEO from "../components/SEO";
 import EngineeringJobsForm from "../components/forms/EngineeringJobsForm";
+import { colleges } from "../data/engineeringCollegesData";
 
-/* ─── shared micro-components ──────────────────────────────────────────────── */
+/* ─── Micro-components ──────────────────────────────────────────────────────── */
 
 const Eyebrow = ({ children, dark = false }) => (
   <span
@@ -44,7 +50,7 @@ const SectionHead = ({ eyebrow, dark, title, accent, lede }) => (
     </h2>
     {lede && (
       <p
-        className={`text-[clamp(15px,1.5vw,18px)] leading-relaxed max-w-[60ch] mx-auto ${
+        className={`text-[clamp(15px,1.5vw,18px)] leading-relaxed max-w-[62ch] mx-auto ${
           dark ? "text-white/70" : "text-slate-500"
         }`}
       >
@@ -54,1443 +60,878 @@ const SectionHead = ({ eyebrow, dark, title, accent, lede }) => (
   </div>
 );
 
-/* ─── data ──────────────────────────────────────────────────────────────────── */
+const fadeUp = {
+  hidden: { opacity: 0, y: 32 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+};
+
+const stagger = {
+  show: { transition: { staggerChildren: 0.1 } },
+};
+
+/* ─── Static data ───────────────────────────────────────────────────────────── */
 
 const stats = [
-  { value: "5,000+", label: "Students counselled", bar: "bg-blue-700" },
-  { value: "98%", label: "Admission success rate", bar: "bg-amber-500" },
-  { value: "200+", label: "Partner colleges", bar: "bg-orange-500" },
-  { value: "15+", label: "Years of expertise", bar: "bg-slate-800" },
+  { value: "5,000+", label: "Students Counselled", icon: FiUsers },
+  { value: "98%", label: "Admission Success Rate", icon: FiAward },
+  { value: "8+", label: "Top Private Colleges", icon: FiBookOpen },
+  { value: "15+", label: "Years of Expertise", icon: FiStar },
 ];
-
-const branches = [
-  {
-    icon: "💻",
-    name: "Computer Science & Engineering",
-    short: "CSE",
-    desc: "AI, ML, Data Science, Cybersecurity, Cloud Computing",
-    avgPackage: "₹8–40 LPA",
-    scope: "Very High",
-    color: "blue",
-  },
-  {
-    icon: "⚙️",
-    name: "Mechanical Engineering",
-    short: "ME",
-    desc: "Design, Manufacturing, Automotive, Aerospace, Robotics",
-    avgPackage: "₹5–18 LPA",
-    scope: "High",
-    color: "orange",
-  },
-  {
-    icon: "⚡",
-    name: "Electrical Engineering",
-    short: "EEE",
-    desc: "Power Systems, Electronics, VLSI, Signal Processing",
-    avgPackage: "₹5–20 LPA",
-    scope: "High",
-    color: "yellow",
-  },
-  {
-    icon: "🏗️",
-    name: "Civil Engineering",
-    short: "CE",
-    desc: "Infrastructure, Structural, Environmental, Construction Mgmt",
-    avgPackage: "₹4–15 LPA",
-    scope: "Steady",
-    color: "green",
-  },
-  {
-    icon: "🔬",
-    name: "Electronics & Communication",
-    short: "ECE",
-    desc: "Embedded Systems, IoT, Telecom, VLSI, RF Engineering",
-    avgPackage: "₹5–22 LPA",
-    scope: "High",
-    color: "purple",
-  },
-  {
-    icon: "🧪",
-    name: "Chemical Engineering",
-    short: "CHE",
-    desc: "Petroleum, Pharmaceutical, Materials Science, Process Engg",
-    avgPackage: "₹5–16 LPA",
-    scope: "Moderate",
-    color: "red",
-  },
-  {
-    icon: "🤖",
-    name: "Artificial Intelligence & ML",
-    short: "AI/ML",
-    desc: "Deep Learning, NLP, Computer Vision, Data Engineering",
-    avgPackage: "₹10–50 LPA",
-    scope: "Explosive",
-    color: "indigo",
-  },
-  {
-    icon: "🛰️",
-    name: "Aerospace Engineering",
-    short: "AE",
-    desc: "Aircraft Design, Propulsion, Avionics, Space Technology",
-    avgPackage: "₹6–20 LPA",
-    scope: "Growing",
-    color: "sky",
-  },
-];
-
-const scopeColors = {
-  "Very High": "text-blue-700 bg-blue-50 border-blue-200",
-  High: "text-green-700 bg-green-50 border-green-200",
-  Steady: "text-amber-700 bg-amber-50 border-amber-200",
-  Moderate: "text-orange-700 bg-orange-50 border-orange-200",
-  Explosive: "text-purple-700 bg-purple-50 border-purple-200",
-  Growing: "text-sky-700 bg-sky-50 border-sky-200",
-};
-
-const topColleges = [
-  {
-    rank: 1,
-    name: "IIT Bombay",
-    location: "Mumbai, Maharashtra",
-    nirfRank: 3,
-    jeeAdvCutoff: "Top 100",
-    avgPackage: "₹22 LPA",
-    highestPackage: "₹3.67 CR",
-    seats: "~900",
-    type: "IIT",
-    established: 1958,
-    notable: "Oldest IIT in western India, top placements",
-  },
-  {
-    rank: 2,
-    name: "IIT Delhi",
-    location: "New Delhi",
-    nirfRank: 2,
-    jeeAdvCutoff: "Top 200",
-    avgPackage: "₹21 LPA",
-    highestPackage: "₹2.50 CR",
-    seats: "~880",
-    type: "IIT",
-    established: 1961,
-    notable: "Prime location, strongest industry ties",
-  },
-  {
-    rank: 3,
-    name: "IIT Madras",
-    location: "Chennai, Tamil Nadu",
-    nirfRank: 1,
-    jeeAdvCutoff: "Top 100",
-    avgPackage: "₹20 LPA",
-    highestPackage: "₹1.20 CR",
-    seats: "~850",
-    type: "IIT",
-    established: 1959,
-    notable: "NIRF Rank #1, best research output",
-  },
-  {
-    rank: 4,
-    name: "IIT Kanpur",
-    location: "Kanpur, Uttar Pradesh",
-    nirfRank: 4,
-    jeeAdvCutoff: "Top 250",
-    avgPackage: "₹19 LPA",
-    highestPackage: "₹1.42 CR",
-    seats: "~830",
-    type: "IIT",
-    established: 1959,
-    notable: "Pioneered CS education in India",
-  },
-  {
-    rank: 5,
-    name: "BITS Pilani",
-    location: "Pilani, Rajasthan",
-    nirfRank: 26,
-    jeeAdvCutoff: "BITSAT 320+",
-    avgPackage: "₹15 LPA",
-    highestPackage: "₹1.50 CR",
-    seats: "~2,000",
-    type: "Deemed",
-    established: 1964,
-    notable: "Best private engineering — flexible dual degrees",
-  },
-  {
-    rank: 6,
-    name: "NIT Trichy",
-    location: "Tiruchirappalli, Tamil Nadu",
-    nirfRank: 9,
-    jeeAdvCutoff: "JEE Main 97%ile+",
-    avgPackage: "₹11 LPA",
-    highestPackage: "₹64 LPA",
-    seats: "~960",
-    type: "NIT",
-    established: 1964,
-    notable: "Best NIT, strong campus placements",
-  },
-  {
-    rank: 7,
-    name: "VIT Vellore",
-    location: "Vellore, Tamil Nadu",
-    nirfRank: 11,
-    jeeAdvCutoff: "VITEEE / JEE Main",
-    avgPackage: "₹8 LPA",
-    highestPackage: "₹44 LPA",
-    seats: "~5,000",
-    type: "Private",
-    established: 1984,
-    notable: "Largest private engineering intake, global MoUs",
-  },
-  {
-    rank: 8,
-    name: "SRM Institute",
-    location: "Chennai, Tamil Nadu",
-    nirfRank: 34,
-    jeeAdvCutoff: "SRMJEEE / JEE Main",
-    avgPackage: "₹6 LPA",
-    highestPackage: "₹40 LPA",
-    seats: "~7,000",
-    type: "Private",
-    established: 1985,
-    notable: "Massive intake, good industry connections",
-  },
-];
-
-const typeColors = {
-  IIT: "bg-blue-900 text-white",
-  NIT: "bg-green-800 text-white",
-  Deemed: "bg-purple-800 text-white",
-  Private: "bg-orange-700 text-white",
-};
 
 const entranceExams = [
   {
-    exam: "JEE Main",
-    full: "Joint Entrance Exam – Main",
-    conducted: "NTA",
-    attempts: "2 per year (Jan & Apr)",
-    syllabus: "Physics, Chemistry, Mathematics (Class 11–12)",
-    totalMarks: "300",
-    mode: "CBT (Online)",
-    forColleges: "NITs, IIITs, GFTIs, State Colleges",
-    cutoff: "Percentile-based (75–99.99%ile)",
-    registration: "₹650–₹1,300",
-    icon: "📐",
+    name: "BITSAT",
+    full: "Birla Institute of Technology and Science Admission Test",
+    for: "BITS Pilani (Pilani / Goa / Hyderabad)",
+    when: "May – June",
+    cutoff: "280+ for CSE Pilani",
     color: "blue",
-  },
-  {
-    exam: "JEE Advanced",
-    full: "Joint Entrance Exam – Advanced",
-    conducted: "IITs (Rotating)",
-    attempts: "2 (must clear JEE Main first)",
-    syllabus: "PCM — deeper than Main, problem-solving focus",
-    totalMarks: "360",
-    mode: "CBT (Online)",
-    forColleges: "23 IITs only",
-    cutoff: "Rank-based (Top 2,50,000 from Main)",
-    registration: "₹1,400–₹2,800",
-    icon: "🏛️",
-    color: "indigo",
-  },
-  {
-    exam: "BITSAT",
-    full: "BITS Admission Test",
-    conducted: "BITS Pilani",
-    attempts: "Once per year (May–Jun)",
-    syllabus: "PCM + English + Logical Reasoning",
-    totalMarks: "390",
-    mode: "CBT (Online)",
-    forColleges: "BITS Pilani, Goa, Hyderabad",
-    cutoff: "320+ for CSE Pilani",
-    registration: "₹3,400",
     icon: "🎯",
+  },
+  {
+    name: "VITEEE",
+    full: "VIT Engineering Entrance Examination",
+    for: "VIT Vellore, Chennai, AP, Bhopal",
+    when: "April – May",
+    cutoff: "Top 20,000 for Cat-1 fees",
     color: "purple",
+    icon: "⚡",
   },
   {
-    exam: "VITEEE",
-    full: "VIT Engineering Entrance Exam",
-    conducted: "VIT University",
-    attempts: "Once per year (Apr–May)",
-    syllabus: "PCM/PCB + Aptitude + English",
-    totalMarks: "125",
-    mode: "CBT (Online)",
-    forColleges: "VIT Vellore, Chennai, Bhopal, AP",
-    cutoff: "Rank 1–50,000 for top branches",
-    registration: "₹1,250",
-    icon: "🖥️",
-    color: "green",
-  },
-  {
-    exam: "MHT CET",
-    full: "Maharashtra Common Entrance Test",
-    conducted: "State CET Cell, Maharashtra",
-    attempts: "Once per year (Apr–May)",
-    syllabus: "PCM (based on Class 12 syllabus)",
-    totalMarks: "200",
-    mode: "CBT (Online)",
-    forColleges: "Maharashtra state colleges, COEP, VJTI",
-    cutoff: "Percentile 90–99.99%ile",
-    registration: "₹800",
-    icon: "🗺️",
+    name: "MET",
+    full: "Manipal Entrance Test",
+    for: "MIT Manipal, Jaipur, Bengaluru",
+    when: "April – May",
+    cutoff: "JEE Main also accepted",
     color: "orange",
+    icon: "🏆",
   },
   {
-    exam: "COMEDK UGET",
-    full: "Consortium of Medical & Engineering Colleges Karnataka",
-    conducted: "COMEDK",
-    attempts: "Once per year (May)",
-    syllabus: "Physics, Chemistry, Mathematics",
-    totalMarks: "180",
-    mode: "CBT (Online)",
-    forColleges: "160+ Karnataka private colleges",
-    cutoff: "Rank-based",
-    registration: "₹1,800",
-    icon: "📚",
+    name: "SRMJEEE",
+    full: "SRM Joint Engineering Entrance Exam",
+    for: "SRM Chennai, Delhi-NCR, AP",
+    when: "April – May",
+    cutoff: "60% PCM in 12th min.",
     color: "red",
+    icon: "🔬",
+  },
+  {
+    name: "CUCET",
+    full: "Chandigarh University Common Entrance Test",
+    for: "Chandigarh University, Mohali",
+    when: "March – May",
+    cutoff: "Up to 100% scholarship possible",
+    color: "sky",
+    icon: "🌟",
+  },
+  {
+    name: "LPUNEST",
+    full: "LPU National Entrance & Scholarship Test",
+    for: "Lovely Professional University",
+    when: "Year-round",
+    cutoff: "JEE Main also accepted",
+    color: "indigo",
+    icon: "💡",
   },
 ];
 
-const examColors = {
-  blue: "border-blue-200 bg-blue-50",
-  indigo: "border-indigo-200 bg-indigo-50",
-  purple: "border-purple-200 bg-purple-50",
-  green: "border-green-200 bg-green-50",
-  orange: "border-orange-200 bg-orange-50",
-  red: "border-red-200 bg-red-50",
-};
-
-const examAccents = {
-  blue: "text-blue-700",
-  indigo: "text-indigo-700",
-  purple: "text-purple-700",
-  green: "text-green-700",
-  orange: "text-orange-700",
-  red: "text-red-700",
-};
-
-const feeStructure = [
+const whyPrivate = [
   {
-    type: "IITs",
-    annual: "₹2.2 – ₹2.5 Lakh",
-    total4yr: "₹8.8 – ₹10 Lakh",
-    hostel: "₹75,000/year",
-    scholarship: "Full SC/ST/EWS fee waiver",
-    note: "Most affordable for rank holders",
+    icon: FiShield,
+    title: "No JoSAA Stress",
+    desc: "Skip the anxiety of JEE Advanced and JoSAA counselling. Private college admissions are streamlined, transparent, and far less competitive.",
   },
   {
-    type: "NITs",
-    annual: "₹1.2 – ₹1.5 Lakh (Home State) / ₹1.6–2 Lakh (Other State)",
-    total4yr: "₹5 – ₹8 Lakh",
-    hostel: "₹50,000–₹80,000/year",
-    scholarship: "Merit + Need-based available",
-    note: "Highly affordable with great ROI",
+    icon: FiZap,
+    title: "Management Quota Options",
+    desc: "Even if exam scores aren't perfect, management and NRI quota seats ensure a path to premium private engineering education.",
   },
   {
-    type: "BITS Pilani",
-    annual: "₹5.5 – ₹6.2 Lakh",
-    total4yr: "₹22 – ₹25 Lakh",
-    hostel: "₹1.2 Lakh/year",
-    scholarship: "Merit scholarships available",
-    note: "Premium private, high placement",
+    icon: FiTrendingUp,
+    title: "Industry-Integrated Learning",
+    desc: "Colleges like VIT, SRM, and LPU have labs from Amazon, Microsoft, Samsung, and IBM directly on campus — real skills from Day 1.",
   },
   {
-    type: "VIT / SRM (Top Private)",
-    annual: "₹2 – ₹3.5 Lakh",
-    total4yr: "₹8 – ₹14 Lakh",
-    hostel: "₹90,000–₹1.5 Lakh/year",
-    scholarship: "Performance based",
-    note: "Large intake, good for CSE/ECE",
+    icon: FiAward,
+    title: "NAAC A++ Accredited",
+    desc: "VIT and MIT Manipal hold NAAC A++ — the highest accreditation in India. These are genuinely world-class institutions.",
   },
   {
-    type: "State Govt Colleges",
-    annual: "₹30,000 – ₹1 Lakh",
-    total4yr: "₹1.2 – ₹4 Lakh",
-    hostel: "₹30,000–₹50,000/year",
-    scholarship: "State + Central schemes",
-    note: "Best value — varies widely by state",
+    icon: FiUsers,
+    title: "Global Placements",
+    desc: "Top packages at BITS Pilani (₹70+ LPA), Thapar (₹50 LPA), MIT Manipal (₹54 LPA) — private college placements rival NITs.",
   },
   {
-    type: "Average Private Colleges",
-    annual: "₹1 – ₹2.5 Lakh",
-    total4yr: "₹4 – ₹10 Lakh",
-    hostel: "₹60,000–₹1 Lakh/year",
-    scholarship: "Limited",
-    note: "Research placement track record carefully",
+    icon: FiBookOpen,
+    title: "Flexible Branches & Specialisations",
+    desc: "CSE with AI/ML, Cybersecurity, Data Science, IoT — private colleges offer modern specialisations that government colleges rarely do.",
   },
 ];
 
-const eligibility = [
-  {
-    icon: "📋",
-    title: "Minimum Qualification",
-    points: [
-      "10+2 passed or appearing from recognised board",
-      "Physics & Mathematics as compulsory subjects",
-      "Chemistry / Biotechnology / Biology / Technical Vocational as 3rd subject",
-      "Minimum 75% aggregate (65% for SC/ST)",
-    ],
-  },
-  {
-    icon: "🎂",
-    title: "Age Criteria",
-    points: [
-      "General: Born on or after 1st Oct 2002 (for JEE 2026)",
-      "SC/ST/PwD: 5-year relaxation",
-      "No upper age limit for most state exams",
-      "Check each exam notification for the exact cutoff",
-    ],
-  },
-  {
-    icon: "🔁",
-    title: "Number of Attempts",
-    points: [
-      "JEE Main: Maximum 3 consecutive years from passing 12th",
-      "JEE Advanced: Maximum 2 attempts in 2 consecutive years",
-      "BITSAT: Only 1 attempt per year",
-      "State exams: Varies — typically unlimited attempts",
-    ],
-  },
-  {
-    icon: "📊",
-    title: "Subject-wise Marks",
-    points: [
-      "Physics: Strong fundamentals (Mechanics, Electrodynamics, Optics)",
-      "Chemistry: Organic, Inorganic & Physical",
-      "Mathematics: Calculus, Algebra, Coordinate Geometry, Trigonometry",
-      "Class 12 board marks count for JEE Main eligibility",
-    ],
-  },
+const feesOverview = [
+  { label: "BITS Pilani", range: "₹22–26 Lakh (4 yr)", exam: "BITSAT", tag: "Merit Only" },
+  { label: "MIT Manipal", range: "₹14–20 Lakh (4 yr)", exam: "MET / JEE", tag: "NIRF Top 10" },
+  { label: "Thapar Institute", range: "₹20–24 Lakh (4 yr)", exam: "JEE Main", tag: "Heritage" },
+  { label: "VIT Vellore", range: "₹8–22 Lakh (4 yr)", exam: "VITEEE", tag: "NAAC A++" },
+  { label: "SRM Institute", range: "₹10–18 Lakh (4 yr)", exam: "SRMJEEE", tag: "7,000+ Seats" },
+  { label: "Amity University", range: "₹10–18 Lakh (4 yr)", exam: "ASAT / JEE", tag: "NCR Location" },
+  { label: "Chandigarh Univ.", range: "₹8–14 Lakh (4 yr)*", exam: "CUCET", tag: "Scholarship" },
+  { label: "LPU", range: "₹8–14 Lakh (4 yr)*", exam: "LPUNEST", tag: "Largest Campus" },
 ];
 
-const counsellingProcess = [
-  {
-    step: "01",
-    title: "Profile Assessment",
-    desc: "We evaluate your 10+2 marks, entrance exam rank, category, preferred branch, budget, and target college tier to map your realistic options.",
-    icon: <FiUsers className="text-blue-600 text-xl" />,
-  },
-  {
-    step: "02",
-    title: "College Shortlisting",
-    desc: "Based on your JEE/State exam rank and preferences, we shortlist 8–12 colleges across IITs, NITs, private and state colleges with honest chance percentages.",
-    icon: <FiBookOpen className="text-blue-600 text-xl" />,
-  },
-  {
-    step: "03",
-    title: "Seat Matrix Analysis",
-    desc: "We study opening/closing ranks from previous years, category-wise seats, and home-state vs other-state seats to find optimal choices for every round.",
-    icon: <FiAward className="text-blue-600 text-xl" />,
-  },
-  {
-    step: "04",
-    title: "JoSAA / CSAB Guidance",
-    desc: "Step-by-step guidance through JoSAA rounds (6 rounds), CSAB special rounds, and state counselling (MHT CET, KCET, etc.) for maximum seat security.",
-    icon: <FiCheck className="text-blue-600 text-xl" />,
-  },
-  {
-    step: "05",
-    title: "Document Verification",
-    desc: "Checklist-driven document preparation — category certificate, domicile, migration, medical certificate, gap certificate — so no reporting day surprises.",
-    icon: <FiBookOpen className="text-blue-600 text-xl" />,
-  },
-  {
-    step: "06",
-    title: "Post-Admission Support",
-    desc: "Branch change strategy, back-out options, hostel guidance, and academic support connections in the first semester so you start strong.",
-    icon: <FiPhone className="text-blue-600 text-xl" />,
-  },
-];
-
-const scholarships = [
-  {
-    name: "Central Sector Scholarship",
-    by: "Ministry of Education",
-    amount: "₹10,000–₹20,000/year",
-    eligibility: "Top 20% in 12th board + family income < ₹8 LPA",
-    type: "Central Govt",
-  },
-  {
-    name: "AICTE Pragati Scholarship",
-    by: "AICTE",
-    amount: "₹30,000/year",
-    eligibility: "Girl students in technical education, income < ₹8 LPA",
-    type: "Central Govt",
-  },
-  {
-    name: "Post Matric SC/ST Scholarship",
-    by: "State + Central Govt",
-    amount: "Full fee + maintenance allowance",
-    eligibility: "SC/ST category students in AICTE-approved colleges",
-    type: "Category",
-  },
-  {
-    name: "HDFC Badhte Qadam",
-    by: "HDFC Bank",
-    amount: "₹75,000/year",
-    eligibility: "Family income < ₹5 LPA, good academics",
-    type: "Private",
-  },
-  {
-    name: "Reliance Foundation Scholarship",
-    by: "Reliance Foundation",
-    amount: "₹4 Lakh (full course)",
-    eligibility: "Undergraduate STEM students, merit-cum-means",
-    type: "Private",
-  },
-  {
-    name: "Merit-Cum-Means (IITs/NITs)",
-    by: "Institute",
-    amount: "Full/partial tuition waiver",
-    eligibility: "Family income < ₹5 LPA, in-institute merit",
-    type: "Institute",
-  },
-];
-
-const whyUs = [
-  {
-    icon: "🎯",
-    title: "Rank-specific shortlisting",
-    desc: "We build your college list around your actual rank and category — not generic advice. Every shortlist is backed by 3 years of opening and closing rank data.",
-  },
-  {
-    icon: "📊",
-    title: "Round-by-round JoSAA strategy",
-    desc: "Most students lose seats by filling choices wrong. Our counsellors sit with you through every JoSAA round to maximise your options at each stage.",
-  },
-  {
-    icon: "🏦",
-    title: "Budget-matching college options",
-    desc: "From near-zero government seats to premium private colleges — we find the right college at the right cost for every family's financial situation.",
-  },
-  {
-    icon: "📁",
-    title: "Zero document surprises",
-    desc: "Category, domicile, income, migration — every document is checked weeks before reporting day so you never lose a seat over a missing certificate.",
-  },
-  {
-    icon: "🔄",
-    title: "Branch-change roadmap",
-    desc: "If you want to switch from ME to CSE in year 2, we lay out exactly what CGPA you need and which colleges allow it — before you even join.",
-  },
-  {
-    icon: "🤝",
-    title: "One counsellor, start to finish",
-    desc: "The expert who assessed your profile guides you through shortlisting, counselling, and document submission. No handoffs to juniors.",
-  },
+const howWeHelp = [
+  { step: "01", title: "Profile Evaluation", desc: "We assess your 12th marks, JEE score (if any), and preferences to map the best-fit colleges and branches." },
+  { step: "02", title: "Exam Strategy", desc: "Get targeted coaching guidance for BITSAT, VITEEE, MET, SRMJEEE or any exam — we've cracked them all." },
+  { step: "03", title: "College Shortlisting", desc: "We shortlist 3–5 colleges based on your budget, branch preference, and package expectations." },
+  { step: "04", title: "Counselling & Forms", desc: "Expert support during choice filling, preference ordering, and fee category selection to maximise your chances." },
+  { step: "05", title: "Scholarship Guidance", desc: "We identify every scholarship you qualify for — CUCET, LPUNEST, and college-specific waivers can cut fees by 50–100%." },
+  { step: "06", title: "Admission & Beyond", desc: "From offer letter to hostel allocation and fee payment — we stay with you until you're settled on campus." },
 ];
 
 const faqs = [
   {
-    q: "What is the minimum percentage needed for engineering admission?",
-    a: "For JEE Main, you need minimum 75% aggregate in PCM in 12th (65% for SC/ST/PwD). For most private colleges and state exams, the minimum is 45–60% in PCM. Check the specific exam notification for the exact cutoff each year.",
+    q: "Can I get into BITS Pilani through management quota?",
+    a: "No — BITS Pilani has zero management quota. Admission is 100% merit-based via BITSAT. However, top board rank holders (Rank 1 in state/central boards) get direct admission.",
   },
   {
-    q: "What is the difference between JEE Main and JEE Advanced?",
-    a: "JEE Main qualifies you for NITs, IIITs and state colleges. JEE Advanced (attempted after qualifying JEE Main) is the gateway exclusively to the 23 IITs. JEE Advanced is significantly harder and tests deeper problem-solving. You can attempt JEE Main up to 3 years; JEE Advanced a maximum of 2 times.",
+    q: "Which private college gives the best placements?",
+    a: "BITS Pilani leads with an average package of ₹17 LPA and highest of ₹70+ LPA. Thapar (₹12 LPA avg) and MIT Manipal (₹10 LPA avg) also have excellent placement records. VIT places 5,000+ students annually with packages up to ₹88 LPA.",
   },
   {
-    q: "How many rounds does JoSAA counselling have?",
-    a: "JoSAA typically runs 6 rounds for IITs, NITs, IIITs and GFTIs. After JoSAA, CSAB conducts 2 Special Rounds for remaining vacant seats in NITs. State counsellings (MHT CET, KCET, etc.) run separately and may have 3–5 rounds.",
+    q: "Is JEE Main mandatory for private colleges?",
+    a: "No. Each college has its own entrance exam (BITSAT, VITEEE, MET, SRMJEEE, CUCET, LPUNEST). However, most accept JEE Main scores as an alternative, and Thapar specifically uses JEE Main scores.",
   },
   {
-    q: "Can I get a good engineering college without JEE?",
-    a: "Yes. BITSAT for BITS Pilani, VITEEE for VIT, SRMJEEE for SRM, state-level exams like MHT CET, KCET, OJEE and many private college entrance exams don't require JEE. Many excellent colleges accept 12th marks directly or via their own tests.",
+    q: "What is management quota and how does it work?",
+    a: "Management quota seats (typically 15–25% of total) are filled by the college management independent of entrance exam counselling. Fees are higher (usually 1.5x–2x regular fees). We help you secure management quota seats at VIT, SRM, Manipal, Amity, and LPU.",
   },
   {
-    q: "Which engineering branch has the best placement scope?",
-    a: "CSE (Computer Science) consistently has the highest packages — average ₹8–15 LPA at good colleges, with top offers at ₹40–50 LPA at IITs. AI/ML is close behind. ECE and EEE have strong placements in product companies. Civil and Mechanical have steady demand in core and government sectors.",
+    q: "Can scholarships reduce private college fees significantly?",
+    a: "Yes! Chandigarh University's CUCET and LPU's LPUNEST can waive 100% fees for top scorers. VIT's VITEEE category system can cut fees from ₹5.5L to ₹2L/year. We ensure you appear for the right exams to maximise scholarship value.",
   },
   {
-    q: "Is there a fee waiver for SC/ST students at IITs?",
-    a: "Yes. SC and ST students at IITs pay zero tuition fee. At NITs, SC/ST students from economically weaker backgrounds also get full or partial fee waivers under government scholarship schemes. Post-Matric scholarship covers maintenance allowance on top of this.",
-  },
-  {
-    q: "What documents are needed for JoSAA counselling?",
-    a: "You need: 10th marksheet, 12th marksheet & certificate, JEE scorecard, Category certificate (if applicable), PwD certificate (if applicable), Domicile certificate, Passport-size photos, ID proof (Aadhaar), and a Medical fitness certificate. Our team prepares a full checklist with you.",
-  },
-  {
-    q: "How can Capton Visa Point help with engineering admissions?",
-    a: "We provide rank-based college shortlisting with opening/closing rank data, step-by-step JoSAA / state counselling guidance, document preparation support, branch-change strategy, and scholarship identification — all with a single dedicated counsellor from start to seat-allotment.",
+    q: "Which private engineering college is best for CSE/AI?",
+    a: "BITS Pilani if you can crack BITSAT (best brand). VIT Vellore for NAAC A++ + highest placement volume. MIT Manipal for NIRF rank + coastal campus life. Thapar for North India's best private CSE. All have dedicated AI/ML specialisations.",
   },
 ];
 
-/* ─── component ──────────────────────────────────────────────────────────────── */
+const colorMap = {
+  blue: { badge: "bg-blue-700", border: "border-blue-200", text: "text-blue-700", light: "bg-blue-50" },
+  purple: { badge: "bg-purple-700", border: "border-purple-200", text: "text-purple-700", light: "bg-purple-50" },
+  orange: { badge: "bg-orange-600", border: "border-orange-200", text: "text-orange-600", light: "bg-orange-50" },
+  red: { badge: "bg-red-700", border: "border-red-200", text: "text-red-700", light: "bg-red-50" },
+  green: { badge: "bg-green-700", border: "border-green-200", text: "text-green-700", light: "bg-green-50" },
+  sky: { badge: "bg-sky-700", border: "border-sky-200", text: "text-sky-700", light: "bg-sky-50" },
+  indigo: { badge: "bg-indigo-700", border: "border-indigo-200", text: "text-indigo-700", light: "bg-indigo-50" },
+  amber: { badge: "bg-amber-600", border: "border-amber-200", text: "text-amber-700", light: "bg-amber-50" },
+};
 
-const EngineeringIndia = () => {
-  const [activeFaq, setActiveFaq] = useState(null);
-  const [activeExam, setActiveExam] = useState(0);
+const examColorMap = {
+  blue: "bg-blue-100 text-blue-800 border-blue-200",
+  purple: "bg-purple-100 text-purple-800 border-purple-200",
+  orange: "bg-orange-100 text-orange-800 border-orange-200",
+  red: "bg-red-100 text-red-800 border-red-200",
+  sky: "bg-sky-100 text-sky-800 border-sky-200",
+  indigo: "bg-indigo-100 text-indigo-800 border-indigo-200",
+};
+
+/* ─── Main Component ─────────────────────────────────────────────────────────── */
+
+export default function EngineeringIndia() {
   const formRef = useRef(null);
+  const [openFaq, setOpenFaq] = useState(null);
 
   const scrollToForm = () =>
-    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
 
   return (
-    <div className="bg-white text-slate-900">
+    <>
       <SEO
-        title="Engineering Admissions in India | IIT, NIT, BITS, Private Colleges | Capton Visa Point"
-        description="Expert engineering college admission guidance in India — JEE Main, JEE Advanced, BITSAT, JoSAA counselling, top IIT/NIT shortlisting, fees, scholarships and branch selection. Free profile evaluation."
-        keywords="engineering admissions India, JEE Main counselling, JEE Advanced guidance, IIT admission, NIT admission, JoSAA counselling help, engineering college fees India, best engineering colleges India, BITS Pilani admission, engineering branch selection"
-        canonicalPath="/engineering"
+        title="Private Engineering Colleges in India — Admissions | Capton Visa Point"
+        description="Get expert admission guidance for BITS Pilani, VIT, MIT Manipal, SRM, Thapar, Chandigarh University, LPU & Amity. Capton Visa Point helps you secure your seat in India's top private engineering colleges."
       />
 
-      <style>{`
-        @keyframes floatUp { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-        .float-anim { animation: floatUp 4s ease-in-out infinite; }
-        .float-anim-2 { animation: floatUp 5s ease-in-out infinite 1s; }
-        .float-anim-3 { animation: floatUp 4.5s ease-in-out infinite 2s; }
-        .cvp-dots { background-image: radial-gradient(rgba(255,255,255,.14) 1px, transparent 1px); background-size: 26px 26px; }
-        .stripe-bg { background-image: repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(255,255,255,.04) 4px, rgba(255,255,255,.04) 8px); }
-      `}</style>
-
-      {/* ══════════ HERO ══════════ */}
-      <section
-        className="relative overflow-hidden text-white"
-        style={{
-          background:
-            "linear-gradient(145deg,#0c1a4b 0%,#0F172A 55%,#020617 100%)",
-        }}
-      >
-        {/* dot grid overlay */}
-        <div className="absolute inset-0 cvp-dots opacity-60" />
-        {/* amber glow */}
-        <div
-          className="absolute -top-40 -right-40 w-[600px] h-[600px] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle,rgba(251,146,60,.22),transparent 65%)",
-          }}
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      {/* HERO SECTION */}
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      <section className="relative isolate overflow-hidden bg-slate-950">
+        {/* Campus photo + navy wash */}
+        <img
+          src="/engineering/hero-bg.webp"
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
-        <div
-          className="absolute bottom-0 left-0 w-[400px] h-[400px] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle,rgba(59,130,246,.18),transparent 65%)",
-          }}
-        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950 via-blue-950/90 to-blue-950/40" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-slate-950/90 to-transparent" />
+        <div className="absolute -top-40 -right-24 -z-10 h-[420px] w-[420px] rounded-full bg-amber-500/20 blur-3xl" />
 
-        <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-24 lg:py-28">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left — copy */}
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-40 sm:pt-20 sm:pb-44 lg:pt-24 lg:pb-48">
+          <div className="grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-14 items-center">
+            {/* Left — text */}
             <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65 }}
+              initial="hidden"
+              animate="show"
+              variants={stagger}
+              className="text-center lg:text-left"
             >
-              <Eyebrow dark>
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                Engineering Admissions in India
-              </Eyebrow>
+              <motion.div variants={fadeUp}>
+                <Eyebrow dark>Engineering Admissions in India</Eyebrow>
+              </motion.div>
 
-              <h1 className="text-[clamp(34px,5vw,62px)] font-extrabold leading-[1.04] tracking-[-0.04em] mb-6">
-                Your IIT, NIT&nbsp;&amp;&nbsp;Top&nbsp;College{" "}
-                <span className="bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">
-                  Admission Expert
-                </span>
-              </h1>
-              <p className="text-[clamp(16px,1.8vw,19px)] leading-[1.65] text-white/75 mb-8 max-w-[50ch]">
-                From JEE rank to final seat — we guide you through shortlisting,
-                JoSAA counselling, fees, scholarships, and documents. One
-                counsellor. Zero confusion.
-              </p>
+              <motion.h1
+                variants={fadeUp}
+                className="text-[clamp(34px,5vw,64px)] font-extrabold text-white leading-[1.05] tracking-[-0.03em] mb-6"
+              >
+                India's Best{" "}
+                <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">
+                  Private Engineering
+                </span>{" "}
+                Colleges — Your Seat, Secured
+              </motion.h1>
 
-              {/* trust pills */}
-              <div className="flex flex-wrap gap-3 mb-8">
-                {[
-                  "✓ Free Profile Evaluation",
-                  "✓ JEE Main & Advanced Guidance",
-                  "✓ JoSAA Round Strategy",
-                  "✓ State Counselling Help",
-                ].map((t) => (
-                  <span
-                    key={t}
-                    className="text-[13px] font-semibold text-white/80 bg-white/[0.08] border border-white/[0.14] px-3 py-1.5 rounded-full"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
+              <motion.p
+                variants={fadeUp}
+                className="text-[clamp(16px,1.6vw,20px)] text-white/80 leading-relaxed mb-8 max-w-[52ch] mx-auto lg:mx-0"
+              >
+                From BITS Pilani and VIT Vellore to MIT Manipal and Thapar — Capton Visa Point guides students to India's top private engineering colleges with proven admission expertise.
+              </motion.p>
 
-              <div className="flex flex-wrap gap-4">
+              <motion.div
+                variants={fadeUp}
+                className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8"
+              >
                 <button
                   onClick={scrollToForm}
-                  className="inline-flex items-center gap-2 px-8 py-[17px] rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-slate-900 font-bold text-[16px] tracking-tight shadow-[0_8px_28px_rgba(251,146,60,.40)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(251,146,60,.50)] transition-all"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-900 font-bold px-7 py-3.5 rounded-xl text-base shadow-[0_12px_30px_-8px_rgba(245,158,11,0.7)] transition-all hover:-translate-y-0.5"
                 >
-                  Get Free Counselling
-                  <FiArrowRight />
+                  Get Free Counselling <FiArrowRight />
                 </button>
                 <a
-                  href="https://wa.me/919914773125?text=Hi, I need engineering admission counselling in India"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-8 py-[17px] rounded-xl border-[1.5px] border-white/20 bg-white/[0.07] text-white font-bold text-[16px] hover:bg-white/[0.14] hover:border-white/40 transition-all"
+                  href="tel:+919914773125"
+                  className="inline-flex items-center gap-2 bg-white/10 border border-white/25 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-xl text-base transition-all backdrop-blur-md"
                 >
-                  WhatsApp Us
+                  <FiPhone /> Call Now
                 </a>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {/* Right — hero image with floating stat cards */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="relative hidden lg:block"
-            >
-              <div className="relative rounded-3xl overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,.55)] border border-white/10">
-                <img
-                  src="/engineering/hero-bg.jpg"
-                  alt="IIT campus — engineering admissions"
-                  className="w-full h-[420px] object-cover object-center"
-                  onError={(e) => {
-                    e.target.style.display = "none";
-                    e.target.parentNode.style.background =
-                      "linear-gradient(135deg,#1e3a8a,#1e40af)";
-                    e.target.parentNode.style.minHeight = "420px";
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
-              </div>
-
-              {/* Floating stat cards */}
-              <div className="absolute -top-5 -left-8 float-anim">
-                <div className="bg-white rounded-2xl shadow-xl px-5 py-3 flex items-center gap-3">
-                  <span className="text-2xl">🏛️</span>
-                  <div>
-                    <p className="text-xs text-slate-400 font-semibold">
-                      NIRF #1
-                    </p>
-                    <p className="text-sm font-extrabold text-slate-800">
-                      IIT Madras
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="absolute -bottom-5 -right-6 float-anim-2">
-                <div className="bg-white rounded-2xl shadow-xl px-5 py-3 flex items-center gap-3">
-                  <span className="text-2xl">🎓</span>
-                  <div>
-                    <p className="text-xs text-slate-400 font-semibold">
-                      Success Rate
-                    </p>
-                    <p className="text-sm font-extrabold text-slate-800">
-                      98% Admissions
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="absolute top-1/2 -right-10 -translate-y-1/2 float-anim-3">
-                <div className="bg-gradient-to-br from-blue-700 to-blue-800 text-white rounded-2xl shadow-xl px-5 py-3">
-                  <p className="text-xs text-blue-200 font-semibold">
-                    Avg Package
-                  </p>
-                  <p className="text-sm font-extrabold">₹22 LPA @ IITs</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Stats bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14 pt-8 border-t border-white/[0.12]">
-            {stats.map((s) => (
-              <div
-                key={s.label}
-                className="relative overflow-hidden bg-white/[0.06] border border-white/[0.1] rounded-2xl py-5 pl-5 pr-4"
-              >
-                <span
-                  className={`absolute left-0 top-0 bottom-0 w-1 rounded-l-2xl ${s.bar}`}
-                />
-                <p className="text-[clamp(24px,3vw,34px)] font-extrabold tracking-tight text-white">
-                  {s.value}
-                </p>
-                <p className="text-[13px] text-white/60 font-medium mt-0.5">
-                  {s.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════ ELIGIBILITY ══════════ */}
-      <section className="py-16 sm:py-24 bg-slate-50">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <SectionHead
-            eyebrow="Eligibility Criteria"
-            title="Who Can Apply for"
-            accent="B.Tech / B.E. Admissions?"
-            lede="A clear breakdown of marks, age limits, attempts, and subject requirements — so you know exactly where you stand."
-          />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {eligibility.map((el, i) => (
+              {/* Entrance exams we guide students for */}
               <motion.div
-                key={el.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all"
+                variants={fadeUp}
+                className="flex flex-wrap items-center gap-2 justify-center lg:justify-start"
               >
-                <div className="text-3xl mb-4">{el.icon}</div>
-                <h3 className="text-[16px] font-extrabold text-slate-900 mb-3 tracking-tight">
-                  {el.title}
-                </h3>
-                <ul className="space-y-2">
-                  {el.points.map((pt) => (
-                    <li
-                      key={pt}
-                      className="flex items-start gap-2 text-[13.5px] text-slate-600 leading-snug"
-                    >
-                      <span className="mt-[3px] w-4 h-4 shrink-0 rounded-full bg-blue-100 text-blue-700 grid place-items-center text-[9px] font-extrabold">
-                        ✓
-                      </span>
-                      {pt}
+                <span className="text-xs font-medium text-white/60 mr-1">Exams we guide for:</span>
+                {["BITSAT", "VITEEE", "MET", "SRMJEEE", "JEE Main"].map((exam) => (
+                  <span
+                    key={exam}
+                    className="text-xs font-semibold text-white bg-white/10 border border-white/15 px-3 py-1.5 rounded-full backdrop-blur-sm"
+                  >
+                    {exam}
+                  </span>
+                ))}
+              </motion.div>
+            </motion.div>
+
+            {/* Right — top colleges card with real campus photos */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="relative mx-auto w-full max-w-md lg:max-w-none"
+            >
+              <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-amber-400/30 via-transparent to-blue-500/30 blur-2xl" />
+              <div className="rounded-3xl border border-white/15 bg-white/10 p-4 sm:p-5 backdrop-blur-xl shadow-2xl">
+                <div className="flex items-center justify-between px-1 pb-3">
+                  <p className="text-sm font-semibold text-white">Top colleges we admit to</p>
+                  <span className="text-[11px] font-semibold text-amber-300">Avg package</span>
+                </div>
+                <ul className="space-y-2.5">
+                  {colleges.slice(0, 4).map((college) => (
+                    <li key={college.id}>
+                      <Link
+                        to={`/engineering/${college.id}`}
+                        className="group flex items-center gap-3 rounded-2xl bg-white/95 p-2.5 pr-4 shadow-sm transition-all hover:bg-white hover:-translate-y-0.5"
+                      >
+                        <img
+                          src={college.image}
+                          alt=""
+                          className="h-14 w-20 shrink-0 rounded-xl object-cover"
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-bold text-slate-900">
+                            {college.name}
+                          </span>
+                          <span className="flex items-center gap-1 truncate text-xs text-slate-500">
+                            <FiMapPin className="shrink-0" /> {college.location}
+                          </span>
+                        </span>
+                        <span className="shrink-0 text-right">
+                          <span className="block text-base font-extrabold text-blue-900">
+                            {college.avgPackage}
+                          </span>
+                          <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                            NIRF #{college.nirfRank}
+                          </span>
+                        </span>
+                      </Link>
                     </li>
                   ))}
                 </ul>
-              </motion.div>
-            ))}
+                <button
+                  onClick={() =>
+                    document
+                      .getElementById("colleges")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                  }
+                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-white/90 hover:text-white"
+                >
+                  See all {colleges.length} colleges <FiArrowRight />
+                </button>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ══════════ ENTRANCE EXAMS ══════════ */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <SectionHead
-            eyebrow="Entrance Examinations"
-            title="Every Exam You Need"
-            accent="to Know About"
-            lede="JEE to state CETs — a complete breakdown of eligibility, syllabus, cutoffs and colleges for each major engineering entrance exam."
-          />
+      {/* Stats band (overlaps the hero) */}
+      <section className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-24 sm:-mt-28">
+        <div className="grid grid-cols-2 lg:grid-cols-4 overflow-hidden rounded-3xl bg-white shadow-[0_25px_60px_-25px_rgba(15,23,42,0.45)] ring-1 ring-slate-200">
+          {stats.map(({ value, label, icon: Icon }, i) => (
+            <div
+              key={label}
+              className={`flex items-center gap-4 p-5 sm:p-7 border-slate-200 ${
+                i % 2 === 1 ? "border-l" : ""
+              } ${i === 2 ? "lg:border-l" : ""} ${i >= 2 ? "max-lg:border-t" : ""}`}
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md">
+                <Icon size={22} />
+              </span>
+              <span>
+                <span className="block text-2xl sm:text-3xl font-extrabold text-slate-900 leading-none">
+                  {value}
+                </span>
+                <span className="mt-1 block text-xs sm:text-sm text-slate-500">{label}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
 
-          {/* Exam tab switcher */}
-          <div className="flex flex-wrap gap-2 justify-center mb-8">
-            {entranceExams.map((ex, i) => (
-              <button
-                key={ex.exam}
-                onClick={() => setActiveExam(i)}
-                className={`px-4 py-2 rounded-xl text-[13px] font-bold transition-all border ${
-                  activeExam === i
-                    ? "bg-blue-800 text-white border-blue-800 shadow-lg"
-                    : "bg-white text-slate-600 border-slate-200 hover:border-blue-300"
-                }`}
-              >
-                {ex.exam}
-              </button>
-            ))}
-          </div>
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      {/* COLLEGES GRID */}
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      <section id="colleges" className="py-24 bg-white scroll-mt-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={fadeUp}
+          >
+            <SectionHead
+              eyebrow="Our Partner Colleges"
+              title="8 Top Private Engineering"
+              accent="Colleges in India"
+              lede="We exclusively partner with India's finest private engineering institutions — no government colleges, no JoSAA, just personalised admissions to the best private campuses."
+            />
+          </motion.div>
 
-          {/* Active exam detail card */}
-          {entranceExams.map((ex, i) =>
-            activeExam === i ? (
-              <motion.div
-                key={ex.exam}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                className={`rounded-3xl border-2 p-6 sm:p-10 ${examColors[ex.color]}`}
-              >
-                <div className="grid lg:grid-cols-[1fr_1fr] gap-8">
-                  <div>
-                    <div className="flex items-center gap-4 mb-6">
-                      <span className="text-4xl">{ex.icon}</span>
-                      <div>
-                        <h3
-                          className={`text-[22px] font-extrabold tracking-tight ${examAccents[ex.color]}`}
-                        >
-                          {ex.exam}
-                        </h3>
-                        <p className="text-slate-500 text-sm">{ex.full}</p>
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={stagger}
+            className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+          >
+            {colleges.map((college) => {
+              const theme = colorMap[college.color] || colorMap.blue;
+              return (
+                <motion.div key={college.id} variants={fadeUp}>
+                  <Link
+                    to={`/engineering/${college.id}`}
+                    className="group block bg-white border border-slate-200 hover:border-slate-300 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 h-full"
+                  >
+                    {/* College Image */}
+                    <div className="relative h-44 overflow-hidden">
+                      <img
+                        src={college.image}
+                        alt={college.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        onError={(e) => {
+                          e.target.style.display = "none";
+                          e.target.parentElement.style.background = `linear-gradient(135deg, ${college.accentColor}22, ${college.accentColor}44)`;
+                          e.target.parentElement.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center gap-2"><div class="text-5xl">${college.id === "bits-pilani" ? "🏛️" : college.id === "vit-vellore" ? "🎓" : college.id === "manipal-institute" ? "🌴" : college.id === "srm-institute" ? "⚙️" : college.id === "thapar-institute" ? "🏗️" : college.id === "chandigarh-university" ? "💡" : college.id === "lpu" ? "🏫" : "🎯"}</div><span style="color:${college.accentColor};font-weight:700;font-size:14px;">${college.shortName}</span></div>`;
+                        }}
+                      />
+                      {/* NAAC badge */}
+                      <div className="absolute top-3 left-3">
+                        <span className={`text-[10px] font-bold text-white px-2.5 py-1 rounded-full ${theme.badge}`}>
+                          NAAC {college.naacGrade}
+                        </span>
+                      </div>
+                      {/* NIRF rank */}
+                      <div className="absolute top-3 right-3">
+                        <span className="text-[10px] font-bold text-white bg-slate-800/80 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                          NIRF #{college.nirfRank}
+                        </span>
                       </div>
                     </div>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      {[
-                        { label: "Conducted By", value: ex.conducted },
-                        { label: "Attempts", value: ex.attempts },
-                        { label: "Total Marks", value: ex.totalMarks },
-                        { label: "Mode", value: ex.mode },
-                        { label: "Registration Fee", value: ex.registration },
-                        { label: "Cutoff", value: ex.cutoff },
-                      ].map(({ label, value }) => (
-                        <div
-                          key={label}
-                          className="bg-white rounded-xl p-3 border border-slate-200"
-                        >
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">
-                            {label}
-                          </p>
-                          <p className="text-[14px] font-bold text-slate-800">
-                            {value}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="space-y-4">
-                    <div className="bg-white rounded-xl p-4 border border-slate-200">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                        Syllabus
-                      </p>
-                      <p className="text-[14px] text-slate-700 leading-relaxed">
-                        {ex.syllabus}
-                      </p>
-                    </div>
-                    <div className="bg-white rounded-xl p-4 border border-slate-200">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                        Colleges Through This Exam
-                      </p>
-                      <p className="text-[14px] text-slate-700 leading-relaxed">
-                        {ex.forColleges}
-                      </p>
-                    </div>
-                    <button
-                      onClick={scrollToForm}
-                      className={`w-full py-3.5 rounded-xl font-bold text-sm text-white transition-all hover:-translate-y-0.5 ${
-                        ex.color === "blue"
-                          ? "bg-blue-800"
-                          : ex.color === "indigo"
-                            ? "bg-indigo-800"
-                            : ex.color === "purple"
-                              ? "bg-purple-800"
-                              : ex.color === "green"
-                                ? "bg-green-800"
-                                : ex.color === "orange"
-                                  ? "bg-orange-700"
-                                  : "bg-red-800"
-                      }`}
-                    >
-                      Get Guidance for {ex.exam} →
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            ) : null,
-          )}
-        </div>
-      </section>
 
-      {/* ══════════ TOP COLLEGES ══════════ */}
-      <section className="py-16 sm:py-24 bg-slate-50">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <SectionHead
-            eyebrow="Top Engineering Colleges"
-            title="India's Best Engineering"
-            accent="Institutions"
-            lede="Ranked by NIRF, placement track record, and academic excellence — with real cutoffs, fees, and average packages."
-          />
-
-          {/* Campus life image */}
-          <div className="relative rounded-3xl overflow-hidden mb-10 shadow-xl">
-            <img
-              src="/engineering/iit-building.jpg"
-              alt="IIT campus — premier engineering institution"
-              className="w-full h-48 sm:h-64 object-cover object-center"
-              onError={(e) => {
-                e.target.style.display = "none";
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-900/40 to-transparent flex items-center px-8 sm:px-14">
-              <div className="text-white max-w-lg">
-                <p className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">
-                  Ranked #1 by NIRF
-                </p>
-                <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight">
-                  IIT Madras — The Gold Standard
-                </h3>
-                <p className="text-white/70 text-sm mt-2">
-                  ₹20 LPA avg package · ₹1.2 CR highest offer · Est. 1959
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto rounded-2xl shadow-lg border border-slate-200">
-            <table className="w-full text-sm min-w-[800px]">
-              <thead>
-                <tr className="bg-gradient-to-r from-slate-900 to-blue-900 text-white">
-                  <th className="px-5 py-4 text-left font-bold text-xs uppercase tracking-wide">
-                    #
-                  </th>
-                  <th className="px-5 py-4 text-left font-bold text-xs uppercase tracking-wide">
-                    College
-                  </th>
-                  <th className="px-5 py-4 text-left font-bold text-xs uppercase tracking-wide">
-                    Type
-                  </th>
-                  <th className="px-5 py-4 text-left font-bold text-xs uppercase tracking-wide">
-                    NIRF
-                  </th>
-                  <th className="px-5 py-4 text-left font-bold text-xs uppercase tracking-wide">
-                    Cutoff
-                  </th>
-                  <th className="px-5 py-4 text-left font-bold text-xs uppercase tracking-wide">
-                    Avg. Package
-                  </th>
-                  <th className="px-5 py-4 text-left font-bold text-xs uppercase tracking-wide">
-                    Highest Pkg
-                  </th>
-                  <th className="px-5 py-4 text-left font-bold text-xs uppercase tracking-wide">
-                    Seats ~
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {topColleges.map((col, i) => (
-                  <tr
-                    key={col.name}
-                    className={`border-t border-slate-100 transition-colors hover:bg-blue-50/50 ${i % 2 === 0 ? "bg-white" : "bg-slate-50/60"}`}
-                  >
-                    <td className="px-5 py-4">
-                      <span className="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs grid place-items-center">
-                        {col.rank}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4">
-                      <p className="font-extrabold text-slate-900 text-[14px]">
-                        {col.name}
-                      </p>
-                      <p className="text-slate-400 text-[11px] flex items-center gap-1 mt-0.5">
-                        📍 {col.location}
-                      </p>
-                    </td>
-                    <td className="px-5 py-4">
-                      <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${typeColors[col.type]}`}
-                      >
-                        {col.type}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4 font-bold text-slate-700">
-                      #{col.nirfRank}
-                    </td>
-                    <td className="px-5 py-4 text-slate-600 text-[13px]">
-                      {col.jeeAdvCutoff}
-                    </td>
-                    <td className="px-5 py-4">
-                      <span className="font-bold text-green-700">
-                        {col.avgPackage}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4">
-                      <span className="font-bold text-blue-700">
-                        {col.highestPackage}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4 text-slate-600">{col.seats}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-center text-xs text-slate-400 mt-3">
-            * Data based on 2023–24 placement reports and official NIRF
-            rankings. Packages vary by branch.
-          </p>
-        </div>
-      </section>
-
-      {/* ══════════ BRANCHES ══════════ */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <SectionHead
-            eyebrow="Engineering Branches"
-            title="Choose the Right"
-            accent="Branch for You"
-            lede="Scope, average packages, and career trajectories for every major engineering discipline available in India."
-          />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {branches.map((br, i) => (
-              <motion.div
-                key={br.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all"
-              >
-                <div className="bg-gradient-to-br from-slate-900 to-blue-950 p-5 text-white">
-                  <div className="text-3xl mb-3">{br.icon}</div>
-                  <h3 className="font-extrabold text-[14px] leading-snug">
-                    {br.name}
-                  </h3>
-                  <p className="text-[10px] text-blue-300 font-bold mt-0.5 uppercase tracking-wider">
-                    {br.short}
-                  </p>
-                </div>
-                <div className="p-4 space-y-3">
-                  <p className="text-[12.5px] text-slate-500 leading-snug">
-                    {br.desc}
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                        Avg Package
-                      </p>
-                      <p className="text-[14px] font-extrabold text-green-700">
-                        {br.avgPackage}
-                      </p>
-                    </div>
-                    <span
-                      className={`text-[10px] font-bold px-2.5 py-1 rounded-full border ${scopeColors[br.scope]}`}
-                    >
-                      {br.scope} Scope
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════ FEE STRUCTURE ══════════ */}
-      <section
-        className="relative py-16 sm:py-24 text-white overflow-hidden"
-        style={{
-          background: "linear-gradient(150deg,#172554 0%,#0F172A 100%)",
-        }}
-      >
-        <div className="absolute inset-0 cvp-dots opacity-40" />
-        <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8">
-          <SectionHead
-            eyebrow="Fee Structure"
-            dark
-            title="Engineering College"
-            accent="Fees in India"
-            lede="A realistic breakdown of annual tuition, hostel charges, and scholarship availability across every college tier."
-          />
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {feeStructure.map((f, i) => (
-              <motion.div
-                key={f.type}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
-                className="bg-white/[0.07] border border-white/[0.12] rounded-2xl p-6 hover:bg-white/[0.11] transition-all"
-              >
-                <h3 className="text-[15px] font-extrabold text-white mb-4 pb-3 border-b border-white/10">
-                  {f.type}
-                </h3>
-                <div className="space-y-3">
-                  <div>
-                    <p className="text-[9px] uppercase tracking-wider font-bold text-white/40 mb-0.5">
-                      Annual Tuition
-                    </p>
-                    <p className="text-[15px] font-bold text-amber-400">
-                      {f.annual}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[9px] uppercase tracking-wider font-bold text-white/40 mb-0.5">
-                      4-Year Total
-                    </p>
-                    <p className="text-[14px] font-bold text-white">
-                      {f.total4yr}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[9px] uppercase tracking-wider font-bold text-white/40 mb-0.5">
-                      Hostel
-                    </p>
-                    <p className="text-[13px] text-white/70">{f.hostel}</p>
-                  </div>
-                  <div>
-                    <p className="text-[9px] uppercase tracking-wider font-bold text-white/40 mb-0.5">
-                      Scholarship
-                    </p>
-                    <p className="text-[13px] text-white/70">{f.scholarship}</p>
-                  </div>
-                </div>
-                <div className="mt-4 pt-3 border-t border-white/10">
-                  <p className="text-[11px] text-blue-300 font-semibold">
-                    💡 {f.note}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════ COUNSELLING PROCESS ══════════ */}
-      <section className="py-16 sm:py-24 bg-slate-50">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <SectionHead
-            eyebrow="Our Process"
-            title="How We Guide You"
-            accent="Step by Step"
-            lede="From your first call to final seat-allotment confirmation — every step mapped out and executed with you."
-          />
-
-          <div className="relative max-w-3xl mx-auto">
-            {/* vertical spine */}
-            <div className="hidden md:block absolute left-[27px] top-8 bottom-8 w-0.5 bg-gradient-to-b from-blue-700 via-blue-300 to-blue-100" />
-
-            <div className="space-y-5">
-              {counsellingProcess.map((step, i) => (
-                <motion.div
-                  key={step.title}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="flex gap-5 items-start"
-                >
-                  {/* step circle */}
-                  <div className="relative z-10 flex-shrink-0 w-14 h-14 rounded-full bg-blue-700 text-white flex flex-col items-center justify-center shadow-lg shadow-blue-700/30">
-                    <span className="text-[9px] font-extrabold uppercase tracking-wide opacity-70">
-                      Step
-                    </span>
-                    <span className="text-[17px] font-extrabold leading-none">
-                      {step.step}
-                    </span>
-                  </div>
-                  {/* card */}
-                  <div className="flex-1 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-all">
-                    <div className="flex items-center gap-2 mb-2">
-                      {step.icon}
-                      <h3 className="font-extrabold text-slate-900 text-[15px]">
-                        {step.title}
+                    {/* Card body */}
+                    <div className="p-5">
+                      <h3 className="font-extrabold text-slate-900 text-[15px] leading-tight mb-1 group-hover:text-amber-600 transition-colors">
+                        {college.name}
                       </h3>
+                      <p className="text-xs text-slate-500 flex items-center gap-1 mb-4">
+                        <FiMapPin size={10} /> {college.location}
+                      </p>
+
+                      {/* Stats row */}
+                      <div className="grid grid-cols-2 gap-2 mb-4">
+                        <div className={`${theme.light} ${theme.border} border rounded-lg p-2 text-center`}>
+                          <div className={`text-sm font-extrabold ${theme.text}`}>{college.avgPackage}</div>
+                          <div className="text-[10px] text-slate-500">Avg Package</div>
+                        </div>
+                        <div className={`${theme.light} ${theme.border} border rounded-lg p-2 text-center`}>
+                          <div className={`text-sm font-extrabold ${theme.text}`}>{college.highestPackage}</div>
+                          <div className="text-[10px] text-slate-500">Highest Pkg</div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-1 rounded-md">
+                          {college.entranceExam}
+                        </span>
+                        <span className={`text-[11px] font-bold ${theme.text} flex items-center gap-1 group-hover:gap-2 transition-all`}>
+                          View Details <FiArrowRight size={11} />
+                        </span>
+                      </div>
                     </div>
-                    <p className="text-[14px] text-slate-500 leading-relaxed">
-                      {step.desc}
-                    </p>
+                  </Link>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      {/* WHY PRIVATE COLLEGES */}
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      <section className="py-24 bg-slate-900 relative overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage: `radial-gradient(circle, #f59e0b 1px, transparent 1px)`,
+            backgroundSize: "28px 28px",
+          }}
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={fadeUp}
+          >
+            <SectionHead
+              eyebrow="Why Private Engineering"
+              dark
+              title="6 Reasons Why Private Colleges"
+              accent="Are the Smart Choice"
+              lede="Think IIT is the only path to a great engineering career? Think again. India's top private colleges offer world-class education, stellar placements, and far more flexibility."
+            />
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={stagger}
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {whyPrivate.map(({ icon: Icon, title, desc }) => (
+              <motion.div
+                key={title}
+                variants={fadeUp}
+                className="bg-white/[0.06] hover:bg-white/10 border border-white/10 hover:border-amber-500/30 rounded-2xl p-6 transition-all"
+              >
+                <div className="w-12 h-12 bg-amber-500/20 rounded-xl flex items-center justify-center mb-4">
+                  <Icon className="text-amber-400" size={22} />
+                </div>
+                <h3 className="text-white font-bold text-lg mb-2">{title}</h3>
+                <p className="text-white/60 text-sm leading-relaxed">{desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      {/* ENTRANCE EXAMS */}
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={fadeUp}
+          >
+            <SectionHead
+              eyebrow="Entrance Exams"
+              title="Which Exam Do You"
+              accent="Need to Crack?"
+              lede="Every top private engineering college has its own entrance test. Here's your complete exam map — no JEE Advanced required."
+            />
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={stagger}
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {entranceExams.map((exam) => {
+              const cls = examColorMap[exam.color] || examColorMap.blue;
+              return (
+                <motion.div
+                  key={exam.name}
+                  variants={fadeUp}
+                  className="bg-white border border-slate-200 hover:border-amber-300 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="text-3xl">{exam.icon}</span>
+                    <div>
+                      <span className={`text-xs font-bold px-2.5 py-1 rounded-full border ${cls}`}>
+                        {exam.name}
+                      </span>
+                      <p className="text-[11px] text-slate-400 mt-1 font-medium">{exam.full}</p>
+                    </div>
                   </div>
+                  <div className="space-y-2">
+                    <div className="flex gap-2 text-sm">
+                      <span className="text-slate-400 w-16 shrink-0">For:</span>
+                      <span className="text-slate-700 font-medium">{exam.for}</span>
+                    </div>
+                    <div className="flex gap-2 text-sm">
+                      <span className="text-slate-400 w-16 shrink-0">When:</span>
+                      <span className="text-slate-700 font-medium">{exam.when}</span>
+                    </div>
+                    <div className="flex gap-2 text-sm">
+                      <span className="text-slate-400 w-16 shrink-0">Cutoff:</span>
+                      <span className="text-amber-700 font-semibold">{exam.cutoff}</span>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+
+          <motion.p
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            className="text-center text-slate-500 text-sm mt-8"
+          >
+            💡 Not sure which exam to target? Our counsellors will map the best exams for your profile —{" "}
+            <button onClick={scrollToForm} className="text-amber-600 font-semibold hover:underline">
+              get a free session →
+            </button>
+          </motion.p>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      {/* FEES OVERVIEW */}
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      <section className="py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={fadeUp}
+          >
+            <SectionHead
+              eyebrow="Fees Overview"
+              title="Total Cost of a Private"
+              accent="Engineering Degree"
+              lede="4-year total fees across our partner colleges — before scholarships. Actual out-of-pocket cost can be significantly lower."
+            />
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={stagger}
+            className="max-w-4xl mx-auto"
+          >
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div className="grid grid-cols-4 bg-slate-800 text-white text-xs font-bold px-6 py-3 tracking-wide uppercase">
+                <span>College</span>
+                <span>Total Fees (4 yr)</span>
+                <span>Entrance Exam</span>
+                <span>Highlight</span>
+              </div>
+              {feesOverview.map((row, i) => (
+                <motion.div
+                  key={row.label}
+                  variants={fadeUp}
+                  className={`grid grid-cols-4 items-center px-6 py-4 text-sm border-b border-slate-100 last:border-0 ${
+                    i % 2 === 0 ? "bg-white" : "bg-slate-50/60"
+                  }`}
+                >
+                  <span className="font-semibold text-slate-900">{row.label}</span>
+                  <span className="font-bold text-amber-700">{row.range}</span>
+                  <span className="text-slate-600">{row.exam}</span>
+                  <span className="inline-flex">
+                    <span className="text-[11px] bg-amber-50 border border-amber-200 text-amber-700 font-semibold px-2.5 py-1 rounded-full">
+                      {row.tag}
+                    </span>
+                  </span>
                 </motion.div>
               ))}
             </div>
-          </div>
-
-          {/* CTA under process */}
-          <div className="mt-12 text-center">
-            <button
-              onClick={scrollToForm}
-              className="inline-flex items-center gap-2 px-8 py-[17px] rounded-xl bg-blue-800 text-white font-bold text-[16px] shadow-lg shadow-blue-800/30 hover:-translate-y-0.5 hover:shadow-xl transition-all"
-            >
-              Start My Counselling Now <FiArrowRight />
-            </button>
-          </div>
+            <p className="text-center text-xs text-slate-400 mt-4">
+              * After scholarships; CU and LPU offer up to 100% fee waivers based on CUCET / LPUNEST scores.
+            </p>
+          </motion.div>
         </div>
       </section>
 
-      {/* ══════════ SCHOLARSHIPS ══════════ */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <SectionHead
-            eyebrow="Scholarships & Aid"
-            title="Don't Let Money Stop"
-            accent="Your Dream"
-            lede="Government, category-based, and private scholarships that can cut your engineering cost dramatically — some to zero."
-          />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {scholarships.map((s, i) => (
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      {/* HOW WE HELP */}
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={fadeUp}
+          >
+            <SectionHead
+              eyebrow="Our Process"
+              title="How Capton Visa Point Secures"
+              accent="Your Admission"
+              lede="We've successfully counselled 5,000+ students into India's top private engineering colleges. Here's our proven 6-step process."
+            />
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={stagger}
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            {howWeHelp.map(({ step, title, desc }) => (
               <motion.div
-                key={s.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
-                className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all group"
+                key={step}
+                variants={fadeUp}
+                className="relative bg-gradient-to-br from-slate-50 to-white border border-slate-200 hover:border-amber-300 rounded-2xl p-6 hover:shadow-lg transition-all"
               >
-                <div className="flex items-start justify-between mb-4">
-                  <span
-                    className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
-                      s.type === "Central Govt"
-                        ? "bg-blue-100 text-blue-700"
-                        : s.type === "Category"
-                          ? "bg-purple-100 text-purple-700"
-                          : s.type === "Institute"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-orange-100 text-orange-700"
-                    }`}
-                  >
-                    {s.type}
-                  </span>
+                <div className="text-[52px] font-extrabold text-amber-500/15 leading-none absolute top-4 right-5 select-none">
+                  {step}
                 </div>
-                <h3 className="font-extrabold text-slate-900 text-[15px] mb-1">
-                  {s.name}
-                </h3>
-                <p className="text-[11px] text-slate-400 font-semibold mb-3">
-                  By {s.by}
-                </p>
-                <div className="bg-green-50 border border-green-200 rounded-xl px-3 py-2 mb-3">
-                  <p className="text-[10px] text-green-600 font-bold uppercase tracking-wide">
-                    Amount
-                  </p>
-                  <p className="text-[14px] font-extrabold text-green-800">
-                    {s.amount}
-                  </p>
+                <div className="w-10 h-10 bg-amber-500 text-white text-sm font-bold rounded-xl flex items-center justify-center mb-4">
+                  {step}
                 </div>
-                <p className="text-[12.5px] text-slate-500 leading-snug">
-                  <span className="font-bold text-slate-600">Eligibility:</span>{" "}
-                  {s.eligibility}
-                </p>
+                <h3 className="font-bold text-slate-900 text-lg mb-2">{title}</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">{desc}</p>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            className="text-center mt-12"
+          >
+            <button
+              onClick={scrollToForm}
+              className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-8 py-4 rounded-xl text-base shadow-lg shadow-amber-500/30 transition-all"
+            >
+              Start Your Counselling <FiArrowRight />
+            </button>
+          </motion.div>
         </div>
       </section>
 
-      {/* ══════════ WHY US ══════════ */}
-      <section className="py-16 sm:py-24 bg-slate-50">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <div className="grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-center">
-            {/* Left image block */}
-            <div className="relative">
-              <div className="rounded-3xl overflow-hidden shadow-2xl">
-                <img
-                  src="/engineering/campus-life.jpg"
-                  alt="Engineering students in India — lab and campus life"
-                  className="w-full h-80 sm:h-96 object-cover object-center"
-                  onError={(e) => {
-                    e.target.style.display = "none";
-                    e.target.parentNode.style.background =
-                      "linear-gradient(135deg,#1e3a8a,#1e40af)";
-                    e.target.parentNode.style.minHeight = "360px";
-                  }}
-                />
-              </div>
-              {/* overlay card */}
-              <div className="absolute -bottom-6 -right-4 bg-white rounded-2xl shadow-xl p-5 max-w-[200px] border border-slate-100">
-                <p className="text-[11px] text-slate-400 font-bold uppercase mb-1">
-                  Students Helped
-                </p>
-                <p className="text-3xl font-extrabold text-blue-800">5,000+</p>
-                <p className="text-[12px] text-slate-500 mt-0.5">
-                  Got their dream seat with us
-                </p>
-              </div>
-            </div>
-
-            {/* Right content */}
-            <div>
-              <Eyebrow>Why Capton Visa Point</Eyebrow>
-              <h2 className="text-[clamp(26px,3.5vw,42px)] font-extrabold leading-[1.1] tracking-tight text-slate-900 mb-4">
-                Guidance built around{" "}
-                <span className="text-blue-700">your rank</span>,{" "}
-                <span className="text-amber-600">your budget</span>,{" "}
-                <span className="text-green-700">your career</span>.
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      {/* QUICK COMPARE BANNER */}
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      <section className="py-20 bg-gradient-to-r from-amber-500 to-orange-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-3 gap-12 items-center">
+            <div className="lg:col-span-2 text-center lg:text-left">
+              <h2 className="text-[clamp(26px,3.5vw,42px)] font-extrabold text-white leading-tight mb-4">
+                Not Sure Which College Is Right for You?
               </h2>
-              <p className="text-[15px] text-slate-500 leading-relaxed mb-8">
-                Not a generic counsellor. A specialist who understands JoSAA
-                seat matrices, state counselling rounds, and every scholarship
-                you qualify for.
+              <p className="text-white/85 text-lg leading-relaxed">
+                Our counsellors analyse your 12th marks, budget, branch preference, and career goals to recommend the exact college and quota that maximises your chances. Free, no-obligation consultation.
               </p>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {whyUs.map((w, i) => (
-                  <motion.div
-                    key={w.title}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.07 }}
-                    className="flex gap-3"
-                  >
-                    <div className="text-2xl shrink-0 mt-0.5">{w.icon}</div>
-                    <div>
-                      <h3 className="font-extrabold text-slate-900 text-[14px] mb-0.5">
-                        {w.title}
-                      </h3>
-                      <p className="text-[12.5px] text-slate-500 leading-snug">
-                        {w.desc}
-                      </p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+            </div>
+            <div className="text-center lg:text-right flex flex-col sm:flex-row lg:flex-col gap-4 justify-center lg:justify-end">
+              <button
+                onClick={scrollToForm}
+                className="inline-flex items-center justify-center gap-2 bg-white text-amber-700 hover:bg-amber-50 font-bold px-7 py-4 rounded-xl text-base shadow-lg transition-all"
+              >
+                Book Free Session <FiArrowRight />
+              </button>
+              <a
+                href="https://wa.me/919914773125?text=Hi%2C%20I%20need%20guidance%20for%20engineering%20admissions%20in%20private%20colleges."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-bold px-7 py-4 rounded-xl text-base transition-all"
+              >
+                💬 WhatsApp Us
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ══════════ FAQ ══════════ */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-[900px] mx-auto px-5 sm:px-8">
-          <SectionHead
-            eyebrow="Questions"
-            title="Before You Call"
-            accent="Us"
-            lede="The most common questions from students and parents about engineering admissions in India — answered honestly."
-          />
-          <div className="space-y-2.5">
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      {/* FAQ */}
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      <section className="py-24 bg-slate-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={fadeUp}
+          >
+            <SectionHead
+              eyebrow="FAQ"
+              title="Frequently Asked"
+              accent="Questions"
+              lede="Everything you need to know about private engineering college admissions in India."
+            />
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="space-y-3"
+          >
             {faqs.map((faq, i) => (
-              <div
+              <motion.div
                 key={i}
-                className={`rounded-2xl border transition-all overflow-hidden ${
-                  activeFaq === i
-                    ? "border-blue-600 shadow-[0_2px_12px_rgba(37,99,235,.12)]"
-                    : "border-slate-200 bg-white"
-                }`}
+                variants={fadeUp}
+                className="bg-white border border-slate-200 rounded-2xl overflow-hidden"
               >
                 <button
-                  onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-                  className="w-full flex items-start justify-between px-5 py-[18px] text-left"
-                  aria-expanded={activeFaq === i}
+                  className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors"
+                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 >
-                  <span className="font-bold text-slate-900 text-[15.5px] tracking-tight pr-4 leading-snug">
-                    {faq.q}
-                  </span>
-                  <span className="text-[22px] text-amber-500 font-light shrink-0 leading-none mt-0.5">
-                    {activeFaq === i ? "−" : "+"}
-                  </span>
+                  <span className="font-semibold text-slate-900 text-[15px] leading-snug">{faq.q}</span>
+                  <FiChevronDown
+                    className={`shrink-0 text-amber-500 transition-transform duration-300 ${
+                      openFaq === i ? "rotate-180" : ""
+                    }`}
+                    size={20}
+                  />
                 </button>
-                {activeFaq === i && (
-                  <div className="px-5 pb-5 text-[14.5px] text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                {openFaq === i && (
+                  <div className="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
                     {faq.a}
                   </div>
                 )}
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* ══════════ FINAL CTA ══════════ */}
-      <section
-        className="relative overflow-hidden py-16 sm:py-24 text-white text-center"
-        style={{
-          background: "linear-gradient(150deg,#1e3a8a 0%,#0F172A 100%)",
-        }}
-      >
-        <div className="absolute inset-0 cvp-dots opacity-50" />
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      {/* LEAD FORM */}
+      {/* ═══════════════════════════════════════════════════════════════════════ */}
+      <section id="enquiry-form" className="py-24 bg-slate-900 relative overflow-hidden" ref={formRef}>
         <div
-          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[500px] pointer-events-none"
+          className="absolute inset-0 opacity-[0.07]"
           style={{
-            background:
-              "radial-gradient(circle,rgba(251,146,60,.18),transparent 60%)",
+            backgroundImage: `radial-gradient(circle, #f59e0b 1px, transparent 1px)`,
+            backgroundSize: "32px 32px",
           }}
         />
-        <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8">
-          <Eyebrow dark>Limited Seats — Book Now</Eyebrow>
-          <h2 className="text-[clamp(28px,4.5vw,54px)] font-extrabold leading-[1.05] tracking-[-0.04em] mb-5">
-            Your IIT / NIT Seat is{" "}
-            <span className="text-amber-400">One Call Away.</span>
-          </h2>
-          <p className="text-[clamp(15px,1.6vw,18px)] text-white/70 max-w-[48ch] mx-auto mb-10 leading-relaxed">
-            Free profile evaluation, JEE rank analysis, JoSAA choice-filling
-            support, and scholarship identification — all in one session.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <button
-              onClick={scrollToForm}
-              className="inline-flex items-center gap-2 px-8 py-[17px] rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-slate-900 font-bold text-[16px] shadow-[0_8px_28px_rgba(251,146,60,.40)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(251,146,60,.50)] transition-all"
-            >
-              Get Free Counselling <FiArrowRight />
-            </button>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-[17px] rounded-xl border-[1.5px] border-white/20 bg-white/[0.07] text-white font-bold text-[16px] hover:bg-white/[0.14] hover:border-white/40 transition-all"
-            >
-              Talk to a Counsellor
-            </Link>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
+            {/* Left — info */}
+            <div>
+              <Eyebrow dark>Free Counselling Session</Eyebrow>
+              <h2 className="text-[clamp(28px,4vw,46px)] font-extrabold text-white leading-tight mb-6">
+                Secure Your Seat in India's{" "}
+                <span className="bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">
+                  Top Private College
+                </span>
+              </h2>
+              <p className="text-white/70 text-lg leading-relaxed mb-8">
+                Share your details and our expert counsellors will get back to you within 2 hours with a personalised college shortlist, fees breakdown, and admission roadmap.
+              </p>
+
+              <div className="space-y-4">
+                {[
+                  "Personalised college shortlist based on your profile",
+                  "Entrance exam strategy & preparation tips",
+                  "Management quota & scholarship guidance",
+                  "Step-by-step admission process support",
+                  "Zero counselling fee — absolutely free",
+                ].map((item) => (
+                  <div key={item} className="flex items-start gap-3">
+                    <div className="w-5 h-5 bg-amber-500 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                      <FiCheck size={12} className="text-white font-bold" />
+                    </div>
+                    <span className="text-white/80 text-[15px]">{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Contact cards */}
+              <div className="mt-10 grid grid-cols-2 gap-4">
+                <a
+                  href="tel:+919914773125"
+                  className="flex items-center gap-3 bg-white/[0.07] hover:bg-white/10 border border-white/10 rounded-xl p-4 transition-all"
+                >
+                  <FiPhone className="text-amber-400" size={20} />
+                  <div>
+                    <div className="text-white font-semibold text-sm">Call Us</div>
+                    <div className="text-white/50 text-xs">+91 99147 73125</div>
+                  </div>
+                </a>
+                <a
+                  href="https://wa.me/919914773125"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 bg-white/[0.07] hover:bg-white/10 border border-white/10 rounded-xl p-4 transition-all"
+                >
+                  <span className="text-xl">💬</span>
+                  <div>
+                    <div className="text-white font-semibold text-sm">WhatsApp</div>
+                    <div className="text-white/50 text-xs">Quick response</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            {/* Right — form */}
+            <div className="bg-white rounded-3xl p-8 shadow-2xl">
+              <h3 className="text-xl font-bold text-slate-900 mb-6">
+                Get Your Free Counselling
+              </h3>
+              <EngineeringJobsForm />
+            </div>
           </div>
         </div>
       </section>
-
-      {/* ══════════ FORM ══════════ */}
-      <EngineeringJobsForm ref={formRef} />
-    </div>
+    </>
   );
-};
-
-export default EngineeringIndia;
+}

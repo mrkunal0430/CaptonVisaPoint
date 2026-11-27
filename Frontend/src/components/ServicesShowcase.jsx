@@ -34,7 +34,7 @@ const bands = [
     eyebrow: "Abroad Placements",
     title: "Healthcare Jobs Abroad",
     subtitle: "Nursing, doctors, allied health & elderly care — direct employer connections with full visa support.",
-    image: "/Home_Hero/6.webp",
+    image: "/collages/services/healthcare-jobs.webp",
     imagePosition: "object-[center_25%]",
     panel: "bg-blue-800",
     links: [
@@ -48,7 +48,7 @@ const bands = [
     eyebrow: "Study, Work & Settle",
     title: "Germany",
     subtitle: "Tuition-free degrees, paid Ausbildung (€1,300/month) and the Opportunity Card visa.",
-    image: "/capitals/de.webp",
+    image: "/collages/services/study-germany.webp",
     imagePosition: "object-center",
     panel: "bg-slate-800",
     links: [
@@ -64,7 +64,7 @@ const bands = [
     eyebrow: "Budget-Friendly",
     title: "Low Budget, High ROI",
     subtitle: "Quality global degrees at a fraction of the cost — study where your money goes further.",
-    image: "/capitals/mu.webp",
+    image: "/collages/services/low-budget-study.webp",
     imagePosition: "object-center",
     panel: "bg-blue-700",
     links: [
@@ -79,7 +79,7 @@ const bands = [
     eyebrow: "Language & Entrance Exams",
     title: "Test Prep Coaching",
     subtitle: "IELTS, PTE, TOEFL, GRE, GMAT & German — offline and online batches.",
-    image: "/capitals/gb.webp",
+    image: "/collages/services/test-prep.webp",
     imagePosition: "object-center",
     panel: "bg-amber-600",
     accent: "bg-blue-900",

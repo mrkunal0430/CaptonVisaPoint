@@ -1,4 +1,4 @@
-﻿import {
+import {
   FiShield,
   FiAward,
   FiUsers,
@@ -14,8 +14,7 @@ export const topCountries = [
     rank: "#1 Choice",
     link: "/mbbs/india",
     description: "Government & Private Colleges",
-    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&auto=format&fit=crop&q=80",
-    
+    image: "/collages/mbbs-destinations/india.webp",
   },
   {
     name: "Georgia",
@@ -23,8 +22,7 @@ export const topCountries = [
     rank: "EU Standards",
     link: "/mbbs/georgia",
     description: "Lowest Fees in Europe",
-    image: "https://images.unsplash.com/photo-1565008576549-57569a49371d?w=600&auto=format&fit=crop&q=80",
-    
+    image: "/collages/mbbs-destinations/georgia.webp",
   },
   {
     name: "Russia",
@@ -32,8 +30,7 @@ export const topCountries = [
     rank: "#1 Choice",
     link: "/mbbs/russia",
     description: "Top Ranked Universities",
-    image: "https://images.unsplash.com/photo-1513326738677-b964603b136d?w=600&auto=format&fit=crop&q=80",
-    
+    image: "/collages/mbbs-destinations/russia.webp",
   },
   {
     name: "Uzbekistan",
@@ -41,8 +38,7 @@ export const topCountries = [
     rank: "Lowest Cost",
     link: "/mbbs/uzbekistan",
     description: "NMC Approved Universities",
-    image: "https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?w=600&auto=format&fit=crop&q=80",
-    
+    image: "/collages/mbbs-destinations/uzbekistan.webp",
   },
   {
     name: "Kyrgyzstan",
@@ -50,8 +46,7 @@ export const topCountries = [
     rank: "Budget Pick",
     link: "/mbbs/kyrgyzstan",
     description: "Top Medical Universities",
-    image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&auto=format&fit=crop&q=80",
-    
+    image: "/collages/mbbs-destinations/kyrgyzstan.webp",
   },
   {
     name: "Nepal",
@@ -59,8 +54,7 @@ export const topCountries = [
     rank: "Nearest",
     link: "/mbbs/nepal",
     description: "Affordable Fees & Quality Education",
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&auto=format&fit=crop&q=80",
-    
+    image: "/collages/mbbs-destinations/nepal.webp",
   },
 ];
 
@@ -208,8 +202,7 @@ export const faqs = [
 export const countryData = {
   russia: {
     name: "Russia",
-    bannerImage:
-      "https://images.unsplash.com/photo-1513326738677-b964603b136d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+    bannerImage: "/collages/country-banners/russia-banner.webp",
     duration: "6 Years (including 1 year internship)",
     medium: "English",
     recognition: "WHO, NMC (India), FAIMER",
@@ -327,8 +320,7 @@ export const countryData = {
   },
   georgia: {
     name: "Georgia",
-    bannerImage:
-      "https://images.unsplash.com/photo-1565008576549-57569a49371d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+    bannerImage: "/collages/country-banners/georgia-banner.webp",
     duration: "6 Years (including 1 year internship)",
     medium: "English",
     recognition: "WHO, NMC (India), FAIMER",
@@ -523,8 +515,7 @@ export const countryData = {
   },
   kazakhstan: {
     name: "Kazakhstan",
-    bannerImage:
-      "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+    bannerImage: "/collages/country-banners/kazakhstan-banner.webp",
     duration: "5+1 Years (5 years study + 1 year internship)",
     medium: "English / Russian",
     recognition: "WHO, NMC (India), FAIMER",
@@ -590,8 +581,7 @@ export const countryData = {
   },
   kyrgyzstan: {
     name: "Kyrgyzstan",
-    bannerImage:
-      "https://tse1.mm.bing.net/th/id/OIP.j-6VMIkb0CckCZfe1-ku5wHaEK?rs=1&pid=ImgDetMain&o=7&rm=3",
+    bannerImage: "/collages/country-banners/kyrgyzstan-banner.webp",
     duration: "5+1 Years (5 years study + 1 year internship)",
     medium: "English",
     recognition: "WHO, NMC (India), FAIMER",
@@ -665,8 +655,7 @@ export const countryData = {
   },
   tajikistan: {
     name: "Tajikistan",
-    bannerImage:
-      "https://images.unsplash.com/photo-1614531341773-3bff8b7cb3fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+    bannerImage: "/collages/country-banners/tajikistan-banner.webp",
     duration: "5+1 Years (5 years study + 1 year internship)",
     medium: "English",
     recognition: "WHO, NMC (India), FAIMER",
@@ -716,8 +705,7 @@ export const countryData = {
   },
   germany: {
     name: "Germany",
-    bannerImage:
-      "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+    bannerImage: "/collages/country-banners/germany-banner.webp",
     duration: "6 Years 3 Months (incl. 1 year internship)",
     medium: "German (B2/C1 required); some English-track programs",
     recognition: "WHO, NMC (FMGE/NEXT required), FAIMER",
@@ -790,8 +778,7 @@ export const countryData = {
   },
   nepal: {
     name: "Nepal",
-    bannerImage:
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+    bannerImage: "/collages/mbbs-destinations/nepal.webp",
     duration: "5.5 Years (4.5 years study + 1 year internship)",
     medium: "English",
     recognition: "WHO, NMC (India), FAIMER",
@@ -874,8 +861,7 @@ export const countryData = {
   },
   italy: {
     name: "Italy",
-    bannerImage:
-      "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+    bannerImage: "/collages/mbbs-destinations/india.webp",
     duration: "6 Years (integrated MD program)",
     medium: "English (IMAT entrance exam required)",
     recognition: "WHO, NMC (FMGE/NEXT required), FAIMER",
@@ -947,8 +933,7 @@ export const countryData = {
   },
   bangladesh: {
     name: "Bangladesh",
-    bannerImage:
-      "https://images.unsplash.com/photo-1562979314-bee7453e911c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+    bannerImage: "/collages/mbbs-destinations/india.webp",
     duration: "5+1 Years (5 years study + 1 year internship)",
     medium: "English",
     recognition: "WHO, NMC (India), BMDC",
@@ -1021,8 +1006,7 @@ export const countryData = {
   },
   barbados: {
     name: "Barbados",
-    bannerImage:
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+    bannerImage: "/collages/mbbs-destinations/india.webp",
     duration: "5–6 Years (including clinical rotations)",
     medium: "English",
     recognition: "WHO, NMC (India), ECFMG, WDOMS",
@@ -1257,8 +1241,7 @@ export const countryData = {
   },
   bosnia: {
     name: "Bosnia & Herzegovina",
-    bannerImage:
-      "https://images.unsplash.com/photo-1555990793-da11153b2473?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80",
+    bannerImage: "/collages/country-banners/germany-banner.webp",
     duration: "6 Years (integrated MD program)",
     medium: "English",
     recognition: "WHO, NMC (FMGE/NEXT required), FAIMER",

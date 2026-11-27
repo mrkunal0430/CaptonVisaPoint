@@ -64,6 +64,9 @@ const EngineeringJobsAbroad = lazy(
 const EngineeringIndia = lazy(
   () => import("./pages/EngineeringIndia"),
 );
+const EngineeringCollegeDetail = lazy(
+  () => import("./pages/EngineeringCollegeDetail"),
+);
 
 // Layout wrapper that conditionally renders Navbar/Footer
 const AppLayout = () => {
@@ -156,6 +159,10 @@ const AppLayout = () => {
             <Route
               path="/engineering"
               element={<EngineeringIndia />}
+            />
+            <Route
+              path="/engineering/:collegeId"
+              element={<EngineeringCollegeDetail />}
             />
 
             {/* 404 catch-all */}
