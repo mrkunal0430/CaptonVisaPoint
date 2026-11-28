@@ -11,6 +11,7 @@ const load = (rel) => import(pathToFileURL(path.join(ROOT, rel)).href);
 
 const { countryData } = await load("src/data/mbbsData.js");
 const { getAllCountries } = await load("src/data/studyAbroadData.js");
+const { colleges: engineeringColleges } = await load("src/data/engineeringCollegesData.js");
 
 // Static routes from src/App.jsx: [path, changefreq, priority]
 const STATIC = [
@@ -30,6 +31,8 @@ const STATIC = [
   ["/jobs-abroad/healthcare", "monthly", "0.7"],
   ["/jobs-abroad/technical", "monthly", "0.7"],
   ["/jobs-abroad/hospitality", "monthly", "0.7"],
+  ["/jobs-abroad/engineering", "monthly", "0.7"],
+  ["/engineering", "monthly", "0.8"],
   ["/blog", "weekly", "0.7"],
   ["/about", "monthly", "0.7"],
   ["/contact", "monthly", "0.7"],
@@ -49,6 +52,11 @@ for (const slug of Object.keys(countryData)) {
 const uniSource = fs.readFileSync(path.join(ROOT, "src/pages/MbbsUniversity.jsx"), "utf8");
 for (const m of uniSource.matchAll(/\n {2}"([a-z0-9-]+)": \{[\s\S]*?countrySlug: "([a-z-]+)"/g)) {
   urls.push([`/mbbs/${m[2]}/${m[1]}`, "monthly", "0.6"]);
+}
+
+// Engineering college pages (India)
+for (const c of engineeringColleges) {
+  urls.push([`/engineering/${c.id}`, "monthly", "0.6"]);
 }
 
 // Study abroad country and university pages

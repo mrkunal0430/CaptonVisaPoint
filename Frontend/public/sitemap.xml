@@ -82,6 +82,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.captonvisapoint.com/jobs-abroad/engineering</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.captonvisapoint.com/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -478,6 +488,81 @@
   </url>
   <url>
     <loc>https://www.captonvisapoint.com/mbbs/bulgaria/medical-university-of-pleven</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/bits-pilani</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/vit-vellore</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/manipal-institute</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/srm-institute</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/thapar-institute</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/chandigarh-university</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/lpu</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/amity-university</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/rv-college-of-engineering</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/ms-ramaiah-institute-of-technology</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/pes-university</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/dayananda-sagar-college-of-engineering</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/dy-patil-institute-of-technology</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/shiv-nadar-university</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.captonvisapoint.com/engineering/mit-wpu</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

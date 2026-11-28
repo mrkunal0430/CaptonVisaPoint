@@ -37,7 +37,7 @@ const EngineeringCollegeDetail = () => {
     <div className="bg-white text-slate-900">
       <SEO
         title={`${college.name} Engineering Admission 2025 | Fees, Cutoff, Placements | Capton Visa Point`}
-        description={`${college.name} B.Tech admission guide — fees ₹${college.annualFees}, entrance exam ${college.entranceExam}, average package ${college.avgPackage}, top recruiters, branch-wise seats and eligibility. Free counselling.`}
+        description={`${college.name} B.Tech admission guide — fees ${college.annualFees}, entrance exam ${college.entranceExam}, average package ${college.avgPackage}, top recruiters, branch-wise seats and eligibility. Free counselling.`}
         keywords={`${college.name} admission, ${college.shortName} fees, ${college.shortName} placements, ${college.entranceExam} counselling, ${college.name} cutoff, private engineering college India`}
         canonicalPath={`/engineering/${college.id}`}
       />
@@ -50,10 +50,10 @@ const EngineeringCollegeDetail = () => {
 
       {/* ── Breadcrumb ── */}
       <div className="bg-slate-50 border-b border-slate-200">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-3 flex items-center gap-2 text-sm text-slate-500">
-          <Link to="/" className="hover:text-blue-700 transition-colors">Home</Link>
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-1 flex flex-wrap items-center gap-x-2 text-sm text-slate-500">
+          <Link to="/" className="inline-flex items-center hover:text-blue-700 transition-colors">Home</Link>
           <span>/</span>
-          <Link to="/engineering" className="hover:text-blue-700 transition-colors">Engineering</Link>
+          <Link to="/engineering" className="inline-flex items-center hover:text-blue-700 transition-colors">Engineering</Link>
           <span>/</span>
           <span className="text-slate-800 font-semibold">{college.shortName}</span>
         </div>
@@ -72,13 +72,15 @@ const EngineeringCollegeDetail = () => {
 
         {/* Hero image: shown at full strength; a dark gradient on the left keeps the text readable */}
         <div className="absolute inset-0">
-          <img
-            src={college.image}
-            alt={college.name}
-            fetchPriority="high"
-            className="w-full h-full object-cover object-center"
-            onError={(e) => { e.target.style.display = "none"; }}
-          />
+          {college.image && (
+            <img
+              src={college.image}
+              alt={college.name}
+              fetchPriority="high"
+              className="w-full h-full object-cover object-center"
+              onError={(e) => { e.target.style.display = "none"; }}
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/50 to-transparent" />
         </div>
@@ -123,7 +125,10 @@ const EngineeringCollegeDetail = () => {
                   { icon: "💼", label: "Avg Package", value: college.avgPackage },
                   { icon: "🏆", label: "Highest", value: college.highestPackage },
                   { icon: "📊", label: "Placement Rate", value: college.placementRate },
-                ].map((s) => (
+                ]
+                  // Hide figures we don't have verified data for
+                  .filter((s) => s.value && s.value !== "—")
+                  .map((s) => (
                   <div key={s.label} className="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 backdrop-blur-sm">
                     <p className="text-[9px] text-white/50 font-bold uppercase tracking-wider">{s.icon} {s.label}</p>
                     <p className="text-[14px] font-extrabold text-white">{s.value}</p>
@@ -196,15 +201,22 @@ const EngineeringCollegeDetail = () => {
             </div>
             <div className="relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                <img
-                  src={college.image}
-                  alt={`${college.name} campus`}
-                  className="w-full h-72 sm:h-80 object-cover object-center"
-                  onError={(e) => {
-                    e.target.parentNode.className = `rounded-3xl bg-gradient-to-br ${theme.bg} h-72 sm:h-80 flex items-center justify-center`;
-                    e.target.style.display = "none";
-                  }}
-                />
+                {college.image ? (
+                  <img
+                    src={college.image}
+                    alt={`${college.name} campus`}
+                    className="w-full h-72 sm:h-80 object-cover object-center"
+                    onError={(e) => {
+                      e.target.parentNode.className = `rounded-3xl bg-gradient-to-br ${theme.bg} h-72 sm:h-80 flex items-center justify-center`;
+                      e.target.style.display = "none";
+                    }}
+                  />
+                ) : (
+                  <div className={`h-72 sm:h-80 bg-gradient-to-br ${theme.bg} flex flex-col items-center justify-center gap-2 text-white`}>
+                    <span className="text-5xl font-extrabold">{college.shortName}</span>
+                    <span className="text-sm text-white/80">{college.location}</span>
+                  </div>
+                )}
                 {/* Creative Commons licences require crediting the photographer */}
                 {college.imageCredit && (
                   <a
@@ -213,7 +225,7 @@ const EngineeringCollegeDetail = () => {
                     rel="noopener noreferrer"
                     className="absolute bottom-2 right-2 max-w-[90%] truncate rounded-md bg-black/45 px-2 py-0.5 text-[10px] text-white/85 hover:text-white"
                   >
-                    Photo: {college.imageCredit.author} · {college.imageCredit.license}
+                    {college.imageCredit.representative && "Representative image · "}Photo: {college.imageCredit.author} · {college.imageCredit.license}
                   </a>
                 )}
               </div>
@@ -273,14 +285,14 @@ const EngineeringCollegeDetail = () => {
             </h2>
           </div>
           <div className="overflow-x-auto rounded-2xl shadow border border-slate-200">
-            <table className="w-full text-sm min-w-[600px]">
+            <table className="w-full text-sm sm:min-w-[600px]">
               <thead>
                 <tr className={`bg-gradient-to-r ${theme.bg} text-white`}>
-                  <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wide">Branch</th>
-                  <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wide">Code</th>
-                  <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wide">Seats/Year</th>
-                  <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wide">Avg Package</th>
-                  <th className="px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wide">Action</th>
+                  <th className="px-3 sm:px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wide">Branch</th>
+                  <th className="px-3 sm:px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wide">Code</th>
+                  <th className="hidden sm:table-cell px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wide">Seats/Year</th>
+                  <th className="hidden sm:table-cell px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wide">Avg Package</th>
+                  <th className="px-3 sm:px-5 py-4 text-left text-[11px] font-bold uppercase tracking-wide">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -289,18 +301,18 @@ const EngineeringCollegeDetail = () => {
                     key={br.code}
                     className={`border-t border-slate-100 hover:bg-blue-50/40 transition-colors ${i % 2 === 0 ? "bg-white" : "bg-slate-50/50"}`}
                   >
-                    <td className="px-5 py-4 font-extrabold text-slate-900 text-[14px]">{br.name}</td>
-                    <td className="px-5 py-4">
-                      <span className={`text-[10px] font-bold px-2 py-1 rounded-md ${theme.badge} text-white`}>
+                    <td className="px-3 sm:px-5 py-4 font-extrabold text-slate-900 text-[13px] sm:text-[14px]">{br.name}</td>
+                    <td className="px-3 sm:px-5 py-4">
+                      <span className={`whitespace-nowrap text-[10px] font-bold px-2 py-1 rounded-md ${theme.badge} text-white`}>
                         {br.code}
                       </span>
                     </td>
-                    <td className="px-5 py-4 text-slate-600">{br.seats}</td>
-                    <td className="px-5 py-4 font-bold text-green-700">{br.avgPackage}</td>
-                    <td className="px-5 py-4">
+                    <td className="hidden sm:table-cell px-5 py-4 text-slate-600">{br.seats ?? "—"}</td>
+                    <td className="hidden sm:table-cell px-5 py-4 font-bold text-green-700">{br.avgPackage ?? "—"}</td>
+                    <td className="px-3 sm:px-5 py-4">
                       <button
                         onClick={scrollToForm}
-                        className={`text-[11px] font-bold px-3 py-1.5 rounded-lg text-white transition-all hover:-translate-y-0.5 ${theme.btn}`}
+                        className={`whitespace-nowrap text-[11px] font-bold px-3 py-1.5 rounded-lg text-white transition-all hover:-translate-y-0.5 ${theme.btn}`}
                       >
                         Apply →
                       </button>
@@ -383,12 +395,20 @@ const EngineeringCollegeDetail = () => {
             </h2>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-6 mb-10">
+          <div
+            className={`grid gap-6 mb-10 ${
+              college.placementRate && college.placementRate !== "—"
+                ? "sm:grid-cols-3"
+                : "sm:grid-cols-2 max-w-3xl mx-auto"
+            }`}
+          >
             {[
               { label: "Average Package", value: college.avgPackage, icon: "💼" },
               { label: "Highest Package", value: college.highestPackage, icon: "🏆" },
               { label: "Placement Rate", value: college.placementRate, icon: "📊" },
-            ].map((s) => (
+            ]
+              .filter((s) => s.value && s.value !== "—")
+              .map((s) => (
               <div key={s.label} className="bg-white/10 border border-white/15 rounded-2xl p-6 text-center backdrop-blur-sm">
                 <div className="text-3xl mb-3">{s.icon}</div>
                 <p className="text-[13px] text-white/60 font-semibold mb-1">{s.label}</p>
@@ -463,14 +483,14 @@ const EngineeringCollegeDetail = () => {
                   className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all"
                 >
                   <div className={`h-32 bg-gradient-to-br ${ot.bg} relative overflow-hidden`}>
-                    <img
+                    {oc.image && <img
                       src={oc.image}
                       alt={oc.name}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       onError={(e) => { e.target.style.display = "none"; }}
-                    />
+                    />}
                     {/* Shade only the bottom, behind the college name */}
                     <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/75 to-transparent" />
                     <div className="absolute inset-0 flex items-end p-3">

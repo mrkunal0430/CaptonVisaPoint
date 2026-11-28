@@ -74,7 +74,7 @@ const stagger = {
 const stats = [
   { value: "5,000+", label: "Students Counselled", icon: FiUsers },
   { value: "98%", label: "Admission Success Rate", icon: FiAward },
-  { value: "8+", label: "Top Private Colleges", icon: FiBookOpen },
+  { value: `${colleges.length}`, label: "Partner Colleges", icon: FiBookOpen },
   { value: "15+", label: "Years of Expertise", icon: FiStar },
 ];
 
@@ -168,17 +168,6 @@ const whyPrivate = [
   },
 ];
 
-const feesOverview = [
-  { label: "BITS Pilani", range: "₹22–26 Lakh (4 yr)", exam: "BITSAT", tag: "Merit Only" },
-  { label: "MIT Manipal", range: "₹14–20 Lakh (4 yr)", exam: "MET / JEE", tag: "NIRF Top 10" },
-  { label: "Thapar Institute", range: "₹20–24 Lakh (4 yr)", exam: "JEE Main", tag: "Heritage" },
-  { label: "VIT Vellore", range: "₹8–22 Lakh (4 yr)", exam: "VITEEE", tag: "NAAC A++" },
-  { label: "SRM Institute", range: "₹10–18 Lakh (4 yr)", exam: "SRMJEEE", tag: "7,000+ Seats" },
-  { label: "Amity University", range: "₹10–18 Lakh (4 yr)", exam: "ASAT / JEE", tag: "NCR Location" },
-  { label: "Chandigarh Univ.", range: "₹8–14 Lakh (4 yr)*", exam: "CUCET", tag: "Scholarship" },
-  { label: "LPU", range: "₹8–14 Lakh (4 yr)*", exam: "LPUNEST", tag: "Largest Campus" },
-];
-
 const howWeHelp = [
   { step: "01", title: "Profile Evaluation", desc: "We assess your 12th marks, JEE score (if any), and preferences to map the best-fit colleges and branches." },
   { step: "02", title: "Exam Strategy", desc: "Get targeted coaching guidance for BITSAT, VITEEE, MET, SRMJEEE or any exam — we've cracked them all." },
@@ -207,7 +196,7 @@ const faqs = [
   },
   {
     q: "Can scholarships reduce private college fees significantly?",
-    a: "Yes! Chandigarh University's CUCET and LPU's LPUNEST can waive 100% fees for top scorers. VIT's VITEEE category system can cut fees from ₹5.5L to ₹2L/year. We ensure you appear for the right exams to maximise scholarship value.",
+    a: "Yes! Chandigarh University's CUCET and LPU's LPUNEST can waive 100% fees for top scorers. VIT's VITEEE category system can cut fees from about ₹5L to under ₹2L a year. We ensure you appear for the right exams to maximise scholarship value.",
   },
   {
     q: "Which private engineering college is best for CSE/AI?",
@@ -248,7 +237,7 @@ export default function EngineeringIndia() {
     <>
       <SEO
         title="Private Engineering Colleges in India — Admissions | Capton Visa Point"
-        description="Get expert admission guidance for BITS Pilani, VIT, MIT Manipal, SRM, Thapar, Chandigarh University, LPU & Amity. Capton Visa Point helps you secure your seat in India's top private engineering colleges."
+        description="Get expert admission guidance for BITS Pilani, VIT, MIT Manipal, SRM, Thapar, RVCE, MS Ramaiah, PES, Dayananda Sagar, Shiv Nadar, MIT-WPU, DY Patil, Chandigarh University, LPU & Amity. Capton Visa Point helps you secure your seat in India's top private engineering colleges."
       />
 
       {/* ═══════════════════════════════════════════════════════════════════════ */}
@@ -267,13 +256,13 @@ export default function EngineeringIndia() {
         <div className="absolute -top-40 -right-24 -z-10 h-[420px] w-[420px] rounded-full bg-amber-500/20 blur-3xl" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-40 sm:pt-20 sm:pb-44 lg:pt-24 lg:pb-48">
-          <div className="grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 sm:gap-12 lg:gap-14 items-center">
             {/* Left — text */}
             <motion.div
               initial="hidden"
               animate="show"
               variants={stagger}
-              className="text-center lg:text-left"
+              className="min-w-0 text-center lg:text-left"
             >
               <motion.div variants={fadeUp}>
                 <Eyebrow dark>Engineering Admissions in India</Eyebrow>
@@ -321,7 +310,7 @@ export default function EngineeringIndia() {
                 className="flex flex-wrap items-center gap-2 justify-center lg:justify-start"
               >
                 <span className="text-xs font-medium text-white/60 mr-1">Exams we guide for:</span>
-                {["BITSAT", "VITEEE", "MET", "SRMJEEE", "JEE Main"].map((exam) => (
+                {["BITSAT", "VITEEE", "MET", "COMEDK", "MHT CET", "JEE Main"].map((exam) => (
                   <span
                     key={exam}
                     className="text-xs font-semibold text-white bg-white/10 border border-white/15 px-3 py-1.5 rounded-full backdrop-blur-sm"
@@ -337,7 +326,7 @@ export default function EngineeringIndia() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="relative mx-auto w-full max-w-md lg:max-w-none"
+              className="relative mx-auto w-full min-w-0 max-w-md lg:max-w-none"
             >
               <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-amber-400/30 via-transparent to-blue-500/30 blur-2xl" />
               <div className="rounded-3xl border border-white/15 bg-white/10 p-4 sm:p-5 backdrop-blur-xl shadow-2xl">
@@ -346,7 +335,7 @@ export default function EngineeringIndia() {
                   <span className="text-[11px] font-semibold text-amber-300">Avg package</span>
                 </div>
                 <ul className="space-y-2.5">
-                  {colleges.slice(0, 4).map((college) => (
+                  {colleges.filter((c) => c.image).slice(0, 4).map((college) => (
                     <li key={college.id}>
                       <Link
                         to={`/engineering/${college.id}`}
@@ -385,7 +374,7 @@ export default function EngineeringIndia() {
                   }
                   className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-white/90 hover:text-white"
                 >
-                  See all {colleges.length} colleges <FiArrowRight />
+                  See all colleges <FiArrowRight />
                 </button>
               </div>
             </motion.div>
@@ -399,15 +388,15 @@ export default function EngineeringIndia() {
           {stats.map(({ value, label, icon: Icon }, i) => (
             <div
               key={label}
-              className={`flex items-center gap-4 p-5 sm:p-7 border-slate-200 ${
+              className={`flex items-center gap-3 sm:gap-4 p-4 sm:p-7 border-slate-200 ${
                 i % 2 === 1 ? "border-l" : ""
               } ${i === 2 ? "lg:border-l" : ""} ${i >= 2 ? "max-lg:border-t" : ""}`}
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md">
+              <span className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md">
                 <Icon size={22} />
               </span>
               <span>
-                <span className="block text-2xl sm:text-3xl font-extrabold text-slate-900 leading-none">
+                <span className="block text-xl min-[400px]:text-2xl sm:text-3xl font-extrabold text-slate-900 leading-none">
                   {value}
                 </span>
                 <span className="mt-1 block text-xs sm:text-sm text-slate-500">{label}</span>
@@ -430,7 +419,7 @@ export default function EngineeringIndia() {
           >
             <SectionHead
               eyebrow="Our Partner Colleges"
-              title="8 Top Private Engineering"
+              title="Top Private Engineering"
               accent="Colleges in India"
               lede="We exclusively partner with India's finest private engineering institutions — no government colleges, no JoSAA, just personalised admissions to the best private campuses."
             />
@@ -453,16 +442,30 @@ export default function EngineeringIndia() {
                   >
                     {/* College Image */}
                     <div className="relative h-44 overflow-hidden">
-                      <img
-                        src={college.image}
-                        alt={college.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        onError={(e) => {
-                          e.target.style.display = "none";
-                          e.target.parentElement.style.background = `linear-gradient(135deg, ${college.accentColor}22, ${college.accentColor}44)`;
-                          e.target.parentElement.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center gap-2"><div class="text-5xl">${college.id === "bits-pilani" ? "🏛️" : college.id === "vit-vellore" ? "🎓" : college.id === "manipal-institute" ? "🌴" : college.id === "srm-institute" ? "⚙️" : college.id === "thapar-institute" ? "🏗️" : college.id === "chandigarh-university" ? "💡" : college.id === "lpu" ? "🏫" : "🎯"}</div><span style="color:${college.accentColor};font-weight:700;font-size:14px;">${college.shortName}</span></div>`;
+                      {/* Placeholder shown when there is no photo (or it fails to load) */}
+                      <div
+                        className="absolute inset-0 flex flex-col items-center justify-center gap-1"
+                        style={{
+                          background: `linear-gradient(135deg, ${college.accentColor}22, ${college.accentColor}55)`,
                         }}
-                      />
+                      >
+                        <span className="text-3xl font-extrabold" style={{ color: college.accentColor }}>
+                          {college.shortName}
+                        </span>
+                        <span className="text-xs font-semibold text-slate-500">{college.location}</span>
+                      </div>
+                      {college.image && (
+                        <img
+                          src={college.image}
+                          alt={college.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="relative w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          onError={(e) => {
+                            e.currentTarget.style.display = "none";
+                          }}
+                        />
+                      )}
                       {/* NAAC badge */}
                       <div className="absolute top-3 left-3">
                         <span className={`text-[10px] font-bold text-white px-2.5 py-1 rounded-full ${theme.badge}`}>
@@ -656,9 +659,9 @@ export default function EngineeringIndia() {
           >
             <SectionHead
               eyebrow="Fees Overview"
-              title="Total Cost of a Private"
-              accent="Engineering Degree"
-              lede="4-year total fees across our partner colleges — before scholarships. Actual out-of-pocket cost can be significantly lower."
+              title="Yearly Fees at Our"
+              accent="Partner Colleges"
+              lede="Approximate yearly tuition for 2025-26, before scholarships. Hostel is extra; open any college for the full fee breakdown."
             />
           </motion.div>
 
@@ -670,33 +673,44 @@ export default function EngineeringIndia() {
             className="max-w-4xl mx-auto"
           >
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-              <div className="grid grid-cols-4 bg-slate-800 text-white text-xs font-bold px-6 py-3 tracking-wide uppercase">
+              <div className="grid grid-cols-[1fr_auto] sm:grid-cols-4 gap-3 bg-slate-800 text-white text-xs font-bold px-4 sm:px-6 py-3 tracking-wide uppercase">
                 <span>College</span>
-                <span>Total Fees (4 yr)</span>
-                <span>Entrance Exam</span>
-                <span>Highlight</span>
+                <span className="text-right sm:text-left">Tuition / Year</span>
+                <span className="hidden sm:block">Entrance Exam</span>
+                <span className="hidden sm:block">Highlight</span>
               </div>
-              {feesOverview.map((row, i) => (
+              {colleges.map((college, i) => (
                 <motion.div
-                  key={row.label}
+                  key={college.id}
                   variants={fadeUp}
-                  className={`grid grid-cols-4 items-center px-6 py-4 text-sm border-b border-slate-100 last:border-0 ${
+                  className={`grid grid-cols-[1fr_auto] sm:grid-cols-4 gap-3 items-center px-4 sm:px-6 py-3.5 sm:py-4 text-sm border-b border-slate-100 last:border-0 ${
                     i % 2 === 0 ? "bg-white" : "bg-slate-50/60"
                   }`}
                 >
-                  <span className="font-semibold text-slate-900">{row.label}</span>
-                  <span className="font-bold text-amber-700">{row.range}</span>
-                  <span className="text-slate-600">{row.exam}</span>
-                  <span className="inline-flex">
+                  <span className="min-w-0">
+                    <Link
+                      to={`/engineering/${college.id}`}
+                      className="inline-flex items-center font-semibold text-slate-900 hover:text-blue-700"
+                    >
+                      {college.name}
+                    </Link>
+                    {/* On phones the exam sits under the name instead of in its own column */}
+                    <span className="block text-xs text-slate-500 sm:hidden">{college.entranceExam}</span>
+                  </span>
+                  <span className="font-bold text-amber-700 text-right sm:text-left whitespace-nowrap">
+                    {college.annualFees.replace("Lakh/yr", "L")}
+                  </span>
+                  <span className="hidden sm:block text-slate-600">{college.entranceExam}</span>
+                  <span className="hidden sm:inline-flex">
                     <span className="text-[11px] bg-amber-50 border border-amber-200 text-amber-700 font-semibold px-2.5 py-1 rounded-full">
-                      {row.tag}
+                      {college.highlights[0]}
                     </span>
                   </span>
                 </motion.div>
               ))}
             </div>
             <p className="text-center text-xs text-slate-400 mt-4">
-              * After scholarships; CU and LPU offer up to 100% fee waivers based on CUCET / LPUNEST scores.
+              Fees change every year and vary by branch and admission quota. CU and LPU offer up to 100% scholarships via CUCET / LPUNEST.
             </p>
           </motion.div>
         </div>
