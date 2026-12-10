@@ -495,6 +495,9 @@ const MbbsIndia = () => {
         </div>
       </section>
 
+      {/* NEET UG Counselling Guide */}
+      <NeetCounsellingGuide />
+
       {/* Quick Overview */}
       <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <div className="container mx-auto px-4 sm:px-6">
@@ -1012,9 +1015,6 @@ const MbbsIndia = () => {
           </div>
         </div>
       </section>
-
-      {/* NEET UG Counselling Guide */}
-      <NeetCounsellingGuide />
 
       {/* Challenges & Perks */}
       <section className="py-12 sm:py-16 lg:py-20 bg-white">

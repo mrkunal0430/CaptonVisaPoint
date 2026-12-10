@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "qr": "node scripts/generate-qr.mjs",
+    "counselling-pdf": "node scripts/generate-counselling-pdf.mjs",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "optimize-images": "node scripts/optimize-images.mjs"
   },

@@ -1,8 +1,14 @@
 // NEET UG counselling guide shown on /mbbs/india.
 // Rules and fees follow the MCC NEET UG 2026 Information Bulletin (mcc.nic.in).
-// MCC revises them every year, so re-check this file when a new bulletin is out.
+// MCC revises them every year, so re-check this file when a new bulletin is out,
+// then run `pnpm run counselling-pdf` to rebuild the download.
 
 export const COUNSELLING_YEAR = "2026";
+
+export const PDF_PATH = "/downloads/neet-ug-counselling-guide.pdf";
+
+export const INTRO =
+  "A good NEET score gets you into counselling. What you do there decides your college. Here is how the process works, what it costs, and where students lose money.";
 
 export const authorities = [
   {
