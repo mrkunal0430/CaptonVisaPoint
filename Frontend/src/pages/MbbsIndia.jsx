@@ -16,6 +16,7 @@ import {
 } from "react-icons/fi";
 import SEO from "../components/SEO";
 import { MbbsIndiaForm } from "../components/forms";
+import NeetCounsellingGuide from "../components/NeetCounsellingGuide";
 
 // University Minimal Slider — Sleek, modern horizontal slider
 const UniversityMinimalSlider = ({ universities }) => {
@@ -1002,6 +1003,9 @@ const MbbsIndia = () => {
           </div>
         </div>
       </section>
+
+      {/* NEET UG Counselling Guide */}
+      <NeetCounsellingGuide />
 
       {/* Challenges & Perks */}
       <section className="py-12 sm:py-16 lg:py-20 bg-white">
