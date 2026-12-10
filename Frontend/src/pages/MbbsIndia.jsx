@@ -202,13 +202,15 @@ const MbbsIndia = () => {
     },
   ];
 
+  // Qualifying marks declared by NTA with the NEET UG results
   const neetCutoff = [
-    { category: "General", percentile: "50th", score: "720-701" },
-    { category: "EWS", percentile: "40th", score: "700-681" },
-    { category: "OBC", percentile: "40th", score: "700-681" },
-    { category: "SC", percentile: "40th", score: "700-681" },
-    { category: "ST", percentile: "40th", score: "700-681" },
-    { category: "PwD (General)", percentile: "45th", score: "710-691" },
+    { category: "General / EWS", percentile: "50th", score2026: "715-213", score2025: "686-144" },
+    { category: "OBC", percentile: "40th", score2026: "212-177", score2025: "143-113" },
+    { category: "SC", percentile: "40th", score2026: "212-177", score2025: "143-113" },
+    { category: "ST", percentile: "40th", score2026: "212-177", score2025: "143-113" },
+    { category: "General / EWS (PwD)", percentile: "45th", score2026: "212-194", score2025: "143-127" },
+    { category: "OBC / SC (PwD)", percentile: "40th", score2026: "193-177", score2025: "126-113" },
+    { category: "ST (PwD)", percentile: "40th", score2026: "191-178", score2025: "126-113" },
   ];
 
   const topColleges = [
@@ -627,15 +629,16 @@ const MbbsIndia = () => {
         </div>
       </section>
 
-      {/* NEET 2025 Cutoff */}
+      {/* NEET UG Cutoff */}
       <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="text-center mb-8 sm:mb-12 lg:mb-16">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 sm:mb-4">
-              NEET 2025 Cutoff
+              NEET UG Cutoff 2026
             </h2>
             <p className="text-sm sm:text-base lg:text-lg text-slate-600">
-              Qualifying cutoff percentile and scores by category
+              Marks needed to qualify, with 2025 for comparison. The lower number in
+              each range is the minimum.
             </p>
           </div>
 
@@ -651,7 +654,10 @@ const MbbsIndia = () => {
                       Percentile
                     </th>
                     <th className="px-3 sm:px-4 sm:px-6 py-3 sm:py-4 text-left font-bold text-xs sm:text-sm lg:text-base">
-                      Score Range
+                      2026 Marks
+                    </th>
+                    <th className="px-3 sm:px-4 sm:px-6 py-3 sm:py-4 text-left font-bold text-xs sm:text-sm lg:text-base">
+                      2025 Marks
                     </th>
                   </tr>
                 </thead>
@@ -668,7 +674,10 @@ const MbbsIndia = () => {
                         {item.percentile}
                       </td>
                       <td className="px-3 sm:px-4 sm:px-6 py-3 sm:py-4 text-blue-600 font-bold text-xs sm:text-sm lg:text-base">
-                        {item.score}
+                        {item.score2026}
+                      </td>
+                      <td className="px-3 sm:px-4 sm:px-6 py-3 sm:py-4 text-slate-700 text-xs sm:text-sm lg:text-base">
+                        {item.score2025}
                       </td>
                     </tr>
                   ))}
